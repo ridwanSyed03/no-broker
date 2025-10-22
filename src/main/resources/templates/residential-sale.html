@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Property Details Form</title>
@@ -47,37 +47,37 @@
 <div class="container">
     <div class="form-container">
         <h4 class="form-title">Property Details</h4>
-        <form action="#" method="post">
+        <form action="/save" th:object="${property}" method="post">
 
             <div class="mb-3">
                 <label class="form-label">Property Type*</label>
-                <select class="form-select" name="propertyType" required>
+                <select class="form-select" th:field="*{apartmentType}" name="propertyType" required>
                     <option value="">Select</option>
-                    <option>Apartment</option>
-                    <option>Villa</option>
-                    <option>Independent House</option>
+                    <option value="Apartment">Apartment</option>
+                    <option value="Villa">Villa</option>
+                    <option value="Independent House">Independent House</option>
                 </select>
             </div>
 
             <div class="mb-3">
                 <label class="form-label">BHK Type*</label>
-                <select class="form-select" name="bhkType" required>
+                <select class="form-select" th:field="*{bhkType}" name="bhkType" required>
                     <option value="">Select</option>
-                    <option>1 RK</option>
-                    <option>1 BHK</option>
-                    <option>2 BHK</option>
-                    <option>3 BHK</option>
-                    <option>4 BHK</option>
-                    <option>4+ BHK</option>
+                    <option value="1 RK">1 RK</option>
+                    <option value="1 BHK">1 BHK</option>
+                    <option value="2 BHK">2 BHK</option>
+                    <option value="3 BHK">3 BHK</option>
+                    <option value="4 BHK">4 BHK</option>
+                    <option value="4+ BHK">4+ BHK</option>
                 </select>
             </div>
 
             <div class="mb-3">
                 <label class="form-label">Ownership Type*</label>
-                <select class="form-select" name="ownershipType" required>
+                <select class="form-select" th:field="*{ownershipType}" name="ownershipType" required>
                     <option value="">Select</option>
-                    <option>Self Owned</option>
-                    <option>On Lease</option>
+                    <option value="Self Owned">Self Owned</option>
+                    <option value="On Lease">On Lease</option>
                 </select>
             </div>
 
@@ -85,14 +85,14 @@
                 <div class="col-md-6 mb-3">
                     <label class="form-label">Built Up Area*</label>
                     <div class="input-group">
-                        <input type="number" class="form-control" placeholder="Built Up Area" name="builtUpArea" required>
+                        <input type="number" class="form-control" th:field="*{builtUpArea}" placeholder="Built Up Area" name="builtUpArea" required>
                         <span class="input-group-text">Sq.ft</span>
                     </div>
                 </div>
                 <div class="col-md-6 mb-3">
                     <label class="form-label">Carpet Area</label>
                     <div class="input-group">
-                        <input type="number" class="form-control" placeholder="Carpet Area" name="carpetArea">
+                        <input type="number" class="form-control" th:field="*{carpetArea}" placeholder="Carpet Area" name="carpetArea">
                         <span class="input-group-text">Sq.ft</span>
                     </div>
                 </div>
@@ -101,26 +101,26 @@
             <div class="row">
                 <div class="col-md-6 mb-3">
                     <label class="form-label">Property Age*</label>
-                    <select class="form-select" name="propertyAge" required>
+                    <select class="form-select" th:field="*{propertyAge}" name="propertyAge" required>
                         <option value="">Select</option>
-                        <option>New</option>
-                        <option>1-5 Years</option>
-                        <option>5-10 Years</option>
-                        <option>10+ Years</option>
+                        <option value="New">New</option>
+                        <option value="1-5 Years">1-5 Years</option>
+                        <option value="5-10 Years">5-10 Years</option>
+                        <option value="10+ Years">10+ Years</option>
                     </select>
                 </div>
                 <div class="col-md-6 mb-3">
                     <label class="form-label">Facing*</label>
-                    <select class="form-select" name="facing" required>
+                    <select class="form-select" th:field="*{facing}" name="facing" required>
                         <option value="">Select</option>
-                        <option>North</option>
-                        <option>South</option>
-                        <option>East</option>
-                        <option>West</option>
-                        <option>North-East</option>
-                        <option>North-West</option>
-                        <option>South-East</option>
-                        <option>South-West</option>
+                        <option value="North">North</option>
+                        <option value="South">South</option>
+                        <option value="East">East</option>
+                        <option value="West">West</option>
+                        <option value="North-East">North-East</option>
+                        <option value="North-West">North-West</option>
+                        <option value="South-East">South-East</option>
+                        <option value="South-West">South-West</option>
                     </select>
                 </div>
             </div>
@@ -128,20 +128,20 @@
             <div class="row">
                 <div class="col-md-4 mb-3">
                     <label class="form-label">Floor Type</label>
-                    <select class="form-select" name="floorType">
+                    <select class="form-select" th:field="*{floorType}" name="floorType">
                         <option value="">Select</option>
-                        <option>Marble</option>
-                        <option>Tiles</option>
-                        <option>Wooden</option>
+                        <option value="Marble">Marble</option>
+                        <option value="Tiles">Tiles</option>
+                        <option value="Wooden">Wooden</option>
                     </select>
                 </div>
                 <div class="col-md-3 mb-3">
                     <label>Floor*</label>
-                    <input type="number" class="form-control" name="floor" placeholder="Floor">
+                    <input type="number" class="form-control" th:field="*{floorNumber}" name="floor" placeholder="Floor">
                 </div>
                 <div class="col-md-3 mb-3">
                     <label>Total Floor*</label>
-                    <input type="number" class="form-control" name="totalFloor" placeholder="Total Floors">
+                    <input type="number" class="form-control" th:field="*{totalFloors}" name="totalFloor" placeholder="Total Floors">
                 </div>
             </div>
 

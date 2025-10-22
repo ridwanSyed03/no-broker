@@ -1,17 +1,26 @@
 package com.nobroker.nobroker.entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "properties")
+@Setter
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Property {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     // Basic Information
-    @Column(nullable = false)
+    //@Column(nullable = false)
     private String title;
 
     @Column(columnDefinition = "TEXT")
@@ -20,14 +29,13 @@ public class Property {
     // Property Category & Type
     private String propertyCategory; // Residential, Commercial, Plot/Land
 
-    @Column(nullable = false)
+    //@Column(nullable = false)
     private String propertyAd; // Buy, Rent, PG, Flatmates, Commercial, Plot
 
 
     private String apartmentType; // Apartment, Independent House, Gated Community Villa, Independent Villa, Farm House, Other
 
     // Location Details
-    @Column(nullable = false)
     private String address;
     private String city;
     private String pincode;
@@ -36,7 +44,6 @@ public class Property {
     private String street;
 
     // Price Information
-    @Column(nullable = false)
     private Double price;
     private Double expectedRent;
     private Double securityDeposit; // For Rent properties
@@ -82,7 +89,7 @@ public class Property {
     private String plotType; // Residential Plot, Commercial Plot, Agricultural Land, Industrial Land
     private Double plotArea;
     private Double plotLength;
-    private Double plotBreadth;
+    private Double plotWidth;
     private String ownershipType; // Freehold, Leasehold, Power of Attorney
 
     // Status & Approval
@@ -99,9 +106,9 @@ public class Property {
     private String contactPhone;
 
     // Relationships
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user;
+//    @ManyToOne(fetch = FetchType.LAZY)
+//    @JoinColumn(name = "user_id", nullable = false)
+//    private User user;
 
     // Timestamps
     private LocalDateTime createdAt;

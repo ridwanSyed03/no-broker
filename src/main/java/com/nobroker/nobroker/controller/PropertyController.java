@@ -1,13 +1,21 @@
 package com.nobroker.nobroker.controller;
 
+import com.nobroker.nobroker.entity.Property;
+import com.nobroker.nobroker.service.PropertyService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class PropertyController {
+    private final PropertyService propertyService;
+
+    public PropertyController(PropertyService propertyService) {
+        this.propertyService = propertyService;
+    }
 
     @GetMapping("/post-property")
     public String showPropertyPage() {
@@ -24,6 +32,7 @@ public class PropertyController {
         model.addAttribute("city", city);
         model.addAttribute("propertyType", propertyType);
         model.addAttribute("category", category);
+        model.addAttribute("property", new Property());
         
         if(propertyType.equals("Residential") && category.equals("Rent")){
             return "residential-rent";
@@ -33,5 +42,11 @@ public class PropertyController {
         } else{
             return "residential-flatmates";
         }
+    }
+
+    @PostMapping("/save")
+    public String savePost(@ModelAttribute Property property){
+        propertyService.saveProperty(property);
+        return "redirect:/post-property";
     }
 }
