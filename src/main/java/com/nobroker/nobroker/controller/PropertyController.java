@@ -24,7 +24,14 @@ public class PropertyController {
         model.addAttribute("city", city);
         model.addAttribute("propertyType", propertyType);
         model.addAttribute("category", category);
-        System.err.println(city + " " + propertyType + " " + category);
-        return "property-form";
+        
+        if(propertyType.equals("Residential") && category.equals("Rent")){
+            return "residential-rent";
+        }
+        else if(propertyType.equals("Residential") && category.equals("Resale")){
+            return "residential-sale";
+        } else{
+            return "residential-flatmates";
+        }
     }
 }
