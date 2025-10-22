@@ -24,8 +24,8 @@ public class User {
     private Boolean isVerified = false;
     private Long createdDate;
 
-//    @OneToMany(mappedBy = "user")
-//    private List<Property> properties = new ArrayList<>();
+    @OneToMany(mappedBy = "user")
+    private List<Property> properties = new ArrayList<>();
 //
 //    @OneToMany(mappedBy = "user")
 //    private List<Favorite> favorites = new ArrayList<>();

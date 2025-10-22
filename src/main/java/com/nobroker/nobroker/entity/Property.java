@@ -1,0 +1,120 @@
+package com.nobroker.nobroker.entity;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "properties")
+public class Property {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    // Basic Information
+    @Column(nullable = false)
+    private String title;
+
+    @Column(columnDefinition = "TEXT")
+    private String description;
+
+    // Property Category & Type
+    private String propertyCategory; // Residential, Commercial, Plot/Land
+
+    @Column(nullable = false)
+    private String propertyAd; // Buy, Rent, PG, Flatmates, Commercial, Plot
+
+
+    private String apartmentType; // Apartment, Independent House, Gated Community Villa, Independent Villa, Farm House, Other
+
+    // Location Details
+    @Column(nullable = false)
+    private String address;
+    private String city;
+    private String pincode;
+    private String landmark;
+    private String locality;
+    private String street;
+
+    // Price Information
+    @Column(nullable = false)
+    private Double price;
+    private Double expectedRent;
+    private Double securityDeposit; // For Rent properties
+    private boolean priceNegotiable; // Yes/No
+    private Double maintenanceCost;
+
+    // Residential Property Details
+    private String bhkType; // 1 RK, 1 BHK, 2 BHK, 3 BHK, 4 BHK, 4+ BHK
+    private Integer bathroom;
+    private Integer balconies;
+
+    // Area Details
+    private Double builtUpArea;
+    private Double carpetArea;
+
+    // Floor Information
+    private Integer floorNumber;
+    private Integer totalFloors;
+    private String floorType; // wooden, marble etc..
+
+    // Property Age & Condition
+    private String propertyAge; // Under Construction, New, 0-1 Year, 1-5 Years, 5-10 Years, 10+ Years
+    private String facing; // North, South, East, West, North-East, North-West, South-East, South-West
+
+    // Furnishing Status
+    private String furnishing; // Furnished, Semi-Furnished, Unfurnished
+
+    // PG Specific Fields
+    private String pgFor; // Boys, Girls, Both, Family
+    private String pgRoomType; // Single, Double, Triple, Four Sharing, Dormitory
+    private boolean foodIncluded; // Yes/No
+    private String pgType; // Paying Guest, Hostel, Service Apartment
+
+    // Flatmates Specific Fields
+    private String preferredTenant; // Boys, Girls, Family, Company, Anyone
+    private String flatRoomType; //single room/shared room
+
+    // Commercial Property Specific
+    private String commercialType; // Office, Shop, Showroom, Warehouse, Industrial, Business Center
+    private String commercialUnitType; // Entire Building, Floor, Unit, Shop
+
+    // Plot/Land Specific
+    private String plotType; // Residential Plot, Commercial Plot, Agricultural Land, Industrial Land
+    private Double plotArea;
+    private Double plotLength;
+    private Double plotBreadth;
+    private String ownershipType; // Freehold, Leasehold, Power of Attorney
+
+    // Status & Approval
+    private String status = "AVAILABLE"; // AVAILABLE, SOLD, RENTED, UNDER_AGREEMENT
+    private String approvalStatus = "PENDING"; // PENDING, APPROVED, REJECTED
+
+    // Map Coordinates
+    private Double latitude;
+    private Double longitude;
+
+    // Contact Information
+    private String contactName;
+    private String contactEmail;
+    private String contactPhone;
+
+    // Relationships
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
+    // Timestamps
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
+}
