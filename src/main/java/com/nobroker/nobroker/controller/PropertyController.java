@@ -34,4 +34,19 @@ public class PropertyController {
             return "residential-flatmates";
         }
     }
+
+    @GetMapping("/commercial/buy")
+    public String sample(){
+        return "commercial-buy";
+    }
+
+    @GetMapping("/landplot")
+    public String just(){
+        return "land-plot";
+    }
+
+    @GetMapping("/pg")
+    public String pg(){
+        return "pg-rent";
+    }
 }
