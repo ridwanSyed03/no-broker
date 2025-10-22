@@ -45,8 +45,23 @@ public class PropertyController {
     }
 
     @PostMapping("/save")
-    public String savePost(@ModelAttribute Property property){
+    public String savePost(@ModelAttribute Property property) {
         propertyService.saveProperty(property);
         return "redirect:/post-property";
+    }
+
+    @GetMapping("/commercial/buy")
+    public String sample(){
+        return "commercial-buy";
+    }
+
+    @GetMapping("/landplot")
+    public String just(){
+        return "land-plot";
+    }
+
+    @GetMapping("/pg")
+    public String pg(){
+        return "pg-rent";
     }
 }

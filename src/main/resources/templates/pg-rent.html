@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PG Details Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f9f9f9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+        .main-container {
+            display: flex;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .nav-sidebar {
+            flex: 0 0 250px;
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+        .form-container {
+            flex: 1;
+            background: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .form-title {
+            color: #00a884;
+            font-weight: 600;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+        .section-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 1.1rem;
+        }
+        .form-label {
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        .form-control, .form-select {
+            border-radius: 5px;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #00a884;
+            box-shadow: 0 0 0 0.2rem rgba(0, 168, 132, 0.25);
+        }
+        .btn-save {
+            background-color: #00a884;
+            color: #fff;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+        .btn-save:hover {
+            background-color: #008f70;
+        }
+        .input-group-text {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+        }
+        .divider {
+            border-top: 1px solid #eee;
+            margin: 25px 0;
+        }
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .checkbox-option input[type="checkbox"] {
+            margin: 0;
+        }
+        .room-section {
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .room-header {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 1.1rem;
+        }
+        .rent-amount {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .rent-amount input {
+            max-width: 150px;
+        }
+        .nav-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border: none;
+            background: #f8f9fa;
+            border-radius: 5px;
+            color: #666;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .nav-btn:hover {
+            background: #e9ecef;
+            color: #333;
+        }
+        .nav-btn.active {
+            background: #00a884;
+            color: white;
+        }
+        .form-section {
+            display: none;
+        }
+        .form-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+<div class="main-container">
+    <!-- Navigation Sidebar -->
+    <div class="nav-sidebar">
+        <button class="nav-btn active" data-section="room-details">Room Details</button>
+        <button class="nav-btn" data-section="locality-details">Locality Details</button>
+        <button class="nav-btn" data-section="pg-details">PG Details</button>
+        <button class="nav-btn" data-section="amenities">Amenities</button>
+        <button class="nav-btn" data-section="gallery">Gallery</button>
+        <button class="nav-btn" data-section="schedule">Schedule</button>
+    </div>
+
+    <!-- Form Container -->
+    <div class="form-container">
+        <!-- Room Details Section -->
+        <div class="form-section active" id="room-details">
+            <h4 class="form-title">Room Details</h4>
+            <form action="#" method="post">
+
+                <!-- Room Type Selection -->
+                <div class="mb-4">
+                    <h5 class="section-title">Select the type of rooms available in your PG</h5>
+                    <div class="checkbox-group">
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="singleRoom" name="roomTypes" value="Single">
+                            <label for="singleRoom">Single</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="doubleRoom" name="roomTypes" value="Double">
+                            <label for="doubleRoom">Double</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="threeRoom" name="roomTypes" value="Three">
+                            <label for="threeRoom">Three</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="fourRoom" name="roomTypes" value="Four">
+                            <label for="fourRoom">Four</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- Single Room Details -->
+                <div class="room-section" id="singleRoomSection">
+                    <h5 class="room-header">Single Room Details</h5>
+
+                    <div class="mb-3">
+                        <label class="form-label">Expected Rent per person *</label>
+                        <div class="rent-amount">
+                            <input type="number" class="form-control" placeholder="Enter Amount" name="singleRent">
+                            <span>₹</span>
+                        </div>
+                        <div class="rent-amount">
+                            <input type="number" class="form-control" placeholder="Enter Amount" name="singleRent2">
+                            <span>₹</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Room Amenities</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="singleCupboard" name="singleAmenities" value="Cupboard">
+                                <label for="singleCupboard">Cupboard</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="singleGeyser" name="singleAmenities" value="Geyser">
+                                <label for="singleGeyser">Geyser</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="singleTv" name="singleAmenities" value="TV">
+                                <label for="singleTv">TV</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="singleAc" name="singleAmenities" value="AC">
+                                <label for="singleAc">AC</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="singleBedding" name="singleAmenities" value="Bedding">
+                                <label for="singleBedding">Bedding</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="singleAttachedBathroom" name="singleAmenities" value="Attached Bathroom">
+                                <label for="singleAttachedBathroom">Attached Bathroom</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Double Room Details -->
+                <div class="room-section" id="doubleRoomSection">
+                    <h5 class="room-header">Double Room Details</h5>
+
+                    <div class="mb-3">
+                        <label class="form-label">Expected Rent per person *</label>
+                        <div class="rent-amount">
+                            <input type="number" class="form-control" placeholder="7000" name="doubleRent" value="7000">
+                            <span>₹</span>
+                        </div>
+                        <div class="rent-amount">
+                            <input type="number" class="form-control" placeholder="7000" name="doubleRent2" value="7000">
+                            <span>₹</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Room Amenities</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="doubleCupboard" name="doubleAmenities" value="Cupboard">
+                                <label for="doubleCupboard">Cupboard</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="doubleGeyser" name="doubleAmenities" value="Geyser">
+                                <label for="doubleGeyser">Geyser</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="doubleTv" name="doubleAmenities" value="TV">
+                                <label for="doubleTv">TV</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="doubleAc" name="doubleAmenities" value="AC">
+                                <label for="doubleAc">AC</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Three Room Details -->
+                <div class="room-section" id="threeRoomSection">
+                    <h5 class="room-header">Three Room Details</h5>
+
+                    <div class="mb-3">
+                        <label class="form-label">Expected Deposit per person *</label>
+                        <div class="rent-amount">
+                            <input type="number" class="form-control" placeholder="2000" name="threeDeposit" value="2000">
+                            <span>₹</span>
+                        </div>
+                        <div class="rent-amount">
+                            <input type="number" class="form-control" placeholder="2000" name="threeDeposit2" value="2000">
+                            <span>₹</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Bedding</label>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="threeAttachedBathroom" name="threeBedding" value="Attached Bathroom">
+                            <label for="threeAttachedBathroom">Attached Bathroom</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Four Room Details -->
+                <div class="room-section" id="fourRoomSection">
+                    <h5 class="room-header">Four Room Details</h5>
+
+                    <div class="mb-3">
+                        <label class="form-label">Expected Rent per person *</label>
+                        <div class="rent-amount">
+                            <input type="number" class="form-control" placeholder="Enter Amount" name="fourRent">
+                            <span>₹</span>
+                        </div>
+                        <div class="rent-amount">
+                            <input type="number" class="form-control" placeholder="Enter Amount" name="fourRent2">
+                            <span>₹</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Room Amenities</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="fourCupboard" name="fourAmenities" value="Cupboard">
+                                <label for="fourCupboard">Cupboard</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="fourGeyser" name="fourAmenities" value="Geyser">
+                                <label for="fourGeyser">Geyser</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="fourTv" name="fourAmenities" value="TV">
+                                <label for="fourTv">TV</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="fourAc" name="fourAmenities" value="AC">
+                                <label for="fourAc">AC</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="fourBedding" name="fourAmenities" value="Bedding">
+                                <label for="fourBedding">Bedding</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-end mt-4">
+                    <button type="button" class="btn-save" id="save-room-details">Save & Continue</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Locality Details Section -->
+        <div class="form-section" id="locality-details">
+            <h4 class="form-title">Locality Details</h4>
+            <form action="#" method="post">
+                <div class="mb-3">
+                    <label class="form-label">Address*</label>
+                    <input type="text" class="form-control" placeholder="Enter complete address" name="address" required>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">City*</label>
+                        <input type="text" class="form-control" placeholder="Enter city" name="city" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Pincode*</label>
+                        <input type="text" class="form-control" placeholder="Enter pincode" name="pincode" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Landmark</label>
+                    <input type="text" class="form-control" placeholder="Enter nearby landmark" name="landmark">
+                </div>
+
+                <div class="text-end mt-4">
+                    <button type="button" class="btn-save" id="save-locality-details">Save & Continue</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- PG Details Section -->
+        <div class="form-section" id="pg-details">
+            <h4 class="form-title">PG Details</h4>
+            <form action="#" method="post">
+                <div class="mb-3">
+                    <label class="form-label">PG Name*</label>
+                    <input type="text" class="form-control" placeholder="Enter PG name" name="pgName" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Total Rooms*</label>
+                    <input type="number" class="form-control" placeholder="Enter total number of rooms" name="totalRooms" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">PG Type*</label>
+                    <select class="form-select" name="pgType" required>
+                        <option value="">Select PG Type</option>
+                        <option>Boys PG</option>
+                        <option>Girls PG</option>
+                        <option>Co-living</option>
+                    </select>
+                </div>
+
+                <div class="text-end mt-4">
+                    <button type="button" class="btn-save" id="save-pg-details">Save & Continue</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Amenities Section -->
+        <div class="form-section" id="amenities">
+            <h4 class="form-title">Amenities</h4>
+            <form action="#" method="post">
+                <div class="mb-3">
+                    <label class="form-label">Select Amenities</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="wifi" name="amenities" value="WiFi">
+                            <label for="wifi">WiFi</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="powerBackup" name="amenities" value="Power Backup">
+                            <label for="powerBackup">Power Backup</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="laundry" name="amenities" value="Laundry">
+                            <label for="laundry">Laundry</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="meals" name="amenities" value="Meals">
+                            <label for="meals">Meals</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="security" name="amenities" value="Security">
+                            <label for="security">Security</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="parking" name="amenities" value="Parking">
+                            <label for="parking">Parking</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-end mt-4">
+                    <button type="button" class="btn-save" id="save-amenities">Save & Continue</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Add more sections for Gallery and Schedule as needed -->
+    </div>
+</div>
+
+<script>
+    // Show/hide room sections based on checkbox selection
+    document.addEventListener('DOMContentLoaded', function() {
+        const singleCheckbox = document.getElementById('singleRoom');
+        const doubleCheckbox = document.getElementById('doubleRoom');
+        const threeCheckbox = document.getElementById('threeRoom');
+        const fourCheckbox = document.getElementById('fourRoom');
+
+        const singleSection = document.getElementById('singleRoomSection');
+        const doubleSection = document.getElementById('doubleRoomSection');
+        const threeSection = document.getElementById('threeRoomSection');
+        const fourSection = document.getElementById('fourRoomSection');
+
+        // Initially hide all room detail sections
+        singleSection.style.display = 'none';
+        doubleSection.style.display = 'none';
+        threeSection.style.display = 'none';
+        fourSection.style.display = 'none';
+
+        // Add event listeners to checkboxes
+        singleCheckbox.addEventListener('change', function() {
+            singleSection.style.display = this.checked ? 'block' : 'none';
+        });
+
+        doubleCheckbox.addEventListener('change', function() {
+            doubleSection.style.display = this.checked ? 'block' : 'none';
+        });
+
+        threeCheckbox.addEventListener('change', function() {
+            threeSection.style.display = this.checked ? 'block' : 'none';
+        });
+
+        fourCheckbox.addEventListener('change', function() {
+            fourSection.style.display = this.checked ? 'block' : 'none';
+        });
+
+        // Navigation functionality
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const formSections = document.querySelectorAll('.form-section');
+
+        navButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const targetSection = this.getAttribute('data-section');
+
+                // Update active nav button
+                navButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+
+                // Show target section
+                formSections.forEach(section => section.classList.remove('active'));
+                document.getElementById(targetSection).classList.add('active');
+            });
+        });
+
+        // Save & Continue functionality
+        const saveButtons = document.querySelectorAll('.btn-save');
+        saveButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Get current active section
+                const currentSection = document.querySelector('.form-section.active');
+                const currentSectionId = currentSection.id;
+
+                // Find next section
+                const sections = Array.from(formSections);
+                const currentIndex = sections.findIndex(section => section.id === currentSectionId);
+                const nextIndex = (currentIndex + 1) % sections.length;
+
+                // Update navigation
+                navButtons.forEach(btn => btn.classList.remove('active'));
+                const nextSectionId = sections[nextIndex].id;
+                document.querySelector(`[data-section="${nextSectionId}"]`).classList.add('active');
+
+                // Show next section
+                formSections.forEach(section => section.classList.remove('active'));
+                sections[nextIndex].classList.add('active');
+
+                // Here you would typically save the form data
+                console.log(`Saving ${currentSectionId} and moving to ${nextSectionId}`);
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
