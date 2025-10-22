@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Property Details Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f9f9f9;
+        }
+        .form-container {
+            background: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 50px auto;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 800px;
+        }
+        .form-title {
+            color: #00a884;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+        .footer-banner {
+            background-color: #fff4e0;
+            border-radius: 6px;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+        }
+        .footer-banner span {
+            color: #555;
+        }
+        .footer-banner button {
+            background-color: #00a884;
+            color: #fff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="form-container">
+        <h4 class="form-title">Property Details</h4>
+        <form action="/property-form" method="post">
+
+            <div class="mb-3">
+                <label class="form-label">Apartment Type*</label>
+                <select class="form-select" name="apartmentType" required>
+                    <option value="">Select</option>
+                    <option>Apartment</option>
+                    <option>Villa</option>
+                    <option>Independent House</option>
+                </select>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">BHK Type*</label>
+                    <select class="form-select" name="bhkType" required>
+                        <option value="">Select</option>
+                        <option>1 RK</option>
+                        <option>1 BHK</option>
+                        <option>2 BHK</option>
+                        <option>3 BHK</option>
+                        <option>4 BHK</option>
+                        <option>4+ BHK</option>
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Floor*</label>
+                    <input type="number" class="form-control" name="floor" placeholder="Floor" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Total Floor*</label>
+                    <input type="number" class="form-control" name="totalFloor" placeholder="Total Floors" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Property Age*</label>
+                    <select class="form-select" name="propertyAge" required>
+                        <option value="">Select</option>
+                        <option>New</option>
+                        <option>1-5 Years</option>
+                        <option>5-10 Years</option>
+                        <option>10+ Years</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Facing</label>
+                    <select class="form-select" name="facing">
+                        <option value="">Select</option>
+                        <option>North</option>
+                        <option>South</option>
+                        <option>East</option>
+                        <option>West</option>
+                        <option>North-East</option>
+                        <option>North-West</option>
+                        <option>South-East</option>
+                        <option>South-West</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Built Up Area*</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" name="builtUpArea" placeholder="Built Up Area" required>
+                    <span class="input-group-text">Sq.ft</span>
+                </div>
+            </div>
+
+            <div class="text-end mt-3">
+                <button type="submit" class="btn btn-success px-4" style="background-color:#00a884; border:none;">Submit</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+</body>
+</html>
