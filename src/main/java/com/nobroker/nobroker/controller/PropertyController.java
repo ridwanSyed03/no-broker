@@ -9,6 +9,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class PropertyController {
 
+    @GetMapping("/")
+    public String indexPage(){
+        return "index";
+    }
+
     @GetMapping("/post-property")
     public String showPropertyPage() {
         return "property-type";
