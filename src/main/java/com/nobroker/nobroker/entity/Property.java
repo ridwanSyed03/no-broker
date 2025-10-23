@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,6 +37,8 @@ public class Property {
 
     private String apartmentType; // Apartment, Independent House, Gated Community Villa, Independent Villa, Farm House, Other
 
+    private String availabilityStatus;
+
     // Price Information
     private Double price;
     private Double expectedRent;
@@ -60,7 +63,8 @@ public class Property {
     // Property Age & Condition
     private String propertyAge; // Under Construction, New, 0-1 Year, 1-5 Years, 5-10 Years, 10+ Years
     private String facing; // North, South, East, West, North-East, North-West, South-East, South-West
-    private LocalDateTime availableFrom;
+    private LocalDate availableFrom;
+    private String parkingType;
 
     // Furnishing Status
     private String furnishing; // Furnished, Semi-Furnished, Unfurnished

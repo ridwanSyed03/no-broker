@@ -94,6 +94,7 @@ public class Amenities {
     private String housekeepingFrequency; // Daily, Weekly, Monthly
     private String preferredTenantType; // Boys, Girls, Family, Company
     private boolean mess;
+    private boolean nonVegAllowed;
 
     // ===== COMMERCIAL PROPERTY AMENITIES =====
     private boolean receptionArea;
