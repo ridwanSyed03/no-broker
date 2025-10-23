@@ -39,8 +39,18 @@ public class PropertyController {
         }
         else if(propertyType.equals("Residential") && category.equals("Resale")){
             return "residential-sale";
-        } else{
+        }
+        else if(propertyType.equals("Resedential")&&category.equals("PG/Hostel")){
+            return "pg-rent";
+        }
+        else if(propertyType.equals("Resedential")&&category.equals("Flatmates")){
             return "residential-flatmates";
+        }
+        else if(propertyType.equals("Commercial")){
+            return "commercial-buy-sale";
+        }
+        else{
+            return "land-plot";
         }
     }
 

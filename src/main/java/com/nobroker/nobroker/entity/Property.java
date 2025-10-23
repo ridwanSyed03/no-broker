@@ -91,6 +91,8 @@ public class Property {
     private Double plotLength;
     private Double plotWidth;
     private String ownershipType; // Freehold, Leasehold, Power of Attorney
+    private String gatedProject; // Yes/No
+    private String boundaryWall; // Yes/No
 
     // Status & Approval
     private String status = "AVAILABLE"; // AVAILABLE, SOLD, RENTED, UNDER_AGREEMENT

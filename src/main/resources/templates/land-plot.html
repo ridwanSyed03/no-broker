@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -77,13 +77,13 @@
 <div class="container">
     <div class="form-container">
         <h4 class="form-title">Property Details</h4>
-        <form action="#" method="post">
+        <form action="/save" th:object="${property}" method="post">
 
             <!-- Plot Area -->
             <div class="mb-3">
                 <label class="form-label">Plot Area*</label>
                 <div class="input-group">
-                    <input type="number" class="form-control" placeholder="Plot Area" name="plotArea" required>
+                    <input type="number" class="form-control" th:field="*{plotArea}" placeholder="Plot Area" name="plotArea" required>
                     <span class="input-group-text">sq.ft</span>
                 </div>
             </div>
@@ -93,14 +93,14 @@
                 <div class="col-md-6">
                     <label class="form-label">Length</label>
                     <div class="input-group">
-                        <input type="number" class="form-control" placeholder="Length" name="length">
+                        <input type="number" class="form-control" th:field="*{plotLength}" placeholder="Length" name="length">
                         <span class="input-group-text">ft.</span>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <label class="form-label">Width</label>
                     <div class="input-group">
-                        <input type="number" class="form-control" placeholder="Width" name="width">
+                        <input type="number" class="form-control" th:field="*{plotWidth}" placeholder="Width" name="width">
                         <span class="input-group-text">ft.</span>
                     </div>
                 </div>
@@ -109,7 +109,7 @@
             <!-- Floors allowed for construction -->
             <div class="mb-3">
                 <label class="form-label">Floors allowed for construction</label>
-                <input type="number" class="form-control" placeholder="Floors" name="floorsAllowed">
+                <input type="number" class="form-control" th:field="*{totalFloors}" placeholder="Floors" name="floorsAllowed">
             </div>
 
             <div class="divider"></div>
@@ -119,11 +119,11 @@
                 <label class="form-label">Is the Land/Plot inside a gated project?</label>
                 <div class="radio-group">
                     <div class="radio-option">
-                        <input type="radio" id="gatedNo" name="gatedProject" value="No">
+                        <input type="radio" id="gatedNo" th:field="*{gatedProject}" name="gatedProject" value="No">
                         <label for="gatedNo">No</label>
                     </div>
                     <div class="radio-option">
-                        <input type="radio" id="gatedYes" name="gatedProject" value="Yes">
+                        <input type="radio" id="gatedYes" th:field="*{gatedProject}" name="gatedProject" value="Yes">
                         <label for="gatedYes">Yes</label>
                     </div>
                 </div>
@@ -136,11 +136,11 @@
                 <label class="form-label">Boundary Wall*</label>
                 <div class="radio-group">
                     <div class="radio-option">
-                        <input type="radio" id="boundaryNo" name="boundaryWall" value="No">
+                        <input type="radio" id="boundaryNo" th:field="*{boundaryWall}" name="boundaryWall" value="No">
                         <label for="boundaryNo">No</label>
                     </div>
                     <div class="radio-option">
-                        <input type="radio" id="boundaryYes" name="boundaryWall" value="Yes">
+                        <input type="radio" id="boundaryYes" th:field="*{boundaryWall}" name="boundaryWall" value="Yes">
                         <label for="boundaryYes">Yes</label>
                     </div>
                 </div>

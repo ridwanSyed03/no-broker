@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -154,30 +154,30 @@
     </div>
 
     <!-- Form Container -->
-    <div class="form-container">
+    <div class="form-container" th:object="${property}">
         <!-- Room Details Section -->
         <div class="form-section active" id="room-details">
             <h4 class="form-title">Room Details</h4>
-            <form action="#" method="post">
+            <form action="/save" method="post">
 
                 <!-- Room Type Selection -->
                 <div class="mb-4">
                     <h5 class="section-title">Select the type of rooms available in your PG</h5>
                     <div class="checkbox-group">
                         <div class="checkbox-option">
-                            <input type="checkbox" id="singleRoom" name="roomTypes" value="Single">
+                            <input type="checkbox" th:field="*{roomTypes}" id="singleRoom" name="roomTypes" value="Single">
                             <label for="singleRoom">Single</label>
                         </div>
                         <div class="checkbox-option">
-                            <input type="checkbox" id="doubleRoom" name="roomTypes" value="Double">
+                            <input type="checkbox" th:field="*{roomTypes}" id="doubleRoom" name="roomTypes" value="Double">
                             <label for="doubleRoom">Double</label>
                         </div>
                         <div class="checkbox-option">
-                            <input type="checkbox" id="threeRoom" name="roomTypes" value="Three">
+                            <input type="checkbox" th:field="*{roomTypes}" id="threeRoom" name="roomTypes" value="Three">
                             <label for="threeRoom">Three</label>
                         </div>
                         <div class="checkbox-option">
-                            <input type="checkbox" id="fourRoom" name="roomTypes" value="Four">
+                            <input type="checkbox" th:field="*{roomTypes}" id="fourRoom" name="roomTypes" value="Four">
                             <label for="fourRoom">Four</label>
                         </div>
                     </div>
