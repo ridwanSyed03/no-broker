@@ -1,5 +1,6 @@
 package com.nobroker.nobroker.controller;
 
+import com.nobroker.nobroker.entity.Amenities;
 import com.nobroker.nobroker.entity.Property;
 import com.nobroker.nobroker.service.PropertyService;
 import org.springframework.stereotype.Controller;
@@ -29,10 +30,16 @@ public class PropertyController {
             @RequestParam("category") String category,
             Model model) {
 
+        Property property=new Property();
+        property.setCity(city);
+        property.setPropertyCategory(propertyType);
+        property.setPropertyAd(category);
+
         model.addAttribute("city", city);
         model.addAttribute("propertyType", propertyType);
         model.addAttribute("category", category);
-        model.addAttribute("property", new Property());
+        model.addAttribute("property", property);
+        model.addAttribute("amenities",new Amenities());
         
         if(propertyType.equals("Residential") && category.equals("Rent")){
             return "residential-rent";
@@ -40,10 +47,10 @@ public class PropertyController {
         else if(propertyType.equals("Residential") && category.equals("Resale")){
             return "residential-sale";
         }
-        else if(propertyType.equals("Resedential")&&category.equals("PG/Hostel")){
+        else if(propertyType.equals("Residential")&&category.equals("PG/Hostel")){
             return "pg-rent";
         }
-        else if(propertyType.equals("Resedential")&&category.equals("Flatmates")){
+        else if(propertyType.equals("Residential")&&category.equals("Flatmates")){
             return "residential-flatmates";
         }
         else if(propertyType.equals("Commercial")){
@@ -54,8 +61,11 @@ public class PropertyController {
         }
     }
 
-    @PostMapping("/save")
-    public String savePost(@ModelAttribute Property property) {
+    @PostMapping("/property/save")
+    public String savePost(@ModelAttribute Property property, @ModelAttribute Amenities amenities) {
+        amenities.setProperty(property);
+        property.setAmenities(amenities);
+
         propertyService.saveProperty(property);
         return "redirect:/post-property";
     }
