@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Details Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f9f9f9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+        .form-container {
+            background: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 20px auto;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 800px;
+        }
+        .form-title {
+            color: #00a884;
+            font-weight: 600;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+        .form-label {
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        .form-control, .form-select {
+            border-radius: 5px;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #00a884;
+            box-shadow: 0 0 0 0.2rem rgba(0, 168, 132, 0.25);
+        }
+        .btn-submit {
+            background-color: #00a884;
+            color: #fff;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+        .btn-submit:hover {
+            background-color: #008f70;
+        }
+        .input-group-text {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+        }
+        .divider {
+            border-top: 1px solid #eee;
+            margin: 25px 0;
+        }
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .radio-option input[type="radio"] {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="form-container">
+        <h4 class="form-title">Property Details</h4>
+        <form action="/save" th:object="${property}" method="post">
+
+            <!-- Plot Area -->
+            <div class="mb-3">
+                <label class="form-label">Plot Area*</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" th:field="*{plotArea}" placeholder="Plot Area" name="plotArea" required>
+                    <span class="input-group-text">sq.ft</span>
+                </div>
+            </div>
+
+            <!-- Length and Width -->
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Length</label>
+                    <div class="input-group">
+                        <input type="number" class="form-control" th:field="*{plotLength}" placeholder="Length" name="length">
+                        <span class="input-group-text">ft.</span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Width</label>
+                    <div class="input-group">
+                        <input type="number" class="form-control" th:field="*{plotWidth}" placeholder="Width" name="width">
+                        <span class="input-group-text">ft.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floors allowed for construction -->
+            <div class="mb-3">
+                <label class="form-label">Floors allowed for construction</label>
+                <input type="number" class="form-control" th:field="*{totalFloors}" placeholder="Floors" name="floorsAllowed">
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Is the Land/Plot inside a gated project? -->
+            <div class="mb-3">
+                <label class="form-label">Is the Land/Plot inside a gated project?</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="gatedNo" th:field="*{gatedProject}" name="gatedProject" value="No">
+                        <label for="gatedNo">No</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="gatedYes" th:field="*{gatedProject}" name="gatedProject" value="Yes">
+                        <label for="gatedYes">Yes</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Boundary Wall -->
+            <div class="mb-3">
+                <label class="form-label">Boundary Wall*</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="boundaryNo" th:field="*{boundaryWall}" name="boundaryWall" value="No">
+                        <label for="boundaryNo">No</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="boundaryYes" th:field="*{boundaryWall}" name="boundaryWall" value="Yes">
+                        <label for="boundaryYes">Yes</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-end mt-3">
+                <button type="submit" class="btn-submit">Submit</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

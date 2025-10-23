@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" xmlns:th="http://www.thymeleaf.org">
     <title>Property Details Form</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
@@ -53,36 +53,36 @@
 <div class="container">
     <div class="form-container">
         <h4 class="form-title">Property Details</h4>
-        <form action="#" method="post">
+        <form action="/save" th:object="${property}" method="post">
 
             <div class="row">
                 <div class="col-md-4 mb-3">
                     <label class="form-label">Apartment Type*</label>
-                    <select class="form-select" name="apartmentType" required>
+                    <select class="form-select" th:field="*{apartmentType}" name="apartmentType" required>
                         <option value="">Select</option>
-                        <option>Independent House/Villa</option>
-                        <option>Apartment</option>
-                        <option>PG/Hostel</option>
+                        <option value="Independent House/Villa">Independent House/Villa</option>
+                        <option value="Apartment">Apartment</option>
+                        <option value="PG/Hostel">PG/Hostel</option>
                     </select>
                 </div>
                 <div class="col-md-4 mb-3">
                     <label class="form-label">BHK Type*</label>
-                    <select class="form-select" name="bhkType" required>
+                    <select class="form-select" th:field="*{bhkType}" name="bhkType" required>
                         <option value="">Select</option>
-                        <option>1 RK</option>
-                        <option>1 BHK</option>
-                        <option>2 BHK</option>
-                        <option>3 BHK</option>
-                        <option>4 BHK</option>
+                        <option value="1 RK">1 RK</option>
+                        <option value="1 BHK">1 BHK</option>
+                        <option value="2 BHK">2 BHK</option>
+                        <option value="3 BHK">3 BHK</option>
+                        <option value="4 BHK">4 BHK</option>
                     </select>
                 </div>
                 <div class="col-md-4 mb-3">
                     <label class="form-label">Floor*</label>
-                    <input type="number" class="form-control" name="floor" placeholder="Floor" required>
+                    <input type="number" class="form-control" th:field="*{floorNumber}" name="floor" placeholder="Floor" required>
                 </div>
                 <div class="col-md-4 mb-3">
                     <label class="form-label">Total Floor*</label>
-                    <input type="number" class="form-control" name="totalFloor" placeholder="Total Floors" required>
+                    <input type="number" class="form-control" th:field="*{totalFloors}" name="totalFloor" placeholder="Total Floors" required>
                 </div>
             </div>
 
@@ -90,11 +90,11 @@
                 <div class="col-md-4 mb-3">
                     <label class="form-label">Room Type*</label><br>
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="roomType" id="singleRoom" value="Single Room">
+                        <input class="form-check-input" type="radio" th:field="*{flatRoomType}" name="roomType" id="singleRoom" value="Single Room">
                         <label class="form-check-label" for="singleRoom">Single Room</label>
                     </div>
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="roomType" id="sharedRoom" value="Shared Room" checked>
+                        <input class="form-check-input" type="radio" th:field="*{flatRoomType}" name="roomType" id="sharedRoom" value="Shared Room" checked>
                         <label class="form-check-label" for="sharedRoom">Shared Room</label>
                     </div>
                 </div>
@@ -102,11 +102,11 @@
                 <div class="col-md-4 mb-3">
                     <label class="form-label">Tenant Type*</label><br>
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="tenantType" id="male" value="Male" checked>
+                        <input class="form-check-input" type="radio" th:field="*{preferredTenant}" name="tenantType" id="male" value="Male" checked>
                         <label class="form-check-label" for="male">Male</label>
                     </div>
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="tenantType" id="female" value="Female">
+                        <input class="form-check-input" type="radio" th:field="*{preferredTenant}" name="tenantType" id="female" value="Female">
                         <label class="form-check-label" for="female">Female</label>
                     </div>
                 </div>
@@ -115,27 +115,27 @@
             <div class="row">
                 <div class="col-md-4 mb-3">
                     <label class="form-label">Property Age*</label>
-                    <select class="form-select" name="propertyAge" required>
-                        <option value="">Select</option>
-                        <option>New</option>
-                        <option>1 to 3 year</option>
-                        <option>3 to 5 years</option>
-                        <option>5 to 10 years</option>
-                        <option>10+ years</option>
+                    <select class="form-select" th:field="*{propertyAge}" name="propertyAge" required>
+                        <<option value="">Select</option>
+                        <option value="New">New</option>
+                        <option value="1 to 3 year">1 to 3 year</option>
+                        <option value="3 to 5 years">3 to 5 years</option>
+                        <option value="5 to 10 years">5 to 10 years</option>
+                        <option value="10+ years">10+ years</option>
                     </select>
                 </div>
                 <div class="col-md-4 mb-3">
                     <label class="form-label">Facing*</label>
-                    <select class="form-select" name="facing" required>
+                    <select class="form-select" th:field="*{facing}" name="facing" required>
                         <option value="">Select</option>
-                        <option>North</option>
-                        <option>South</option>
-                        <option>East</option>
-                        <option>West</option>
-                        <option>North-East</option>
-                        <option>North-West</option>
-                        <option>South-East</option>
-                        <option>South-West</option>
+                        <option value="North">North</option>
+                        <option value="South">South</option>
+                        <option value="East">East</option>
+                        <option value="West">West</option>
+                        <option value="North-East">North-East</option>
+                        <option value="North-West">North-West</option>
+                        <option value="South-East">South-East</option>
+                        <option value="South-West">South-West</option>
                     </select>
                 </div>
             </div>
@@ -143,7 +143,7 @@
             <div class="col-md-6 mb-3">
                 <label class="form-label">Built Up Area*</label>
                 <div class="input-group">
-                    <input type="number" class="form-control" placeholder="Built Up Area" name="builtUpArea" required>
+                    <input type="number" class="form-control" th:field="*{builtUpArea}" placeholder="Built Up Area" name="builtUpArea" required>
                     <span class="input-group-text">Sq.ft</span>
                 </div>
             </div>
