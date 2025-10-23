@@ -34,16 +34,7 @@ public class Property {
     //@Column(nullable = false)
     private String propertyAd; // Buy, Rent, PG, Flatmates, Commercial, Plot
 
-
     private String apartmentType; // Apartment, Independent House, Gated Community Villa, Independent Villa, Farm House, Other
-
-    // Location Details
-    private String address;
-    private String city;
-    private String pincode;
-    private String landmark;
-    private String locality;
-    private String street;
 
     // Price Information
     private Double price;
@@ -101,10 +92,6 @@ public class Property {
     private String status = "AVAILABLE"; // AVAILABLE, SOLD, RENTED, UNDER_AGREEMENT
     private String approvalStatus = "PENDING"; // PENDING, APPROVED, REJECTED
 
-    // Map Coordinates
-    private Double latitude;
-    private Double longitude;
-
     // Contact Information
     private String contactName;
     private String contactEmail;
@@ -120,6 +107,10 @@ public class Property {
 
     @OneToMany(mappedBy = "property", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Photo> photos = new ArrayList<>();
+
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "location_id")
+    private Location location;
 
     // Timestamps
     private LocalDateTime createdAt;

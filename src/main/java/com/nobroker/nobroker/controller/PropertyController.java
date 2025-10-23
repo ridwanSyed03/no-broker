@@ -1,6 +1,7 @@
 package com.nobroker.nobroker.controller;
 
 import com.nobroker.nobroker.entity.Amenities;
+import com.nobroker.nobroker.entity.Location;
 import com.nobroker.nobroker.entity.Photo;
 import com.nobroker.nobroker.entity.Property;
 import com.nobroker.nobroker.service.PhotoService;
@@ -43,7 +44,9 @@ public class PropertyController {
             Model model) {
 
         Property property=new Property();
-        property.setCity(city);
+        Location location=new Location();
+        location.setCity(city);
+        property.setLocation(location);
         property.setPropertyCategory(propertyType);
         property.setPropertyAd(category);
 
@@ -53,6 +56,7 @@ public class PropertyController {
         model.addAttribute("property", property);
         model.addAttribute("amenities",new Amenities());
         model.addAttribute("photos", new Photo());
+        model.addAttribute("location",location);
         
         if(propertyType.equals("Residential") && category.equals("Rent")){
             return "residential-rent";
