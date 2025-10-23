@@ -13,7 +13,7 @@ public class PropertyServiceImpl implements PropertyService{
     }
 
     @Override
-    public void saveProperty(Property property) {
-        propertyRepository.save(property);
+    public Property saveProperty(Property property) {
+        return propertyRepository.save(property);
     }
 }
