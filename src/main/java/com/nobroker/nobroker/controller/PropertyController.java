@@ -1,7 +1,9 @@
 package com.nobroker.nobroker.controller;
 
 import com.nobroker.nobroker.entity.Amenities;
+import com.nobroker.nobroker.entity.Photo;
 import com.nobroker.nobroker.entity.Property;
+import com.nobroker.nobroker.service.PhotoService;
 import com.nobroker.nobroker.service.PropertyService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -9,13 +11,18 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.util.List;
 
 @Controller
 public class PropertyController {
     private final PropertyService propertyService;
+    private final PhotoService photoService;
 
-    public PropertyController(PropertyService propertyService) {
+    public PropertyController(PropertyService propertyService, PhotoService photoService) {
         this.propertyService = propertyService;
+        this.photoService = photoService;
     }
 
     @GetMapping("/")
@@ -45,6 +52,7 @@ public class PropertyController {
         model.addAttribute("category", category);
         model.addAttribute("property", property);
         model.addAttribute("amenities",new Amenities());
+        model.addAttribute("photos", new Photo());
         
         if(propertyType.equals("Residential") && category.equals("Rent")){
             return "residential-rent";
@@ -67,11 +75,20 @@ public class PropertyController {
     }
 
     @PostMapping("/property/save")
-    public String savePost(@ModelAttribute Property property, @ModelAttribute Amenities amenities) {
+    public String savePost(
+            @ModelAttribute Property property,
+            @ModelAttribute Amenities amenities,
+            @RequestParam("propertyImages") List<MultipartFile> propertyImages) {
+
         amenities.setProperty(property);
         property.setAmenities(amenities);
 
-        propertyService.saveProperty(property);
+        Property savedProperty=propertyService.saveProperty(property);
+
+        if (propertyImages != null && !propertyImages.isEmpty()) {
+            photoService.uploadPhotos(propertyImages, savedProperty);
+        }
+
         return "redirect:/post-property";
     }
 
