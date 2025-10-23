@@ -18,6 +18,11 @@ public class PropertyController {
         this.propertyService = propertyService;
     }
 
+    @GetMapping("/")
+    public String indexPage(){
+        return "index";
+    }
+
     @GetMapping("/post-property")
     public String showPropertyPage() {
         return "property-type";
