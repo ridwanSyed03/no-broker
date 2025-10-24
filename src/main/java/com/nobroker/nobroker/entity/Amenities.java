@@ -128,7 +128,7 @@ public class Amenities {
     private String roadType; // Tarred, Concrete, Mud, Gravel
     private boolean streetLight;
     private boolean drainage;
-    private boolean electricityConnection;
+    private String electricityConnection;
     private boolean waterConnection;
 
     // Plot/Land Features
@@ -165,6 +165,9 @@ public class Amenities {
     private boolean wheelchairAccessible;
     private boolean petFriendly;
     private boolean smokeFree;
+
+    private String sewageConnection;
+    private int roadWidth;
 
     // ===== TIMESTAMPS =====
     private LocalDateTime createdAt;
