@@ -86,11 +86,8 @@ public class PropertyController {
     @PostMapping("/property/save")
     public String savePost(
             @ModelAttribute Property property,
-            @ModelAttribute Amenities amenities,
             @RequestParam("propertyImages") List<MultipartFile> propertyImages) {
 
-        amenities.setProperty(property);
-        property.setAmenities(amenities);
 
         Property savedProperty=propertyService.saveProperty(property);
 

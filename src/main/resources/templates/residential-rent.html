@@ -439,17 +439,8 @@
 
                     <div class="row">
                         <div class="col-md-4 mb-3">
-                            <label class="form-label">Floor*</label>
-                            <select class="form-select" th:field="*{floorNumber}" required>
-                                <option value="">Select</option>
-                                <option value="0">Ground</option>
-                                <option value="1">1</option>
-                                <option value="2">2</option>
-                                <option value="3">3</option>
-                                <option value="4">4</option>
-                                <option value="5">5</option>
-                                <option value="6">6+</option>
-                            </select>
+                            <label class="form-label">Floor No*</label>
+                            <input type="number" class="form-control" th:field="*{floorNumber}" placeholder="floor no." required>
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Facing</label>
@@ -467,15 +458,7 @@
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Total Floor*</label>
-                            <select class="form-select" th:field="*{totalFloors}" required>
-                                <option value="">Select</option>
-                                <option value="1">1</option>
-                                <option value="2">2</option>
-                                <option value="3">3</option>
-                                <option value="4">4</option>
-                                <option value="5">5</option>
-                                <option value="6">6+</option>
-                            </select>
+                            <input type="number" class="form-control" th:field="*{totalFloors}" placeholder="Total floor" required>
                         </div>
                     </div>
                 </div>
@@ -522,10 +505,7 @@
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Mark Locality on Map</label>
-                        <p class="form-text">Set property location by using search box and move the map</p>
-                        <input type="text" class="form-control mb-2" th:field="*{location.address}" placeholder="Search your society or nearest landmark">
-                        <h2>Search Location</h2>
+                       <h2>Search Location</h2>
                         <input type="text" id="searchInput" placeholder="Enter location" oninput="searchLocations()">
                         <ul id="searchResults"></ul>
 
@@ -653,7 +633,7 @@
                                 <button type="button" class="counter-btn" onclick="decrementCounter('bathroom-counter')">-</button>
                                 <span id="bathroom-counter" class="counter-value">1</span>
                                 <button type="button" class="counter-btn" onclick="incrementCounter('bathroom-counter')">+</button>
-                                <input type="hidden" th:field="*{bathroom}" id="bathroom-input" value="1">
+                                <input type="hidden" th:field="*{residentialAmenities.bathrooms}" id="bathroom-input" value="1">
                             </div>
                         </div>
                         <div class="col-md-6 mb-3">
@@ -662,7 +642,7 @@
                                 <button type="button" class="counter-btn" onclick="decrementCounter('balcony-counter')">-</button>
                                 <span id="balcony-counter" class="counter-value">1</span>
                                 <button type="button" class="counter-btn" onclick="incrementCounter('balcony-counter')">+</button>
-                                <input type="hidden" th:field="*{balconies}" id="balcony-input" value="1">
+                                <input type="hidden" th:field="*{residentialAmenities.balcony}" id="balcony-input" value="1">
                             </div>
                         </div>
                     </div>
@@ -672,11 +652,11 @@
                             <label class="form-label">Pet Allowed*</label>
                             <div class="radio-group">
                                 <div class="radio-option">
-                                    <input type="radio" th:field="*{amenities.petsAllowed}" id="pet-no" th:value="false" checked>
+                                    <input type="radio" th:field="*{residentialAmenities.isPetAllowed}" id="pet-no" th:value="false" checked>
                                     <label for="pet-no">No</label>
                                 </div>
                                 <div class="radio-option">
-                                    <input type="radio" th:field="*{amenities.petsAllowed}" id="pet-yes" th:value="true">
+                                    <input type="radio" th:field="*{residentialAmenities.isPetAllowed}" id="pet-yes" th:value="true">
                                     <label for="pet-yes">Yes</label>
                                 </div>
                             </div>
@@ -685,11 +665,11 @@
                             <label class="form-label">Gym*</label>
                             <div class="radio-group">
                                 <div class="radio-option">
-                                    <input type="radio" th:field="*{amenities.gym}" id="gym-no" th:value="false" checked>
+                                    <input type="radio" th:field="*{residentialAmenities.isGymAvailable}" id="gym-no" th:value="false" checked>
                                     <label for="gym-no">No</label>
                                 </div>
                                 <div class="radio-option">
-                                    <input type="radio" th:field="*{amenities.gym}" id="gym-yes" th:value="true">
+                                    <input type="radio" th:field="*{residentialAmenities.isGymAvailable}" id="gym-yes" th:value="true">
                                     <label for="gym-yes">Yes</label>
                                 </div>
                             </div>
@@ -701,11 +681,11 @@
                             <label class="form-label">Non-Veg Allowed*</label>
                             <div class="radio-group">
                                 <div class="radio-option">
-                                    <input type="radio" th:field="*{amenities.nonVegAllowed}" id="nonveg-no" th:value="false" checked>
+                                    <input type="radio" th:field="*{residentialAmenities.isNonVegAllowed}" id="nonveg-no" th:value="false" checked>
                                     <label for="nonveg-no">No</label>
                                 </div>
                                 <div class="radio-option">
-                                    <input type="radio" th:field="*{amenities.nonVegAllowed}" id="nonveg-yes" th:value="true">
+                                    <input type="radio" th:field="*{residentialAmenities.isNonVegAllowed}" id="nonveg-yes" th:value="true">
                                     <label for="nonveg-yes">Yes</label>
                                 </div>
                             </div>
@@ -714,84 +694,84 @@
                             <label class="form-label">Gated Security*</label>
                             <div class="radio-group">
                                 <div class="radio-option">
-                                    <input type="radio" th:field="*{amenities.security}" id="security-no" th:value="false" checked>
+                                    <input type="radio" th:field="*{residentialAmenities.isGatedSecurity}" id="security-no" th:value="false" checked>
                                     <label for="security-no">No</label>
                                 </div>
                                 <div class="radio-option">
-                                    <input type="radio" th:field="*{amenities.security}" id="security-yes" th:value="true">
+                                    <input type="radio" th:field="*{residentialAmenities.isGatedSecurity}" id="security-yes" th:value="true">
                                     <label for="security-yes">Yes</label>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="mb-3">
-                        <label class="form-label">Contact Person Name*</label>
-                        <input type="text" class="form-control" th:field="*{contactName}" placeholder="Contact Name" required>
-                    </div>
+<!--                    <div class="mb-3">-->
+<!--                        <label class="form-label">Contact Person Name*</label>-->
+<!--                        <input type="text" class="form-control" th:field="*{contactName}" placeholder="Contact Name" required>-->
+<!--                    </div>-->
 
-                    <div class="mb-3">
-                        <label class="form-label">Contact Number</label>
-                        <div class="input-group">
-                            <span class="input-group-text">+91</span>
-                            <input type="tel" class="form-control" th:field="*{contactPhone}" placeholder="Contact Number">
-                        </div>
-                    </div>
+<!--                    <div class="mb-3">-->
+<!--                        <label class="form-label">Contact Number</label>-->
+<!--                        <div class="input-group">-->
+<!--                            <span class="input-group-text">+91</span>-->
+<!--                            <input type="tel" class="form-control" th:field="*{contactPhone}" placeholder="Contact Number">-->
+<!--                        </div>-->
+<!--                    </div>-->
                 </div>
 
                 <div class="form-section">
                     <h6 class="section-title">Select the available amenities:</h6>
                     <div class="amenities-grid">
                         <div class="amenity-item">
-                            <input type="checkbox" th:field="*{amenities.lift}" id="lift">
+                            <input type="checkbox" th:field="*{residentialAmenities.isLift}" id="lift">
                             <label for="lift">Lift</label>
                         </div>
                         <div class="amenity-item">
-                            <input type="checkbox" th:field="*{amenities.internet}" id="internet">
+                            <input type="checkbox" th:field="*{residentialAmenities.isInternetService}" id="internet">
                             <label for="internet">Internet Services</label>
                         </div>
                         <div class="amenity-item">
-                            <input type="checkbox" th:field="*{amenities.clubHouse}" id="club-house">
+                            <input type="checkbox" th:field="*{residentialAmenities.isClubHouse}" id="club-house">
                             <label for="club-house">Club House</label>
                         </div>
                         <div class="amenity-item">
-                            <input type="checkbox" th:field="*{amenities.intercom}" id="intercom">
+                            <input type="checkbox" th:field="*{residentialAmenities.isInterCom}" id="intercom">
                             <label for="intercom">Intercom</label>
                         </div>
                         <div class="amenity-item">
-                            <input type="checkbox" th:field="*{amenities.swimmingPool}" id="swimming-pool">
+                            <input type="checkbox" th:field="*{residentialAmenities.isSwimmingPool}" id="swimming-pool">
                             <label for="swimming-pool">Swimming Pool</label>
                         </div>
                         <div class="amenity-item">
-                            <input type="checkbox" th:field="*{amenities.childernPlayArea}" id="play-area">
+                            <input type="checkbox" th:field="*{residentialAmenities.isChildrenPlayArea}" id="play-area">
                             <label for="play-area">Children Play Area</label>
                         </div>
                         <div class="amenity-item">
-                            <input type="checkbox" th:field="*{amenities.fireSafety}" id="fire-safety">
+                            <input type="checkbox" th:field="*{residentialAmenities.isFireSafety}" id="fire-safety">
                             <label for="fire-safety">Fire Safety</label>
                         </div>
                         <div class="amenity-item">
-                            <input type="checkbox" th:field="*{amenities.park}" id="park">
+                            <input type="checkbox" th:field="*{residentialAmenities.isPark}" id="park">
                             <label for="park">Park</label>
                         </div>
                         <div class="amenity-item">
-                            <input type="checkbox" th:field="*{amenities.rainWaterHarvesting}" id="rain-water">
+                            <input type="checkbox" th:field="*{residentialAmenities.isRainWaterHarvesting}" id="rain-water">
                             <label for="rain-water">Rain Water Harvesting</label>
                         </div>
                         <div class="amenity-item">
-                            <input type="checkbox" th:field="*{amenities.sweageTreatmentPlant}" id="sewage-plant">
+                            <input type="checkbox" th:field="*{residentialAmenities.isSewageTreatmentPlant}" id="sewage-plant">
                             <label for="sewage-plant">Sewage Treatment Plant</label>
                         </div>
                         <div class="amenity-item">
-                            <input type="checkbox" th:field="*{amenities.housekeepingService}" id="house-keeping">
+                            <input type="checkbox" th:field="*{residentialAmenities.isHouseKeeping}" id="house-keeping">
                             <label for="house-keeping">House Keeping</label>
                         </div>
                         <div class="amenity-item">
-                            <input type="checkbox" th:field="*{amenities.powerBackup}" id="power-backup">
+                            <input type="checkbox" th:field="*{residentialAmenities.isPowerBackup}" id="power-backup">
                             <label for="power-backup">Power Backup</label>
                         </div>
                         <div class="amenity-item">
-                            <input type="checkbox" th:field="*{amenities.parking}" id="water-parking">
+                            <input type="checkbox" th:field="*{residentialAmenities.isVisitorParking}" id="water-parking">
                             <label for="water-parking">Parking</label>
                         </div>
                     </div>
@@ -832,55 +812,39 @@
                 <div class="form-section">
                     <h5 class="section-title">Schedule</h5>
 
-<!--                    <div class="mb-4">-->
-<!--                        <label class="form-label">Availability</label>-->
-<!--                        <div class="radio-group">-->
-<!--                            <div class="radio-option">-->
-<!--                                <input type="radio" th:field="${propertySchedule.availabilityType}" id="everyday" value="EVERYDAY" checked>-->
-<!--                                <label for="everyday">Everyday (Mon-Sun)</label>-->
-<!--                            </div>-->
-<!--                            <div class="radio-option">-->
-<!--                                <input type="radio" th:field="${propertySchedule.availabilityType}" id="weekday" value="WEEKDAY">-->
-<!--                                <label for="weekday">Weekday (Mon-Fri)</label>-->
-<!--                            </div>-->
-<!--                            <div class="radio-option">-->
-<!--                                <input type="radio" th:field="${propertySchedule.availabilityType}" id="weekend" value="WEEKEND">-->
-<!--                                <label for="weekend">Weekend (Sat, Sun)</label>-->
-<!--                            </div>-->
-<!--                        </div>-->
-<!--                    </div>-->
+                    <div class="mb-4">
+                        <label class="form-label">Availability</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" th:field="*{availabilityType}" id="everyday" value="EVERYDAY" checked>
+                                <label for="everyday">Everyday (Mon-Sun)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" th:field="*{availabilityType}" id="weekday" value="WEEKDAY">
+                                <label for="weekday">Weekday (Mon-Fri)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" th:field="*{availabilityType}" id="weekend" value="WEEKEND">
+                                <label for="weekend">Weekend (Sat, Sun)</label>
+                            </div>
+                        </div>
+                    </div>
 
-<!--                    <div class="mb-3">-->
-<!--                        <label class="form-label">Select Time Schedule</label>-->
-<!--                        <div class="time-schedule">-->
-<!--                            <div class="time-input">-->
-<!--                                <label>Start time</label>-->
-<!--                                <input type="time" class="form-control" th:field="${propertySchedule.startTime}">-->
-<!--                            </div>-->
-<!--                            <div class="time-input">-->
-<!--                                <label>End time</label>-->
-<!--                                <input type="time" class="form-control" th:field="${propertySchedule.endTime}">-->
-<!--                            </div>-->
-<!--                        </div>-->
-<!--                        <div class="form-check mt-2">-->
-<!--                            <input class="form-check-input" type="checkbox" th:field="${propertySchedule.availableAllDay}" id="all-day">-->
-<!--                            <label class="form-check-label" for="all-day">Available All Day</label>-->
-<!--                        </div>-->
-<!--                    </div>-->
+                    <div class="mb-3">
+                        <label class="form-label">Select Time Schedule</label>
+                        <div class="time-schedule">
+                            <div class="time-input">
+                                <label>Start time</label>
+                                <input type="time" class="form-control" th:field="*{startTime}">
+                            </div>
+                            <div class="time-input">
+                                <label>End time</label>
+                                <input type="time" class="form-control" th:field="*{endTime}">
+                            </div>
+                        </div>
+                    </div>
 
-<!--                    <div class="mb-3">-->
-<!--                        <label class="form-label">Contact Person Name*</label>-->
-<!--                        <input type="text" class="form-control" th:field="*{contactName}" placeholder="Contact Name" required>-->
-<!--                    </div>-->
-
-<!--                    <div class="mb-3">-->
-<!--                        <label class="form-label">Contact Number*</label>-->
-<!--                        <div class="input-group">-->
-<!--                            <span class="input-group-text">+91</span>-->
-<!--                            <input type="tel" class="form-control" th:field="*{contactPhone}" placeholder="Contact Number" required>-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                </div>-->
+                </div>
 
                 <div class="d-flex justify-content-between">
                     <button type="button" class="btn btn-outline-primary" onclick="showSection('gallery')">Back</button>
@@ -998,46 +962,50 @@
     });
 
 
-     const map = L.map('map').setView([20, 0], 2);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© OpenStreetMap contributors'
-    }).addTo(map);
+  // Initialize map
+const map = L.map('map').setView([20, 0], 2);
 
-    let marker;
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors'
+}).addTo(map);
 
-    async function searchLocations() {
-        const query = document.getElementById('searchInput').value;
-        const resultsList = document.getElementById('searchResults');
-        resultsList.innerHTML = '';
+let marker;
 
-        if (!query) return;
+// -------------------- SEARCH FUNCTION --------------------
+async function searchLocations() {
+    const query = document.getElementById('searchInput').value;
+    const resultsList = document.getElementById('searchResults');
+    resultsList.innerHTML = '';
 
-        // Call Nominatim directly from the frontend
-        const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&limit=5`;
+    if (!query) return;
 
-        const response = await fetch(url, {
-            headers: {
-                'User-Agent': 'LeafletDemo/1.0' // Nominatim requires a User-Agent
-            }
-        });
-        const locations = await response.json();
+    // Call Nominatim directly from the frontend
+    const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&limit=5`;
 
-        locations.forEach(loc => {
-            const li = document.createElement('li');
-            li.textContent = loc.display_name;
-            li.onclick = () => showOnMap(loc);
-            resultsList.appendChild(li);
-        });
-    }
+    const response = await fetch(url, {
+        headers: {
+            'User-Agent': 'LeafletDemo/1.0'
+        }
+    });
 
-        async function selectCity() {
-    // Get selected city from dropdown
+    const locations = await response.json();
+
+    locations.forEach(loc => {
+        const li = document.createElement('li');
+        li.textContent = loc.display_name;
+        li.onclick = () => showOnMap(loc);
+        resultsList.appendChild(li);
+    });
+}
+
+// -------------------- SELECT CITY FUNCTION --------------------
+async function selectCity() {
     const citySelect = document.getElementById('citySelect');
     const city = citySelect.value;
-      console.log("Selected CITY: "+ city);
-    if (!city) return; // if no city selected, exit
+    console.log("Selected CITY: " + city);
 
-    // Call Nominatim API to get the city coordinates
+    if (!city) return;
+
     const url = `https://nominatim.openstreetmap.org/search?city=${encodeURIComponent(city)}&format=json&limit=1`;
 
     try {
@@ -1053,17 +1021,14 @@
             const lat = parseFloat(loc.lat);
             const lon = parseFloat(loc.lon);
 
-            // Remove previous marker if it exists
             if (marker) map.removeLayer(marker);
 
-            // Add new marker and zoom to city
             marker = L.marker([lat, lon]).addTo(map)
                 .bindPopup(loc.display_name)
                 .openPopup();
 
-            map.setView([lat, lon], 11); // zoom in to the city
+            map.setView([lat, lon], 11);
 
-            // Optional: store coordinates in hidden fields if present
             const latInput = document.getElementById('latitude');
             const lonInput = document.getElementById('longitude');
             if (latInput && lonInput) {
@@ -1073,34 +1038,34 @@
         } else {
             alert("City not found on the map");
         }
-
     } catch (error) {
         console.error("Error fetching city location:", error);
     }
 }
-    function showOnMap(loc) {
-        if (marker) map.removeLayer(marker);
 
-        const lat = parseFloat(loc.lat);
-        const lon = parseFloat(loc.lon);
+// -------------------- SHOW ON MAP FUNCTION --------------------
+function showOnMap(loc) {
+    if (marker) map.removeLayer(marker);
 
-        marker = L.marker([lat, lon]).addTo(map)
-            .bindPopup(loc.display_name)
-            .openPopup();
+    const lat = parseFloat(loc.lat);
+    const lon = parseFloat(loc.lon);
 
-        map.setView([lat, lon], 13);
-        document.getElementById('searchResults').innerHTML = '';
-        document.getElementById('searchInput').value = loc.display_name;
-        const latInput = document.getElementById('latitude');
-        const lonInput = document.getElementById('longitude');
-            if (latInput && lonInput) {
-                latInput.value = lat;
-                lonInput.value = lon;
-            }
-        } else {
-            alert("City not found on the map");
-        }
+    marker = L.marker([lat, lon]).addTo(map)
+        .bindPopup(loc.display_name)
+        .openPopup();
+
+    map.setView([lat, lon], 13);
+
+    document.getElementById('searchResults').innerHTML = '';
+    document.getElementById('searchInput').value = loc.display_name;
+
+    const latInput = document.getElementById('latitude');
+    const lonInput = document.getElementById('longitude');
+    if (latInput && lonInput) {
+        latInput.value = lat;
+        lonInput.value = lon;
     }
+}
 </script>
 </body>
 </html>
