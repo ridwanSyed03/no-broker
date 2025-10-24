@@ -276,7 +276,7 @@
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label">City*</label>
-                        <select class="form-select" name="city" required>
+                        <select class="form-select" th:field="*{location.city}" name="city" required>
                             <option value="">Select</option>
                             <option value="Bangalore">Bangalore</option>
                             <option value="Pune">Pune</option>
@@ -293,14 +293,14 @@
                     </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Locality*</label>
-                        <input type="text" class="form-control" placeholder="Enter location / society name" required>
+                        <input type="text" th:field="*{location.locality}" class="form-control" placeholder="Enter location / society name" required>
                     </div>
                 </div>
 
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Landmark / Street*</label>
-                        <input type="text" class="form-control" placeholder="e.g. Evergreen street" required>
+                        <input type="text" th:field="*{location.landmark}" class="form-control" placeholder="e.g. Evergreen street" required>
                     </div>
                 </div>
 
@@ -319,7 +319,7 @@
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Expected Rent *</label>
                         <div class="input-group" style="max-width: 500px;">
-                            <input type="number" class="form-control" placeholder="Enter Amount" required>
+                            <input type="number" th:field="*{expectedRent}" class="form-control" placeholder="Enter Amount" required>
                             <span class="input-group-text">/ Month</span>
                         </div>
                         <div class="checkbox-option mt-2">
@@ -329,7 +329,7 @@
                     </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Expected Deposit*</label>
-                        <input type="number" class="form-control" placeholder="Enter Amount" required>
+                        <input type="number" th:field="*{securityDeposit}" class="form-control" placeholder="Enter Amount" required>
                     </div>
                 </div>
 
@@ -339,7 +339,7 @@
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Maintenance Amount *</label>
                         <div class="input-group" style="max-width: 500px;">
-                            <input type="number" class="form-control" placeholder="Enter Amount" required>
+                            <input type="number" th:field="*{maintenanceCost}" class="form-control" placeholder="Enter Amount" required>
                             <span class="input-group-text">/ Month</span>
                         </div>
                     </div>
@@ -355,7 +355,7 @@
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Furnishing *</label>
-                        <select class="form-select" name="furnishing" required>
+                        <select th:field="*{furnishing}" class="form-select" name="furnishing" required>
                             <option value="">Select</option>
                             <option value="Fully furnished">Fully furnished</option>
                             <option value="Semi-furnished">Semi-furnished</option>
@@ -364,7 +364,7 @@
                     </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Parking *</label>
-                        <select class="form-select" name="parking" required>
+                        <select class="form-select" th:field="*{parkingType}" name="parking" required>
                             <option value="">Select</option>
                             <option value="Bike">Bike</option>
                             <option value="Car">Car</option>
@@ -395,7 +395,7 @@
                 <div class="row">
                     <div class="col-md-4 mb-3">
                         <label class="form-label">Attached Bathroom *</label>
-                        <select class="form-select" name="attachedBathroom" required>
+                        <select th:field="*{amenities.attachedBathroom}" class="form-select" name="attachedBathroom" required>
                             <option value="">Select</option>
                             <option value="true">Yes</option>
                             <option value="false">No</option>
@@ -403,7 +403,7 @@
                     </div>
                     <div class="col-md-4 mb-3">
                         <label class="form-label">AC Room *</label>
-                        <select class="form-select" name="acRoom" required>
+                        <select th:field="*{amenities.airConditioner}" class="form-select" name="acRoom" required>
                             <option value="">Select</option>
                             <option value="true">Yes</option>
                             <option value="false">No</option>
@@ -411,7 +411,7 @@
                     </div>
                     <div class="col-md-4 mb-3">
                         <label class="form-label">Balcony</label>
-                        <select class="form-select" name="balcony">
+                        <select th:field="*{amenities.balcony}" class="form-select" name="balcony">
                             <option value="">Select</option>
                             <option value="true">Yes</option>
                             <option value="false">No</option>
@@ -424,7 +424,7 @@
                 <div class="row">
                     <div class="col-md-4 mb-3">
                         <label class="form-label">Non-Veg Allowed *</label>
-                        <select class="form-select" name="nonVegAllowed" required>
+                        <select th:field="*{amenities.nonVegAllowed}" class="form-select" name="nonVegAllowed" required>
                             <<option value="">Select</option>
                             <option value="true">Yes</option>
                             <option value="false">No</option>
@@ -432,7 +432,7 @@
                     </div>
                     <div class="col-md-4 mb-3">
                         <label class="form-label">Smoking Allowed</label>
-                        <select class="form-select" name="smokingAllowed">
+                        <select  th:field="*{amenities.smokeFree}" class="form-select" name="smokingAllowed">
                             <option value="">Select</option>
                             <option value="true">Yes</option>
                             <option value="false">No</option>
@@ -440,7 +440,7 @@
                     </div>
                     <div class="col-md-4 mb-3">
                         <label class="form-label">Drinking Allowed</label>
-                        <select class="form-select" name="drinking allowed">
+                        <select th:field="*{amenities.alcoholAllowed}" class="form-select" name="drinking allowed">
                             <option value="">Select</option>
                             <option value="true">Yes</option>
                             <option value="false">No</option>
@@ -454,7 +454,7 @@
                 <div class="row">
                     <div class="col-md-4 mb-3">
                         <label class="form-label">Gym *</label>
-                        <select class="form-select" name="gym" required>
+                        <select th:field="*{amenities.gym}" class="form-select" name="gym" required>
                             <option value="">Select</option>
                             <option value="true">Yes</option>
                             <option value="false">No</option>
@@ -474,7 +474,7 @@
 
                 <div class="mb-4">
                     <label class="form-label">Water Supply</label>
-                    <select class="form-select" name="waterSupply">
+                    <select th:field="*{amenities.waterSupplyType}" class="form-select" name="waterSupply">
                         <option value="">Select</option>
                         <option value="Corporation">Corporation</option>
                         <option value="Borewell">Borewell</option>
@@ -490,19 +490,19 @@
                         <!-- Column 1 -->
                         <div class="col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Lift" id="lift">
+                                <input class="form-check-input" th:field="*{amenities.lift}" type="checkbox" value="Lift" id="lift">
                                 <label class="form-check-label" for="lift">Lift</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Swimming Pool" id="swimmingPool">
+                                <input class="form-check-input" th:field="*{amenities.swimmingPool}" type="checkbox" value="Swimming Pool" id="swimmingPool">
                                 <label class="form-check-label" for="swimmingPool">Swimming Pool</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Club House" id="clubHouse">
+                                <input class="form-check-input" th:field="*{amenities.clubHouse}" type="checkbox" value="Club House" id="clubHouse">
                                 <label class="form-check-label" for="clubHouse">Club House</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Power Backup" id="powerBackup">
+                                <input class="form-check-input" th:field="*{amenities.powerBackup}" type="checkbox" value="Power Backup" id="powerBackup">
                                 <label class="form-check-label" for="powerBackup">Power Backup</label>
                             </div>
                         </div>
@@ -510,19 +510,19 @@
                         <!-- Column 2 -->
                         <div class="col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Park" id="park">
+                                <input class="form-check-input" th:field="*{amenities.parking}" type="checkbox" value="Park" id="park">
                                 <label class="form-check-label" for="park">Park</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Shopping Center" id="shoppingCenter">
+                                <input class="form-check-input" th:field="*{amenities.shoppingCenter}" type="checkbox" value="Shopping Center" id="shoppingCenter">
                                 <label class="form-check-label" for="shoppingCenter">Shopping Center</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="House Keeping" id="houseKeeping">
+                                <input class="form-check-input" th:field="*{amenities.housekeepingService}" type="checkbox" value="House Keeping" id="houseKeeping">
                                 <label class="form-check-label" for="houseKeeping">House Keeping</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Intercom" id="intercom">
+                                <input class="form-check-input" th:field="*{amenities.intercom}" type="checkbox" value="Intercom" id="intercom">
                                 <label class="form-check-label" for="intercom">Intercom</label>
                             </div>
                         </div>
@@ -530,11 +530,11 @@
                         <!-- Column 3 -->
                         <div class="col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Gas Pipeline" id="gasPipeline">
+                                <input class="form-check-input" th:field="*{amenities.gasPipeline}" type="checkbox" value="Gas Pipeline" id="gasPipeline">
                                 <label class="form-check-label" for="gasPipeline">Gas Pipeline</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Sewage Treatment Plant" id="sewagePlant">
+                                <input class="form-check-input" th:field="*{amenities.sweageTreatmentPlant}" type="checkbox" value="Sewage Treatment Plant" id="sewagePlant">
                                 <label class="form-check-label" for="sewagePlant">Sewage Treatment Plant</label>
                             </div>
                             <div class="form-check">
@@ -542,7 +542,7 @@
                                 <label class="form-check-label" for="visitorParking">Visitor Parking</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Fire Safety" id="fireSafety">
+                                <input class="form-check-input" th:field="*{amenities.fireSafety}" type="checkbox" value="Fire Safety" id="fireSafety">
                                 <label class="form-check-label" for="fireSafety">Fire Safety</label>
                             </div>
                         </div>
@@ -603,10 +603,6 @@
                         <div class="d-flex align-items-center gap-2">
                             <input type="time" class="form-control time-input" th:field="*{startTime}" placeholder="Start time">
                             <input type="time" class="form-control time-input" th:field="*{endTime}" placeholder="End time">
-                        </div>
-                        <div class="form-check mt-2">
-                            <input class="form-check-input" type="checkbox" th:field="*{availableAllDay}" id="allDay">
-                            <label class="form-check-label" for="allDay">Available All Day</label>
                         </div>
                     </div>
                 </div>
