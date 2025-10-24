@@ -8,6 +8,7 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -95,11 +96,17 @@ public class Property {
     // Status & Approval
     private String status = "AVAILABLE"; // AVAILABLE, SOLD, RENTED, UNDER_AGREEMENT
     private String approvalStatus = "PENDING"; // PENDING, APPROVED, REJECTED
+    private String availabilityType;
+
+    private LocalTime startTime;
+    private LocalTime endTime;
 
     // Contact Information
     private String contactName;
     private String contactEmail;
     private String contactPhone;
+
+    private boolean depositNegotiable;
 
     // Relationships
 //    @ManyToOne(fetch = FetchType.LAZY)

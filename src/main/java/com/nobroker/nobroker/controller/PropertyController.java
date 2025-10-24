@@ -57,6 +57,8 @@ public class PropertyController {
         model.addAttribute("amenities",new Amenities());
         model.addAttribute("photos", new Photo());
         model.addAttribute("location",location);
+
+        System.out.println(propertyType+" "+category);
         
         if(propertyType.equals("Residential") && category.equals("Rent")){
             return "residential-rent";
@@ -70,8 +72,11 @@ public class PropertyController {
         else if(propertyType.equals("Residential")&&category.equals("Flatmates")){
             return "residential-flatmates";
         }
-        else if(propertyType.equals("Commercial")){
-            return "commercial-buy-sale";
+        else if(propertyType.equals("Commercial")&&category.equals("Rent")){
+            return "commercial-rent";
+        }
+        else if(propertyType.equals("Commercial")&&category.equals("Resale")){
+            return "commercial-sale";
         }
         else{
             return "land-plot";

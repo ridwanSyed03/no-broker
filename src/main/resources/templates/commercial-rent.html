@@ -172,7 +172,7 @@
 
                 <div class="mb-3">
                     <label class="form-label">Property Type*</label>
-                    <select class="form-select" name="propertyType" required>
+                    <select class="form-select" th:field="*{commercialType}" name="propertyType" required>
                         <option value="">Select</option>
                         <option value="Office Space">Office Space</option>
                         <option value="Co-Working">Co-Working</option>
@@ -188,7 +188,7 @@
 
                 <div class="mb-3">
                     <label class="form-label">Age of Property*</label>
-                    <select class="form-select" name="propertyAge" required>
+                    <select class="form-select" th:field="*{propertyAge}" name="propertyAge" required>
                         <option value="">Select</option>
                         <option value="New">New</option>
                         <option value="1-5 Years">1-5 Years</option>
@@ -200,14 +200,14 @@
                 <div class="mb-3">
                     <label class="form-label">Super Built Up Area*</label>
                     <div class="input-group">
-                        <input type="number" class="form-control" placeholder="Super Built Up Area" name="superBuiltUpArea" required>
+                        <input type="number" th:field="*{builtUpArea}" class="form-control" placeholder="Super Built Up Area" name="superBuiltUpArea" required>
                         <span class="input-group-text">Sq.ft</span>
                     </div>
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label">Furnishing*</label>
-                    <select class="form-select" name="furnishing" required>
+                    <select class="form-select" th:field="*{furnishing}" name="furnishing" required>
                         <option value="">Select</option>
                         <option value="Fully Furnished">Fully Furnished</option>
                         <option value="Semi Furnished">Semi Furnished</option>
@@ -217,11 +217,11 @@
                 <div class="row">
                     <div class="col-md-4 mb-3">
                         <label class="form-label">Floor*</label>
-                        <input type="number" class="form-control" name="floor" placeholder="Floor" required>
+                        <input type="number" th:field="*{floorNumber}" class="form-control" name="floor" placeholder="Floor" required>
                     </div>
                     <div class="col-md-4 mb-3">
                         <label class="form-label">Total Floor*</label>
-                        <input type="number" class="form-control" name="totalFloor" placeholder="Total Floors" required>
+                        <input type="number" th:field="*{totalFloors}" class="form-control" name="totalFloor" placeholder="Total Floors" required>
                     </div>
                 </div>
 
@@ -238,7 +238,7 @@
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label">City*</label>
-                        <select class="form-select" name="city" required>
+                        <select class="form-select" th:field="*{location.city}" name="city" required>
                             <option value="">Select</option>
                             <option value="Bangalore">Bangalore</option>
                             <option value="Pune">Pune</option>
@@ -255,18 +255,18 @@
                     </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Locality*</label>
-                        <input type="text" class="form-control" placeholder="Enter location / society name" required>
+                        <input type="text" th:field="*{location.locality}" class="form-control" placeholder="Enter location / society name" required>
                     </div>
                 </div>
 
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Street / Area*</label>
-                        <input type="text" class="form-control" placeholder="e.g. Evergreen street" required>
+                        <input type="text" th:field="*{location.street}" class="form-control" placeholder="e.g. Evergreen street" required>
                     </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Landmark</label>
-                        <input type="text" class="form-control" placeholder="Enter nearby landmark" th:field="*{location.landmark}">
+                        <input type="text" th:field="*{location.landmark}" class="form-control" placeholder="Enter nearby landmark">
                     </div>
                 </div>
 
@@ -298,19 +298,19 @@
                     <label class="form-label">Deposit *</label>
                     <input type="number" class="form-control" name="deposit" placeholder="Enter Amount" required>
                     <div class="checkbox-option mt-2">
-                        <input type="checkbox" id="depositNegotiable" name="depositNegotiable">
+                        <input type="checkbox" th:field="*{depositNegotiable}" id="depositNegotiable" name="depositNegotiable">
                         <label for="rentNegotiable">Deposit Negotiable</label>
                     </div>
                 </div>
 
-                <div class="col-md-3 mb-3">
-                    <label class="form-label">Lease Duration (Years)</label>
-                    <input type="number" class="form-control" name="leaseDuration" placeholder="Lease Duration">
-                </div>
-                <div class="col-md-3 mb-3">
-                    <label class="form-label">Lease Period (Years)</label>
-                    <input type="number" class="form-control" name="leasePeriod" placeholder="Lease Period">
-                </div>
+<!--                <div class="col-md-3 mb-3">-->
+<!--                    <label class="form-label">Lease Duration (Years)</label>-->
+<!--                    <input type="number" class="form-control" name="leaseDuration" placeholder="Lease Duration">-->
+<!--                </div>-->
+<!--                <div class="col-md-3 mb-3">-->
+<!--                    <label class="form-label">Lease Period (Years)</label>-->
+<!--                    <input type="number" class="form-control" name="leasePeriod" placeholder="Lease Period">-->
+<!--                </div>-->
 
                 <div class="divider"></div>
 
@@ -336,20 +336,18 @@
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Power Backup *</label>
-                        <select class="form-select" name="powerBackup" required>
+                        <select class="form-select" th:field="*{amenities.powerBackup}" name="powerBackup" required>
                             <option value="">Select</option>
-                            <option value="Full">Full</option>
-                            <option value="DG Backup">DG Backup</option>
-                            <option value="Need to Arrange">Need to Arrange</option>
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
                         </select>
                     </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Lift *</label>
-                        <select class="form-select" name="lift" required>
+                        <select class="form-select" th:field="*{amenities.lift}" name="lift" required>
                             <option value="">Select</option>
-                            <option value="None">None</option>
-                            <option value="Personal">Personal</option>
-                            <option value="Common">Common</option>
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
                         </select>
                     </div>
                 </div>
@@ -357,20 +355,18 @@
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Parking *</label>
-                        <select class="form-select" name="parking" required>
+                        <select class="form-select" th:field="*{amenities.parking}" name="parking" required>
                             <option value="">Select</option>
-                            <option value="Public And Reserved">Public And Reserved</option>
-                            <option value="Reserved">Reserved</option>
-                            <option value="Public">Public</option>
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
                         </select>
                     </div>
                     <div class="col-md-6 mb-3">
-                        <label class="form-label">Washroom(s) *</label>
-                        <select class="form-select" name="washroom" required>
+                        <label class="form-label">Attached Washroom(s) *</label>
+                        <select class="form-select" th:field="*{amenities.attachedBathroom}" name="washroom" required>
                             <option value="">Select</option>
-                            <option value="Shared">Shared</option>
-                            <option value="No Washroom">No Washroom</option>
-                            <option value="Private">Private</option>
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
                         </select>
                     </div>
                 </div>
@@ -380,16 +376,16 @@
                         <label class="form-label">Water Storage Facility</label>
                         <select class="form-select" name="waterStorage">
                             <option value="">Select</option>
-                            <option value="Yes">Yes</option>
-                            <option value="No">No</option>
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
                         </select>
                     </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Security</label>
-                        <select class="form-select" name="security">
+                        <select class="form-select" th:field="*{amenities.security}" name="security">
                             <option value="">Select</option>
-                            <option value="Yes">Yes</option>
-                            <option value="No">No</option>
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
                         </select>
                     </div>
                 </div>
@@ -397,39 +393,39 @@
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Wifi</label>
-                        <select class="form-select" name="wifi">
+                        <select class="form-select" th:field="*{amenities.wifi}" name="wifi">
                             <option value="">Select</option>
-                            <option value="Yes">Yes</option>
-                            <option value="No">No</option>
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
                         </select>
                     </div>
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Current Property Condition?</label>
-                        <select class="form-select" name="condition">
-                            <option value="">Select</option>
-                            <option value="Vacant">Vacant</option>
-                            <option value="Currently rented/leased">Currently rented/leased</option>
-                            <option value="Own Business">Own Business</option>
-                            <option value="New Property">New Property</option>
-                        </select>
-                    </div>
+<!--                    <div class="col-md-6 mb-3">-->
+<!--                        <label class="form-label">Current Property Condition?</label>-->
+<!--                        <select class="form-select" name="condition">-->
+<!--                            <option value="">Select</option>-->
+<!--                            <option value="Vacant">Vacant</option>-->
+<!--                            <option value="Currently rented/leased">Currently rented/leased</option>-->
+<!--                            <option value="Own Business">Own Business</option>-->
+<!--                            <option value="New Property">New Property</option>-->
+<!--                        </select>-->
+<!--                    </div>-->
                 </div>
 
-                <div class="col-md-6 mb-3">
-                    <label class="form-label">What business is currently running?</label>
-                    <select class="form-select" name="business">
-                        <option value="">Select</option>
-                        <option value="Office">Office</option>
-                        <option value="Restaurant/Cafe">Restaurant/Cafe</option>
-                        <option value="Salon/Spa">Salon/Spa</option>
-                        <option value="Store/Showroom">Store/Showroom</option>
-                        <option value="Cloud Kitchen">Cloud Kitchen</option>
-                        <option value="Warehouse/Godown">Warehouse/Godown</option>
-                        <option value="Clinic">Clinic</option>
-                        <option value="School/Institute">School/Institute</option>
-                        <option value="Other Business">Other Business</option>
-                    </select>
-                </div>
+<!--                <div class="col-md-6 mb-3">-->
+<!--                    <label class="form-label">What business is currently running?</label>-->
+<!--                    <select class="form-select" name="business">-->
+<!--                        <option value="">Select</option>-->
+<!--                        <option value="Office">Office</option>-->
+<!--                        <option value="Restaurant/Cafe">Restaurant/Cafe</option>-->
+<!--                        <option value="Salon/Spa">Salon/Spa</option>-->
+<!--                        <option value="Store/Showroom">Store/Showroom</option>-->
+<!--                        <option value="Cloud Kitchen">Cloud Kitchen</option>-->
+<!--                        <option value="Warehouse/Godown">Warehouse/Godown</option>-->
+<!--                        <option value="Clinic">Clinic</option>-->
+<!--                        <option value="School/Institute">School/Institute</option>-->
+<!--                        <option value="Other Business">Other Business</option>-->
+<!--                    </select>-->
+<!--                </div>-->
 
                 <!-- Navigation with Back button -->
                 <div class="form-navigation">
@@ -485,10 +481,6 @@
                         <div class="d-flex align-items-center gap-2">
                             <input type="time" class="form-control time-input" th:field="*{startTime}" placeholder="Start time">
                             <input type="time" class="form-control time-input" th:field="*{endTime}" placeholder="End time">
-                        </div>
-                        <div class="form-check mt-2">
-                            <input class="form-check-input" type="checkbox" th:field="*{availableAllDay}" id="allDay">
-                            <label class="form-check-label" for="allDay">Available All Day</label>
                         </div>
                     </div>
                 </div>
