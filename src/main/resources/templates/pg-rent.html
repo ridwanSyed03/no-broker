@@ -1,43 +1,376 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en" xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>PG Property Form</title>-->
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">-->
+<!--    <style>-->
+<!--        body { background-color: #f9f9f9; padding: 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }-->
+<!--        .main-container { display: flex; gap: 30px; max-width: 1200px; margin: 0 auto; }-->
+<!--        .nav-sidebar { flex: 0 0 250px; background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); height: fit-content; }-->
+<!--        .form-container { flex: 1; background: #fff; border-radius: 8px; padding: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }-->
+<!--        .nav-btn { display: block; width: 100%; text-align: left; padding: 12px 15px; margin-bottom: 8px; border: none; background: #f8f9fa; border-radius: 5px; color: #666; font-weight: 500; cursor: pointer; }-->
+<!--        .nav-btn.active { background: #00a884; color: #fff; }-->
+<!--        .form-section { display: none; }-->
+<!--        .form-section.active { display: block; }-->
+<!--        .form-title { color: #00a884; font-weight: 600; margin-bottom: 25px; font-size: 1.5rem; }-->
+<!--        .btn-save { background-color: #00a884; color: #fff; border: none; padding: 10px 30px; border-radius: 5px; font-weight: 500; cursor: pointer; }-->
+<!--        .btn-save:hover { background-color: #008f70; }-->
+<!--        .radio-group { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 10px; }-->
+<!--        .radio-option { display: flex; align-items: center; gap: 8px; }-->
+<!--        .checkbox-group { display: flex; flex-wrap: wrap; gap: 15px; }-->
+<!--        .checkbox-option { display: flex; align-items: center; gap: 8px; }-->
+<!--        .navigation-buttons { display: flex; justify-content: space-between; margin-top: 20px; }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--<div class="main-container">-->
+<!--    &lt;!&ndash; Sidebar &ndash;&gt;-->
+<!--    <div class="nav-sidebar">-->
+<!--        <button class="nav-btn active" data-section="room-details">Room Details</button>-->
+<!--        <button class="nav-btn" data-section="location">Location</button>-->
+<!--        <button class="nav-btn" data-section="amenities">Amenities</button>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Form Container &ndash;&gt;-->
+<!--    <div class="form-container">-->
+<!--        <form th:action="@{/property/save}" th:object="${property}" method="post">-->
+
+<!--            &lt;!&ndash; ROOM DETAILS SECTION &ndash;&gt;-->
+<!--            <div class="form-section active" id="room-details">-->
+<!--                <h4 class="form-title">Room Details</h4>-->
+<!--                <div class="mb-3">-->
+<!--                    <label class="form-label">Select Room Type *</label>-->
+<!--                    <div class="radio-group">-->
+<!--                        <div class="radio-option">-->
+<!--                            <input type="radio" th:field="*{pgRoomType}" id="singleRoom" value="SINGLE" required>-->
+<!--                            <label for="singleRoom">Single</label>-->
+<!--                        </div>-->
+<!--                        <div class="radio-option">-->
+<!--                            <input type="radio" th:field="*{pgRoomType}" id="doubleRoom" value="DOUBLE">-->
+<!--                            <label for="doubleRoom">Double</label>-->
+<!--                        </div>-->
+<!--                        <div class="radio-option">-->
+<!--                            <input type="radio" th:field="*{pgRoomType}" id="tripleRoom" value="TRIPLE">-->
+<!--                            <label for="tripleRoom">Triple</label>-->
+<!--                        </div>-->
+<!--                        <div class="radio-option">-->
+<!--                            <input type="radio" th:field="*{pgRoomType}" id="fourSharing" value="FOUR_SHARING">-->
+<!--                            <label for="fourSharing">Four Sharing</label>-->
+<!--                        </div>-->
+<!--                        <div class="radio-option">-->
+<!--                            <input type="radio" th:field="*{pgRoomType}" id="dormitory" value="DORMITORY">-->
+<!--                            <label for="dormitory">Dormitory</label>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+
+<!--                <div class="mb-3">-->
+<!--                    <label class="form-label">Expected Rent (₹) *</label>-->
+<!--                    <input type="number" th:field="*{expectedRent}" class="form-control" placeholder="Enter rent per person" required>-->
+<!--                </div>-->
+
+<!--                <div class="mb-3">-->
+<!--                    <label class="form-label">Security Deposit (₹)</label>-->
+<!--                    <input type="number" th:field="*{securityDeposit}" class="form-control" placeholder="Enter security deposit">-->
+<!--                </div>-->
+
+<!--                <div class="navigation-buttons">-->
+<!--                    <div></div> &lt;!&ndash; Empty for back button space &ndash;&gt;-->
+<!--                    <button type="button" class="btn-save next-btn">Save & Continue</button>-->
+<!--                </div>-->
+<!--            </div>-->
+
+<!--            &lt;!&ndash; LOCATION SECTION &ndash;&gt;-->
+<!--            <div class="form-section" id="location">-->
+<!--                <h4 class="form-title">Location Details</h4>-->
+<!--                <div class="mb-3">-->
+<!--                    <label class="form-label">Address *</label>-->
+<!--                    <input type="text" th:field="*{location.address}" class="form-control" placeholder="Enter address" required>-->
+<!--                </div>-->
+
+<!--                <div class="row">-->
+<!--                    <div class="col-md-6 mb-3">-->
+<!--                        <label class="form-label">City *</label>-->
+<!--                        <input type="text" th:field="*{location.city}" class="form-control" required>-->
+<!--                    </div>-->
+<!--                    <div class="col-md-6 mb-3">-->
+<!--                        <label class="form-label">Pincode *</label>-->
+<!--                        <input type="text" th:field="*{location.pincode}" class="form-control" placeholder="Enter pincode" required>-->
+<!--                    </div>-->
+<!--                </div>-->
+
+<!--                <div class="mb-3">-->
+<!--                    <label class="form-label">Landmark</label>-->
+<!--                    <input type="text" th:field="*{location.landmark}" class="form-control" placeholder="Enter landmark">-->
+<!--                </div>-->
+
+<!--                <div class="navigation-buttons">-->
+<!--                    <button type="button" class="btn-save back-btn">Back</button>-->
+<!--                    <button type="button" class="btn-save next-btn">Save & Continue</button>-->
+<!--                </div>-->
+<!--            </div>-->
+
+<!--            &lt;!&ndash; AMENITIES SECTION &ndash;&gt;-->
+<!--            <div class="form-section" id="amenities" th:object="${amenities}">-->
+<!--                <h4 class="form-title">Amenities</h4>-->
+
+<!--                <div class="checkbox-group">-->
+<!--                    &lt;!&ndash; Universal Amenities &ndash;&gt;-->
+<!--                    <div class="checkbox-option">-->
+<!--                        <input type="checkbox" th:field="*{internet}" id="internet">-->
+<!--                        <label for="internet">Internet</label>-->
+<!--                    </div>-->
+
+<!--                    <div class="checkbox-option">-->
+<!--                        <input type="checkbox" th:field="*{powerBackup}" id="powerBackup">-->
+<!--                        <label for="powerBackup">Power Backup</label>-->
+<!--                    </div>-->
+
+<!--                    <div class="checkbox-option">-->
+<!--                        <input type="checkbox" th:field="*{security}" id="security">-->
+<!--                        <label for="security">Security</label>-->
+<!--                    </div>-->
+
+<!--                    <div class="checkbox-option">-->
+<!--                        <input type="checkbox" th:field="*{parking}" id="parking">-->
+<!--                        <label for="parking">Parking</label>-->
+<!--                    </div>-->
+
+<!--                    <div class="checkbox-option">-->
+<!--                        <input type="checkbox" th:field="*{lift}" id="lift">-->
+<!--                        <label for="lift">Lift</label>-->
+<!--                    </div>-->
+
+<!--                    <div class="checkbox-option">-->
+<!--                        <input type="checkbox" th:field="*{cctv}" id="cctv">-->
+<!--                        <label for="cctv">CCTV</label>-->
+<!--                    </div>-->
+<!--                </div>-->
+
+<!--                <div class="navigation-buttons">-->
+<!--                    <button type="button" class="btn-save back-btn">Back</button>-->
+<!--                    <button type="submit" class="btn-save">Finish Posting</button>-->
+<!--                </div>-->
+<!--            </div>-->
+
+<!--        </form>-->
+<!--    </div>-->
+<!--</div>-->
+
+<!--<script>-->
+<!--    // Navigation-->
+<!--    document.addEventListener("DOMContentLoaded", function() {-->
+<!--        const navBtns = document.querySelectorAll('.nav-btn');-->
+<!--        const sections = document.querySelectorAll('.form-section');-->
+<!--        const nextBtns = document.querySelectorAll('.next-btn');-->
+<!--        const backBtns = document.querySelectorAll('.back-btn');-->
+
+<!--        navBtns.forEach(btn => btn.addEventListener('click', () => {-->
+<!--            const target = btn.getAttribute('data-section');-->
+<!--            navBtns.forEach(b => b.classList.remove('active'));-->
+<!--            sections.forEach(s => s.classList.remove('active'));-->
+<!--            btn.classList.add('active');-->
+<!--            document.getElementById(target).classList.add('active');-->
+<!--        }));-->
+
+<!--        nextBtns.forEach(btn => btn.addEventListener('click', () => {-->
+<!--            const current = document.querySelector('.form-section.active');-->
+<!--            const index = [...sections].indexOf(current);-->
+<!--            if (index < sections.length - 1) {-->
+<!--                sections[index].classList.remove('active');-->
+<!--                sections[index + 1].classList.add('active');-->
+<!--                navBtns.forEach(b => b.classList.remove('active'));-->
+<!--                navBtns[index + 1].classList.add('active');-->
+<!--            }-->
+<!--        }));-->
+
+<!--        backBtns.forEach(btn => btn.addEventListener('click', () => {-->
+<!--            const current = document.querySelector('.form-section.active');-->
+<!--            const index = [...sections].indexOf(current);-->
+<!--            if (index > 0) {-->
+<!--                sections[index].classList.remove('active');-->
+<!--                sections[index - 1].classList.add('active');-->
+<!--                navBtns.forEach(b => b.classList.remove('active'));-->
+<!--                navBtns[index - 1].classList.add('active');-->
+<!--            }-->
+<!--        }));-->
+<!--    });-->
+<!--</script>-->
+
+<!--</body>-->
+<!--</html>-->
+
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>PG Property Form</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Details Form</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        body { background-color: #f9f9f9; padding: 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        .main-container { display: flex; gap: 30px; max-width: 1200px; margin: 0 auto; }
-        .nav-sidebar { flex: 0 0 250px; background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); height: fit-content; }
-        .form-container { flex: 1; background: #fff; border-radius: 8px; padding: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-        .nav-btn { display: block; width: 100%; text-align: left; padding: 12px 15px; margin-bottom: 8px; border: none; background: #f8f9fa; border-radius: 5px; color: #666; font-weight: 500; cursor: pointer; }
-        .nav-btn.active { background: #00a884; color: #fff; }
-        .form-section { display: none; }
-        .form-section.active { display: block; }
-        .form-title { color: #00a884; font-weight: 600; margin-bottom: 25px; font-size: 1.5rem; }
-        .btn-save { background-color: #00a884; color: #fff; border: none; padding: 10px 30px; border-radius: 5px; font-weight: 500; cursor: pointer; }
-        .btn-save:hover { background-color: #008f70; }
-        .radio-group { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 10px; }
-        .radio-option { display: flex; align-items: center; gap: 8px; }
-        .checkbox-group { display: flex; flex-wrap: wrap; gap: 15px; }
-        .checkbox-option { display: flex; align-items: center; gap: 8px; }
-        .navigation-buttons { display: flex; justify-content: space-between; margin-top: 20px; }
+        body {
+            background-color: #f9f9f9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+        .main-container {
+            display: flex;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .nav-sidebar {
+            flex: 0 0 250px;
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+        .form-container {
+            flex: 1;
+            background: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .form-title {
+            color: #00a884;
+            font-weight: 600;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+        .section-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 1.1rem;
+        }
+        .form-label {
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        .form-control, .form-select {
+            border-radius: 5px;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #00a884;
+            box-shadow: 0 0 0 0.2rem rgba(0, 168, 132, 0.25);
+        }
+        .btn-save {
+            background-color: #00a884;
+            color: #fff;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+        .btn-save:hover {
+            background-color: #008f70;
+        }
+        .btn-back {
+            background-color: #6c757d;
+            color: #fff;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+        .btn-back:hover {
+            background-color: #5a6268;
+        }
+        .btn-finish {
+            background-color: #28a745;
+            color: #fff;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+        .btn-finish:hover {
+            background-color: #218838;
+        }
+        .input-group-text {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+        }
+        .divider {
+            border-top: 1px solid #eee;
+            margin: 25px 0;
+        }
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .checkbox-option input[type="checkbox"] {
+            margin: 0;
+        }
+        .nav-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border: none;
+            background: #f8f9fa;
+            border-radius: 5px;
+            color: #666;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .nav-btn:hover {
+            background: #e9ecef;
+            color: #333;
+        }
+        .nav-btn.active {
+            background: #00a884;
+            color: white;
+        }
+        .form-section {
+            display: none;
+        }
+        .form-section.active {
+            display: block;
+        }
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        .form-navigation.single-button {
+            justify-content: flex-end;
+        }
     </style>
 </head>
 <body>
-
 <div class="main-container">
-    <!-- Sidebar -->
+    <!-- Navigation Sidebar -->
     <div class="nav-sidebar">
         <button class="nav-btn active" data-section="room-details">Room Details</button>
-        <button class="nav-btn" data-section="location">Location</button>
+        <button class="nav-btn" data-section="locality-details">Locality Details</button>
+        <button class="nav-btn" data-section="pg-details">PG Details</button>
         <button class="nav-btn" data-section="amenities">Amenities</button>
+        <button class="nav-btn" data-section="gallery">Gallery</button>
+        <button class="nav-btn" data-section="schedule">Schedule</button>
     </div>
 
-    <!-- Form Container -->
+    <!-- Single Form Container -->
     <div class="form-container">
-        <form th:action="@{/property/save}" th:object="${property}" method="post">
+        <form th:action="@{/property/save}" th:object="${property}" method="post" enctype="multipart/form-data">
 
-            <!-- ROOM DETAILS SECTION -->
+            <!-- Property Details Section -->
             <div class="form-section active" id="room-details">
                 <h4 class="form-title">Room Details</h4>
                 <div class="mb-3">
@@ -59,143 +392,420 @@
                             <input type="radio" th:field="*{pgRoomType}" id="fourSharing" value="FOUR_SHARING">
                             <label for="fourSharing">Four Sharing</label>
                         </div>
-                        <div class="radio-option">
-                            <input type="radio" th:field="*{pgRoomType}" id="dormitory" value="DORMITORY">
-                            <label for="dormitory">Dormitory</label>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Expected Rent per person (₹) *</label>
+                    <input type="number" th:field="*{expectedRent}" class="form-control" placeholder="Enter Amount" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Expected Deposit per person (₹)</label>
+                    <input type="number" th:field="*{securityDeposit}" class="form-control" placeholder="Enter Amount" required>
+                </div>
+
+                <div class="mt-4">
+                    <label class="availability-label d-block mb-2">Room Amenities</label>
+                    <div class="row">
+                        <!-- Column 1 -->
+                        <div class="col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="cupboard" id="cupboard">
+                                <label class="form-check-label" for="cupboard">Cupboard</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="geyser" id="geyser">
+                                <label class="form-check-label" for="geyser">Geyser</label>
+                            </div>
+                        </div>
+
+                        <!-- Column 2 -->
+                        <div class="col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="TV" id="tv">
+                                <label class="form-check-label" for="tv">TV</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="AC" id="ac">
+                                <label class="form-check-label" for="ac">AC</label>
+                            </div>
+                        </div>
+
+                        <!-- Column 3 -->
+                        <div class="col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="Bedding" id="bedding">
+                                <label class="form-check-label" for="bedding">Bedding</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="Attached Bathroom" id="attachedBathroom">
+                                <label class="form-check-label" for="attachedBathroom">Attached Bathroom</label>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Expected Rent (₹) *</label>
-                    <input type="number" th:field="*{expectedRent}" class="form-control" placeholder="Enter rent per person" required>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Security Deposit (₹)</label>
-                    <input type="number" th:field="*{securityDeposit}" class="form-control" placeholder="Enter security deposit">
-                </div>
-
-                <div class="navigation-buttons">
-                    <div></div> <!-- Empty for back button space -->
-                    <button type="button" class="btn-save next-btn">Save & Continue</button>
+                <!-- First section - only Save & Continue button -->
+                <div class="form-navigation single-button">
+                    <button type="button" class="btn-save" id="save-property-details">Save & Continue</button>
                 </div>
             </div>
 
-            <!-- LOCATION SECTION -->
-            <div class="form-section" id="location">
-                <h4 class="form-title">Location Details</h4>
-                <div class="mb-3">
-                    <label class="form-label">Address *</label>
-                    <input type="text" th:field="*{location.address}" class="form-control" placeholder="Enter address" required>
+            <!-- Locality Details Section -->
+            <div class="form-section" id="locality-details">
+                <h4 class="form-title">Locality Details</h4>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">City*</label>
+                        <select class="form-select" name="city" required>
+                            <option value="">Select</option>
+                            <option value="Bangalore">Bangalore</option>
+                            <option value="Pune">Pune</option>
+                            <option value="Gurgaon">Gurgaon</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Chennai">Chennai</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Faridabad">Faridabad</option>
+                            <option value="Noida">Noida</option>
+                            <option value="Ghaziabad">Ghaziabad</option>
+                            <option value="Greater Noida">Greater Noida</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Locality*</label>
+                        <input type="text" class="form-control" placeholder="Enter location / society name" required>
+                    </div>
                 </div>
 
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label class="form-label">City *</label>
-                        <input type="text" th:field="*{location.city}" class="form-control" required>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Pincode *</label>
-                        <input type="text" th:field="*{location.pincode}" class="form-control" placeholder="Enter pincode" required>
+                        <label class="form-label">Landmark / Street*</label>
+                        <input type="text" class="form-control" placeholder="e.g. Evergreen street" required>
                     </div>
                 </div>
+
+                <!-- Navigation with Back button -->
+                <div class="form-navigation">
+                    <button type="button" class="btn-back" id="back-locality-details">Back</button>
+                    <button type="button" class="btn-save" id="save-locality-details">Save & Continue</button>
+                </div>
+            </div>
+
+            <!-- PG Details Section -->
+            <div class="form-section" id="pg-details">
+                <h4 class="form-title">PG Details</h4>
 
                 <div class="mb-3">
-                    <label class="form-label">Landmark</label>
-                    <input type="text" th:field="*{location.landmark}" class="form-control" placeholder="Enter landmark">
+                    <label class="form-label">Place is availabe for *</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="male" value="male" required>
+                            <label for="male">Male</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="female" value="female">
+                            <label for="female">Female</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="anyone" value="anyone">
+                            <label for="anyone">Anyone</label>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="navigation-buttons">
-                    <button type="button" class="btn-save back-btn">Back</button>
-                    <button type="button" class="btn-save next-btn">Save & Continue</button>
+                <div class="divider"></div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Preferred Guests *</label>
+                        <select class="form-select" name="guests" required>
+                            <option value="">Select</option>
+                            <option value="Working Professional">Working Professional</option>
+                            <option value="Student">Student</option>
+                            <option value="Both">Both</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Available From *</label>
+                        <input type="date" class="form-control" th:field="*{availableFrom}" style="max-width: 200px;" required>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="mb-3">
+                    <label class="form-label">Food Included *</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="yes" value="yes" required>
+                            <label for="yes">Yes</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="no" value="no">
+                            <label for="no">No</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="mb-3">
+                    <label class="form-label">PG/Hostel Rules</label>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="noSmoking">
+                        <label class="form-check-label" for="noSmoking">No Smoking</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="noGuardians">
+                        <label class="form-check-label" for="noGuardians">No Guardians Stay</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="noDrinking">
+                        <label class="form-check-label" for="noDrinking">No Drinking</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="noNonVeg">
+                        <label class="form-check-label" for="noNonVeg">No Non-Veg</label>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- Description -->
+                <div class="mb-4">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" th:field="*{description}" rows="4" placeholder="Write a few lines about your property something which is special and makes your property stand out. Please do not mention your contact details in any format."></textarea>
+                </div>
+
+                <!-- Navigation with Back button -->
+                <div class="form-navigation">
+                    <button type="button" class="btn-back" id="back-rental-details">Back</button>
+                    <button type="button" class="btn-save" id="save-rental-details">Save & Continue</button>
                 </div>
             </div>
 
-            <!-- AMENITIES SECTION -->
-            <div class="form-section" id="amenities" th:object="${amenities}">
+            <!-- Amenities Section -->
+            <div class="form-section" id="amenities">
                 <h4 class="form-title">Amenities</h4>
 
-                <div class="checkbox-group">
-                    <!-- Universal Amenities -->
-                    <div class="checkbox-option">
-                        <input type="checkbox" th:field="*{internet}" id="internet">
-                        <label for="internet">Internet</label>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Laundry *</label>
+                        <select class="form-select" name="laundry" required>
+                            <option value="">Select</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
                     </div>
-
-                    <div class="checkbox-option">
-                        <input type="checkbox" th:field="*{powerBackup}" id="powerBackup">
-                        <label for="powerBackup">Power Backup</label>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Room Cleaning *</label>
+                        <select class="form-select" name="roomCleaning" required>
+                            <option value="">Select</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
                     </div>
-
-                    <div class="checkbox-option">
-                        <input type="checkbox" th:field="*{security}" id="security">
-                        <label for="security">Security</label>
-                    </div>
-
-                    <div class="checkbox-option">
-                        <input type="checkbox" th:field="*{parking}" id="parking">
-                        <label for="parking">Parking</label>
-                    </div>
-
-                    <div class="checkbox-option">
-                        <input type="checkbox" th:field="*{lift}" id="lift">
-                        <label for="lift">Lift</label>
-                    </div>
-
-                    <div class="checkbox-option">
-                        <input type="checkbox" th:field="*{cctv}" id="cctv">
-                        <label for="cctv">CCTV</label>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Warden Facility *</label>
+                        <select class="form-select" name="wardenFacility" required>
+                            <option value="">Select</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
                     </div>
                 </div>
 
-                <div class="navigation-buttons">
-                    <button type="button" class="btn-save back-btn">Back</button>
-                    <button type="submit" class="btn-save">Finish Posting</button>
+                <div class="mt-4">
+                    <label class="availability-label d-block mb-2">Available Amenities</label>
+                    <div class="row">
+                        <!-- Column 1 -->
+                        <div class="col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="commonTv" id="commonTv">
+                                <label class="form-check-label" for="commonTv">Common TV</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="lift" id="lift">
+                                <label class="form-check-label" for="lift">lift</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="wifi" id="wifi">
+                                <label class="form-check-label" for="wifi">Wifi</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="powerBackup" id="powerBackup">
+                                <label class="form-check-label" for="powerBackup">Power Backup</label>
+                            </div>
+                        </div>
+
+                        <!-- Column 2 -->
+                        <div class="col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="mess" id="mess">
+                                <label class="form-check-label" for="tv">Mess</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="refrigerator" id="refrigerator">
+                                <label class="form-check-label" for="refrigerator">Refrigerator</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="cooking allowed" id="cookingAllowed">
+                                <label class="form-check-label" for="cookingAllowed">Cooking Allowed</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Parking</label>
+                        <select class="form-select" name="parking">
+                            <option value="">Select</option>
+                            <option value="Bike">Bike</option>
+                            <option value="Car">Car</option>
+                            <option value="Both">Both</option>
+                            <option value="None">None</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Navigation with Back button -->
+                <div class="form-navigation">
+                    <button type="button" class="btn-back" id="back-amenities">Back</button>
+                    <button type="button" class="btn-save" id="save-amenities">Save & Continue</button>
                 </div>
             </div>
 
+            <!-- Gallery Section -->
+            <div class="form-section" id="gallery">
+                <h4 class="form-title">Gallery</h4>
+
+                <div class="mb-3">
+                    <label class="form-label">Upload Property Images</label>
+                    <input type="file" class="form-control" name="propertyImages" multiple accept="image/*">
+                    <div class="form-text">You can upload multiple images of your property</div>
+                </div>
+
+                <!-- Navigation with Back button -->
+                <div class="form-navigation">
+                    <button type="button" class="btn-back" id="back-gallery">Back</button>
+                    <button type="button" class="btn-save" id="save-gallery">Save & Continue</button>
+                </div>
+            </div>
+
+            <!-- Schedule Section -->
+            <div class="form-section" id="schedule">
+                <h4 class="form-title">Make house visits hassle-free by providing us your availability</h4>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="availability-label">Availability</label>
+                        <div class="availability-btn-group btn-group" role="group">
+                            <input type="radio" class="btn-check" th:field="*{availabilityType}" value="Everyday" id="everyday">
+                            <label class="btn btn-outline-secondary" for="everyday">
+                                Everyday<br><small>Mon–Sun</small>
+                            </label>
+
+                            <input type="radio" class="btn-check" th:field="*{availabilityType}" value="Weekday" id="weekday">
+                            <label class="btn btn-outline-secondary" for="weekday">
+                                Weekday<br><small>Mon–Fri</small>
+                            </label>
+
+                            <input type="radio" class="btn-check" th:field="*{availabilityType}" value="Weekend" id="weekend">
+                            <label class="btn btn-outline-secondary" for="weekend">
+                                Weekend<br><small>Sat, Sun</small>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="availability-label">Select Time Schedule</label>
+                        <div class="d-flex align-items-center gap-2">
+                            <input type="time" class="form-control time-input" th:field="*{startTime}" placeholder="Start time">
+                            <input type="time" class="form-control time-input" th:field="*{endTime}" placeholder="End time">
+                        </div>
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" th:field="*{availableAllDay}" id="allDay">
+                            <label class="form-check-label" for="allDay">Available All Day</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Final section - Back and Finish Posting buttons -->
+                <div class="form-navigation">
+                    <button type="button" class="btn-back" id="back-schedule">Back</button>
+                    <button type="submit" class="btn-finish">Finish Posting</button>
+                </div>
+            </div>
         </form>
     </div>
 </div>
 
 <script>
-    // Navigation
-    document.addEventListener("DOMContentLoaded", function() {
-        const navBtns = document.querySelectorAll('.nav-btn');
-        const sections = document.querySelectorAll('.form-section');
-        const nextBtns = document.querySelectorAll('.next-btn');
-        const backBtns = document.querySelectorAll('.back-btn');
+    document.addEventListener('DOMContentLoaded', function() {
+        // Navigation functionality
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const formSections = document.querySelectorAll('.form-section');
+        const sectionIds = ['room-details','locality-details','pg-details', 'amenities', 'gallery', 'schedule'];
 
-        navBtns.forEach(btn => btn.addEventListener('click', () => {
-            const target = btn.getAttribute('data-section');
-            navBtns.forEach(b => b.classList.remove('active'));
-            sections.forEach(s => s.classList.remove('active'));
-            btn.classList.add('active');
-            document.getElementById(target).classList.add('active');
-        }));
+        // Function to navigate to a specific section
+        function navigateToSection(sectionId) {
+            // Update active nav button
+            navButtons.forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`[data-section="${sectionId}"]`).classList.add('active');
 
-        nextBtns.forEach(btn => btn.addEventListener('click', () => {
-            const current = document.querySelector('.form-section.active');
-            const index = [...sections].indexOf(current);
-            if (index < sections.length - 1) {
-                sections[index].classList.remove('active');
-                sections[index + 1].classList.add('active');
-                navBtns.forEach(b => b.classList.remove('active'));
-                navBtns[index + 1].classList.add('active');
-            }
-        }));
+            // Show target section
+            formSections.forEach(section => section.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+        }
 
-        backBtns.forEach(btn => btn.addEventListener('click', () => {
-            const current = document.querySelector('.form-section.active');
-            const index = [...sections].indexOf(current);
-            if (index > 0) {
-                sections[index].classList.remove('active');
-                sections[index - 1].classList.add('active');
-                navBtns.forEach(b => b.classList.remove('active'));
-                navBtns[index - 1].classList.add('active');
-            }
-        }));
+        // Navigation buttons click event
+        navButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const targetSection = this.getAttribute('data-section');
+                navigateToSection(targetSection);
+            });
+        });
+
+        // Save & Continue functionality
+        const saveButtons = document.querySelectorAll('.btn-save');
+        saveButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Get current active section
+                const currentSection = document.querySelector('.form-section.active');
+                const currentSectionId = currentSection.id;
+
+                // Find next section
+                const currentIndex = sectionIds.indexOf(currentSectionId);
+                const nextIndex = (currentIndex + 1) % sectionIds.length;
+                const nextSectionId = sectionIds[nextIndex];
+
+                // Navigate to next section
+                navigateToSection(nextSectionId);
+
+                console.log(`Moving from ${currentSectionId} to ${nextSectionId}`);
+            });
+        });
+
+        // Back button functionality
+        const backButtons = document.querySelectorAll('.btn-back');
+        backButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Get current active section
+                const currentSection = document.querySelector('.form-section.active');
+                const currentSectionId = currentSection.id;
+
+                // Find previous section
+                const currentIndex = sectionIds.indexOf(currentSectionId);
+                if (currentIndex > 0) {
+                    const prevSectionId = sectionIds[currentIndex - 1];
+                    navigateToSection(prevSectionId);
+                }
+            });
+        });
     });
 </script>
 
