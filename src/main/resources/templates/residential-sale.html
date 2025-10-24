@@ -427,20 +427,11 @@
             <div class="form-section" id="locality-details">
                 <h4 class="form-title">Locality Details</h4>
 
-<!--                <div class="mb-3">-->
-<!--                    <label class="form-label">Address*</label>-->
-<!--                    <input type="text" class="form-control" placeholder="Enter complete address" th:field="*{location.address}" required>-->
-<!--                </div>-->
-
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label">City*</label>
                         <input type="text" class="form-control" placeholder="Enter city" th:field="*{location.city}" required>
                     </div>
-<!--                    <div class="col-md-6 mb-3">-->
-<!--                        <label class="form-label">Pincode*</label>-->
-<!--                        <input type="text" class="form-control" placeholder="Enter pincode" th:field="*{location.pincode}" required>-->
-<!--                    </div>-->
                 </div>
 
                 <div class="mb-3">
@@ -472,20 +463,146 @@
             </div>
 
             <!-- Amenities Section -->
+            <!-- Amenities Section -->
             <div class="form-section" id="amenities">
                 <h4 class="form-title">Amenities</h4>
 
-                <div class="mb-3">
-                    <label class="form-label">Bathrooms</label>
-                    <input type="number" class="form-control" th:field="*{bathroom}" placeholder="Number of bathrooms">
+                <!-- Counter Section -->
+                <div class="mb-4">
+                    <h5 class="section-title">Provide additional details about your property</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Bathroom(s)*</label>
+                            <div class="input-group">
+                                <button type="button" class="btn btn-outline-secondary" onclick="decrementCounter('bathroom')">-</button>
+                                <input type="text" id="bathroom" class="form-control text-center" value="1" readonly>
+                                <button type="button" class="btn btn-outline-secondary" onclick="incrementCounter('bathroom')">+</button>
+                                <input type="hidden" th:field="*{residentialAmenities.bathrooms}" id="bathroom-input" value="1">
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Balcony(s)</label>
+                            <div class="input-group">
+                                <button type="button" class="btn btn-outline-secondary" onclick="decrementCounter('balcony')">-</button>
+                                <input type="text" id="balcony" class="form-control text-center" value="1" readonly>
+                                <button type="button" class="btn btn-outline-secondary" onclick="incrementCounter('balcony')">+</button>
+                                <input type="hidden" th:field="*{residentialAmenities.balcony}" id="balcony-input" value="1">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Pet Allowed*</label>
+                            <div class="form-check">
+                                <input type="radio" th:field="*{residentialAmenities.isPetAllowed}" id="pet-no" th:value="false" checked class="form-check-input">
+                                <label for="pet-no" class="form-check-label">No</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="radio" th:field="*{residentialAmenities.isPetAllowed}" id="pet-yes" th:value="true" class="form-check-input">
+                                <label for="pet-yes" class="form-check-label">Yes</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Gym*</label>
+                            <div class="form-check">
+                                <input type="radio" th:field="*{residentialAmenities.isGymAvailable}" id="gym-no" th:value="false" checked class="form-check-input">
+                                <label for="gym-no" class="form-check-label">No</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="radio" th:field="*{residentialAmenities.isGymAvailable}" id="gym-yes" th:value="true" class="form-check-input">
+                                <label for="gym-yes" class="form-check-label">Yes</label>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Balconies</label>
-                    <input type="number" class="form-control" th:field="*{balconies}" placeholder="Number of balconies">
+                <!-- Amenities Grid -->
+                <div class="mb-4">
+                    <h5 class="section-title">Select available amenities</h5>
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <div class="form-check">
+                                <input type="checkbox" th:field="*{residentialAmenities.isLift}" id="lift" class="form-check-input">
+                                <label for="lift" class="form-check-label">Lift</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check">
+                                <input type="checkbox" th:field="*{residentialAmenities.isInternetService}" id="internet" class="form-check-input">
+                                <label for="internet" class="form-check-label">Internet Services</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check">
+                                <input type="checkbox" th:field="*{residentialAmenities.isClubHouse}" id="club-house" class="form-check-input">
+                                <label for="club-house" class="form-check-label">Club House</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check">
+                                <input type="checkbox" th:field="*{residentialAmenities.isInterCom}" id="intercom" class="form-check-input">
+                                <label for="intercom" class="form-check-label">Intercom</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check">
+                                <input type="checkbox" th:field="*{residentialAmenities.isSwimmingPool}" id="swimming-pool" class="form-check-input">
+                                <label for="swimming-pool" class="form-check-label">Swimming Pool</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check">
+                                <input type="checkbox" th:field="*{residentialAmenities.isChildrenPlayArea}" id="play-area" class="form-check-input">
+                                <label for="play-area" class="form-check-label">Children Play Area</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check">
+                                <input type="checkbox" th:field="*{residentialAmenities.isFireSafety}" id="fire-safety" class="form-check-input">
+                                <label for="fire-safety" class="form-check-label">Fire Safety</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check">
+                                <input type="checkbox" th:field="*{residentialAmenities.isPark}" id="park" class="form-check-input">
+                                <label for="park" class="form-check-label">Park</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check">
+                                <input type="checkbox" th:field="*{residentialAmenities.isRainWaterHarvesting}" id="rain-water" class="form-check-input">
+                                <label for="rain-water" class="form-check-label">Rain Water Harvesting</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check">
+                                <input type="checkbox" th:field="*{residentialAmenities.isSewageTreatmentPlant}" id="sewage-plant" class="form-check-input">
+                                <label for="sewage-plant" class="form-check-label">Sewage Treatment Plant</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check">
+                                <input type="checkbox" th:field="*{residentialAmenities.isHouseKeeping}" id="house-keeping" class="form-check-input">
+                                <label for="house-keeping" class="form-check-label">House Keeping</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check">
+                                <input type="checkbox" th:field="*{residentialAmenities.isPowerBackup}" id="power-backup" class="form-check-input">
+                                <label for="power-backup" class="form-check-label">Power Backup</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check">
+                                <input type="checkbox" th:field="*{residentialAmenities.isVisitorParking}" id="parking" class="form-check-input">
+                                <label for="parking" class="form-check-label">Parking</label>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Navigation with Back button -->
+                <!-- Navigation Buttons -->
                 <div class="form-navigation">
                     <button type="button" class="btn-back" id="back-amenities">Back</button>
                     <button type="button" class="btn-save" id="save-amenities">Save & Continue</button>
@@ -680,6 +797,21 @@
         latInput.value = lat;
         lonInput.value = lon;
     }
+}
+    function incrementCounter(id) {
+    const input = document.getElementById(id);
+    let value = parseInt(input.value) || 0;
+    value++;
+    input.value = value;
+    document.getElementById(id + '-input').value = value;
+}
+
+function decrementCounter(id) {
+    const input = document.getElementById(id);
+    let value = parseInt(input.value) || 0;
+    if (value > 0) value--;
+    input.value = value;
+    document.getElementById(id + '-input').value = value;
 }
 </script>
 

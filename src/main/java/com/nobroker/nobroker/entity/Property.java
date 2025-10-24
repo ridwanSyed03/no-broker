@@ -123,7 +123,10 @@ public class Property {
     @JoinColumn(name = "location_id")
     private Location location;
 
-    // Timestamps
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "residential_amenities_id" )
+    private ResidentialAmenities residentialAmenities;
+
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
