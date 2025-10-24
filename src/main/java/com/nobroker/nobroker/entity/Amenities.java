@@ -25,16 +25,18 @@ public class Amenities {
 
     // ===== UNIVERSAL AMENITIES (All Property Types) =====
     private boolean waterSupply;
+    private boolean waterStorage;
     private String waterSupplyType; // Corporation, Borewell, Both, Tanker
-    private boolean powerBackup;
-    private boolean security;
+    private Boolean powerBackup;
+    private Boolean security;
     private boolean cctv;
     private boolean fireSafety;
-    private boolean parking;
+    private Boolean parking;
     private String parkingType; // Two Wheeler, Four Wheeler, Both
     private Integer parkingCount;
-    private boolean lift;
+    private Boolean lift;
     private boolean internet;
+    private Boolean wifi;
     private boolean intercom;
 
     // ===== RESIDENTIAL AMENITIES (Buy/Rent Houses, Flats) =====
@@ -52,7 +54,7 @@ public class Amenities {
     private boolean curtains;
 
     // Bathroom Specific
-    private boolean attachedBathroom;
+    private Boolean attachedBathroom;
     private boolean showerCubicle;
     private boolean bathtub;
 
