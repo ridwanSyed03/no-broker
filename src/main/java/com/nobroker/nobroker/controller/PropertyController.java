@@ -1,5 +1,6 @@
 package com.nobroker.nobroker.controller;
 
+import com.nobroker.nobroker.dto.ResidentialRequestDto;
 import com.nobroker.nobroker.entity.*;
 import com.nobroker.nobroker.service.PhotoService;
 import com.nobroker.nobroker.service.PropertyService;
@@ -95,7 +96,7 @@ public class PropertyController {
     }
 
     @GetMapping("/property/rent")
-    public String getRentList(Model model){
+    public String getRentList(@ModelAttribute ResidentialRequestDto residentialRequestDto, Model model){
         List<Property> properties =  propertyService.fetchRentList();
         model.addAttribute("properties",properties);
         return "residential-rent-list";
