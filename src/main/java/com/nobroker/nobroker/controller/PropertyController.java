@@ -52,7 +52,6 @@ public class PropertyController {
         model.addAttribute("propertyType", propertyType);
         model.addAttribute("category", category);
         model.addAttribute("property", property);
-        model.addAttribute("amenities",new Amenities());
         model.addAttribute("photos", new Photo());
         model.addAttribute("location",location);
 
@@ -85,7 +84,6 @@ public class PropertyController {
     public String savePost(
             @ModelAttribute Property property,
             @RequestParam("propertyImages") List<MultipartFile> propertyImages) {
-
 
         Property savedProperty=propertyService.saveProperty(property);
 
