@@ -136,9 +136,11 @@ public class Property {
     private PGAmenities pgAmenities;
 
     @JoinColumn(name = "commercial_amenities_id")
+    @OneToOne(cascade = CascadeType.ALL)
     private CommercialAmenities commercialAmenities;
     
     @JoinColumn(name = "flatmate_amenities_id" )
+    @OneToOne(cascade = CascadeType.ALL)
     private FlatMateAmenities flatMateAmenities;
 
     private LocalDateTime createdAt;
