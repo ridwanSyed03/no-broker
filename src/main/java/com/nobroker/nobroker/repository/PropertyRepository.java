@@ -1,7 +1,38 @@
 package com.nobroker.nobroker.repository;
 
 import com.nobroker.nobroker.entity.Property;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
-public interface PropertyRepository extends JpaRepository<Property,Long> {
+import java.util.List;
+
+public interface PropertyRepository extends JpaRepository<Property, Long> {
+
+//    AND (:locations IS NULL OR l.locality IN :locations)
+    @Query("SELECT p FROM Property p join p.location l where p.propertyAd = 'Rent'" +
+            "AND p.propertyCategory = 'Residential' " +
+            "AND p.expectedRent >= :minRent AND p.expectedRent <= :maxRent " +
+            "AND (:bhkTypes IS NULL OR p.bhkType IN :bhkTypes) " +
+            "AND (:buildingTypes IS NULL OR p.apartmentType IN :buildingTypes) " +
+            "And (:furnishings IS NULL OR p.furnishing IN :furnishings) " +
+            "AND (:city IS NULL OR LOWER(l.city) = LOWER(:city)) " +
+            "AND (:parking IS NULL OR (:parking = FALSE OR (p.parkingType IS NOT NULL AND p.parkingType != ''))) " +
+            "AND (:leaseTypes IS NULL or p.preferredTenant IN :leaseTypes) " +
+            "AND (:locations IS NULL OR l.locality IN :locations)")
+    List<Property> fetchRentList(
+            @Param("city") String city,
+            @Param("locations") List<String> locations,
+            @Param("bhkTypes") List<String> bhkTypes,
+            @Param("minRent") Integer minRent,
+            @Param("maxRent") Integer maxRent,
+            @Param("leaseTypes") List<String> leaseTypes,
+            @Param("buildingTypes") List<String> buildingTypes,
+            @Param("furnishings") List<String> furnishings,
+            @Param("parking") Boolean parking
+    );
+
 }

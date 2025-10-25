@@ -1,7 +1,14 @@
 package com.nobroker.nobroker.service;
 
+import com.nobroker.nobroker.dto.ResidentialRequestDto;
 import com.nobroker.nobroker.entity.Property;
 import com.nobroker.nobroker.repository.PropertyRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -20,7 +27,21 @@ public class PropertyServiceImpl implements PropertyService{
     }
 
     @Override
-    public List<Property> fetchRentList() {
-        return propertyRepository.findAll();
+    public List<Property> fetchRentList(ResidentialRequestDto residentialRequestDto) {
+        if (residentialRequestDto.getLocation() != null && residentialRequestDto.getLocation().isEmpty()) {
+            residentialRequestDto.setLocation(null);
+        }
+        return propertyRepository.fetchRentList(
+                residentialRequestDto.getCity(),
+                residentialRequestDto.getLocation(),
+                residentialRequestDto.getBhkTypes(),
+                residentialRequestDto.getMinRent(),
+                residentialRequestDto.getMaxRent(),
+                residentialRequestDto.getLeaseType(),
+                residentialRequestDto.getBuildingType(),
+                residentialRequestDto.getFurnishing(),
+                residentialRequestDto.getParking()
+        );
     }
+
 }
