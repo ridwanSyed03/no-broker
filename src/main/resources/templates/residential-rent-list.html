@@ -270,14 +270,6 @@
             border-radius: 4px;
         }
 
-        .premium-badge {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            font-weight: 600;
-        }
 
         .chat-available {
             background: #e8f5e9;
@@ -311,12 +303,14 @@
                 <select class="form-select ms-3" style="width: auto;">
                     <option>Rent</option>
                     <option>Buy</option>
-                    <option>PG</option>
-                    <option>Commercial</option>
+                    <option>PG/Hostel</option>
+                    <option>Flatmates</option>
+                    <option>Land/Plot</option>
+                    <option>Commercial Rent</option>
+                    <option>Commercial Buy</option>
                 </select>
             </div>
             <div class="d-flex gap-3 align-items-center">
-                <button class="btn btn-outline-secondary">Pay Rent</button>
                 <button class="btn" style="background: var(--secondary-color); color: white;">
                     Post Your Property
                 </button>
@@ -339,41 +333,11 @@
                        th:value="${selectedLocation}" placeholder="Enter Location (e.g., Koramangala)">
             </div>
             <div class="col-md-2">
-                <select class="form-control" name="bhkType">
-                    <option value="">BHK Type</option>
-                    <option value="1 RK" th:selected="${selectedBhkType == '1 RK'}">1 RK</option>
-                    <option value="1 BHK" th:selected="${selectedBhkType == '1 BHK'}">1 BHK</option>
-                    <option value="2 BHK" th:selected="${selectedBhkType == '2 BHK'}">2 BHK</option>
-                    <option value="3 BHK" th:selected="${selectedBhkType == '3 BHK'}">3 BHK</option>
-                    <option value="4 BHK" th:selected="${selectedBhkType == '4 BHK'}">4 BHK</option>
-                    <option value="4+ BHK" th:selected="${selectedBhkType == '4+ BHK'}">4+ BHK</option>
-                </select>
-            </div>
-            <div class="col-md-2">
-                <select class="form-control" name="furnishing">
-                    <option value="">Furnishing</option>
-                    <option value="Furnished" th:selected="${selectedFurnishing == 'Furnished'}">Furnished</option>
-                    <option value="Semi-Furnished" th:selected="${selectedFurnishing == 'Semi-Furnished'}">Semi-Furnished</option>
-                    <option value="Unfurnished" th:selected="${selectedFurnishing == 'Unfurnished'}">Unfurnished</option>
-                </select>
-            </div>
-            <div class="col-md-2">
-                <select class="form-control" name="propertyType">
-                    <option value="">Property Type</option>
-                    <option value="Apartment">Apartment</option>
-                    <option value="Independent House">Independent House</option>
-                    <option value="Gated Community Villa">Gated Community Villa</option>
-                </select>
-            </div>
-            <div class="col-md-2">
                 <button type="submit" class="search-btn w-100">
                     <i class="fas fa-search"></i> Search
                 </button>
             </div>
         </form>
-        <div class="mt-2">
-            <a href="#" class="text-decoration-none me-3">Save Search</a>
-        </div>
     </div>
 </div>
 
@@ -385,7 +349,6 @@
             <div class="filters-section">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="filter-title mb-0">Filters</h5>
-                    <span class="premium-badge">Premium Filters</span>
                 </div>
 
                 <div class="filter-group">
@@ -531,45 +494,52 @@
                         <option value="?sortBy=expectedRent,desc">Price: High to Low</option>
                         <option value="?sortBy=createdAt,desc">Newest First</option>
                     </select>
-                    <button class="btn btn-sm btn-outline-secondary">
-                        <i class="fas fa-list"></i> List
-                    </button>
-                    <button class="btn btn-sm btn-outline-secondary">
-                        <i class="fas fa-map"></i> Map
-                    </button>
                 </div>
             </div>
 
-            <!-- Quick Links Section -->
-            <div class="card mb-3" style="background: #f8f9fa;">
-                <div class="card-body">
-                    <h6>People also searched for</h6>
-                    <div class="d-flex flex-wrap gap-2">
-                        <a href="#" class="btn btn-sm btn-outline-secondary">Flats in Adugodi for rent</a>
-                        <a href="#" class="btn btn-sm btn-outline-secondary">Flats in Ramaiah Garden</a>
-                        <a href="#" class="btn btn-sm btn-outline-secondary">Saddugunkepalya Road for rent</a>
-                        <a href="#" class="btn btn-sm btn-outline-secondary">Flats in Neelasandra for rent</a>
-                        <a href="#" class="btn btn-sm btn-outline-secondary">Flats in Bannerghatta Road for rent</a>
-                        <a href="#" class="btn btn-sm btn-outline-secondary">Flats in Ejipura for rent</a>
-                        <a href="#" class="btn btn-sm btn-outline-secondary">Flats in 100 Feet Road for rent</a>
-                    </div>
-                </div>
-            </div>
 
             <!-- Property Cards -->
-            <div th:each="property : ${properties.content}">
+            <div th:each="property : ${properties}">
                 <div class="property-card">
                     <div class="position-relative">
-                        <img th:src="${property.photos != null && !property.photos.isEmpty() ? property.photos[0].imageUrl : 'https://res.cloudinary.com/dtcphjv80/image/upload/v1735725191/travelnest_DEV/obngotcr3v23yopfo6pt.jpg'}"
-                             alt="Property Image" class="property-image">
+
+                        <!-- Carousel for property photos -->
+                        <div th:id="'carousel-' + ${property.id}" class="carousel slide" data-bs-ride="carousel">
+                            <div class="carousel-inner">
+                                <div th:each="photo, iterStat : ${property.photos}"
+                                     th:classappend="${iterStat.index == 0} ? ' active' : ''"
+                                     class="carousel-item">
+                                    <img th:src="${photo.imageUrl}" alt="Property Image" class="d-block w-100 property-image">
+                                </div>
+
+                                <!-- Fallback image if no photos -->
+                                <div th:if="${property.photos == null or property.photos.isEmpty()}" class="carousel-item active">
+                                    <img src="https://res.cloudinary.com/dtcphjv80/image/upload/v1735725191/travelnest_DEV/obngotcr3v23yopfo6pt.jpg"
+                                         alt="Default Property Image" class="d-block w-100 property-image">
+                                </div>
+                            </div>
+
+                            <!-- Carousel controls -->
+                            <button class="carousel-control-prev" type="button" th:attr="data-bs-target='#carousel-' + ${property.id}" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Previous</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" th:attr="data-bs-target='#carousel-' + ${property.id}" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Next</span>
+                            </button>
+                        </div>
+
                         <span class="image-badge">
-                                <i class="fas fa-subway"></i> Commute Friendly
-                            </span>
-                        <span class="image-count" th:text="${property.photos != null ? property.photos.size() : 0} + '/' + ${property.photos != null && property.photos.size() > 0 ? property.photos.size() : 10}">1/10</span>
+            <i class="fas fa-subway"></i> Commute Friendly
+        </span>
+                        <span class="image-count"
+                              th:text="${property.photos != null ? property.photos.size() : 0}"></span>
                         <button class="wishlist-btn" onclick="toggleWishlist(this)">
                             <i class="far fa-heart"></i>
                         </button>
                     </div>
+
 
                     <div class="property-details">
                         <h5 class="property-title" th:text="${property.title}">
@@ -670,7 +640,7 @@
             </div>
 
             <!-- No Results Message -->
-            <div th:if="${properties.content.isEmpty()}" class="text-center py-5">
+            <div th:if="${properties.isEmpty()}" class="text-center py-5">
                 <i class="fas fa-home fa-3x text-muted mb-3"></i>
                 <h5>No properties found</h5>
                 <p class="text-muted">Try adjusting your search filters</p>

@@ -94,18 +94,47 @@ public class PropertyController {
         return "redirect:/post-property";
     }
 
-    @GetMapping("/commercial/buy")
-    public String sample(){
-        return "commercial-buy";
+    @GetMapping("/property/rent")
+    public String getRentList(Model model){
+        List<Property> properties =  propertyService.fetchRentList();
+        model.addAttribute("properties",properties);
+        return "residential-rent-list";
     }
 
-    @GetMapping("/landplot")
-    public String just(){
-        return "land-plot";
+    @GetMapping("/property/sale")
+    public String getSaleList(Model model){
+        List<Property> properties =  propertyService.fetchRentList();
+        model.addAttribute("properties",properties);
+        return "residential-sale-list";
     }
 
-    @GetMapping("/pg")
-    public String pg(){
-        return "pg-rent";
+    @GetMapping("/property/pg")
+    public String getPgList(Model model){
+        List<Property> properties =  propertyService.fetchRentList();
+        model.addAttribute("properties",properties);
+        return "residential-pg-list";
     }
+
+    @GetMapping("/property/plot")
+    public String getPlotList(Model model){
+        List<Property> properties =  propertyService.fetchRentList();
+        model.addAttribute("properties",properties);
+        return "residential-plot-list";
+    }
+
+    @GetMapping("/property/commercial/rent")
+    public String getCommercialRentList(Model model){
+        List<Property> properties =  propertyService.fetchRentList();
+        model.addAttribute("properties",properties);
+        return "commercial-rent-list";
+    }
+
+    @GetMapping("/property/commercial/buy")
+    public String getCommercialBuyList(Model model){
+        List<Property> properties =  propertyService.fetchRentList();
+        model.addAttribute("properties",properties);
+        return "commercial-buy-list";
+    }
+
+
 }
