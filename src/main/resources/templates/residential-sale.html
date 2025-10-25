@@ -199,6 +199,8 @@
     <!-- Single Form Container -->
     <div class="form-container">
         <form th:action="@{/property/save}" th:object="${property}" method="post" enctype="multipart/form-data">
+            <input type="hidden" th:field="*{propertyCategory}" id="propertyCategory">
+            <input type="hidden" th:field="*{propertyAd}" id="propertyAd">
 
             <!-- Property Details Section -->
             <div class="form-section active" id="property-details">
