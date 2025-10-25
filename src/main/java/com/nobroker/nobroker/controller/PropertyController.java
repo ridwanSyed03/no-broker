@@ -124,17 +124,17 @@ public class PropertyController {
 
     @GetMapping("/property/commercial/rent")
     public String getCommercialRentList(Model model){
-        List<Property> properties =  propertyService.fetchRentList();
+        List<Property> properties =  propertyService.fetchCommercialList("Commercial", "Rent");
+        System.out.println(properties);
         model.addAttribute("properties",properties);
         return "commercial-rent-list";
     }
 
     @GetMapping("/property/commercial/buy")
     public String getCommercialBuyList(Model model){
-        List<Property> properties =  propertyService.fetchRentList();
+        List<Property> properties =  propertyService.fetchCommercialList("Commercial", "Resale");
+        System.out.println(properties);
         model.addAttribute("properties",properties);
         return "commercial-buy-list";
     }
-
-
 }
