@@ -6,6 +6,8 @@
     <title>Property Listings - NoBroker</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.7.0/nouislider.min.css" rel="stylesheet"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.7.0/nouislider.min.js"></script>
     <style>
         :root {
             --primary-color: #ff385c;
@@ -346,122 +348,118 @@
     <div class="row">
         <!-- Filters Sidebar -->
         <div class="col-md-3">
-            <div class="filters-section">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="filter-title mb-0">Filters</h5>
-                </div>
+            <form id="filterForm" action="/property/commercial/buy" method="get">
+                <div class="filters-section">
+                    <!-- Property Type - Multiple Selection -->
+                    <div class="filter-group">
+                        <h6>Property Type</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="propertyTypes" value="Office Space" id="officeSpace"
+                                   th:checked="${selectedFilters?.propertyTypes != null && selectedFilters.propertyTypes.contains('Office Space')}">
+                            <label class="form-check-label" for="officeSpace">Office Space</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="propertyTypes" value="Co-Working" id="coWorking"
+                                   th:checked="${selectedFilters?.propertyTypes != null && selectedFilters.propertyTypes.contains('Co-Working')}">
+                            <label class="form-check-label" for="coWorking">Co-Working</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="propertyTypes" value="Shop" id="shop"
+                                   th:checked="${selectedFilters?.propertyTypes != null && selectedFilters.propertyTypes.contains('Shop')}">
+                            <label class="form-check-label" for="shop">Shop</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="propertyTypes" value="Showroom" id="showroom"
+                                   th:checked="${selectedFilters?.propertyTypes != null && selectedFilters.propertyTypes.contains('Showroom')}">
+                            <label class="form-check-label" for="showroom">Showroom</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="propertyTypes" value="Godown/Warehouse" id="godownWarehouse"
+                                   th:checked="${selectedFilters?.propertyTypes != null && selectedFilters.propertyTypes.contains('Godown/Warehouse')}">
+                            <label class="form-check-label" for="godownWarehouse">Godown/Warehouse</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="propertyTypes" value="Industrial Shed" id="industrialShed"
+                                   th:checked="${selectedFilters?.propertyTypes != null && selectedFilters.propertyTypes.contains('Industrial Shed')}">
+                            <label class="form-check-label" for="industrialShed">Industrial Shed</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="propertyTypes" value="Industrial Building" id="industrialBuilding"
+                                   th:checked="${selectedFilters?.propertyTypes != null && selectedFilters.propertyTypes.contains('Industrial Building')}">
+                            <label class="form-check-label" for="industrialBuilding">Industrial Building</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="propertyTypes" value="Other Business" id="otherBusiness"
+                                   th:checked="${selectedFilters?.propertyTypes != null && selectedFilters.propertyTypes.contains('Other Business')}">
+                            <label class="form-check-label" for="otherBusiness">Other Business</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="propertyTypes" value="Restaurant/Cafe" id="restaurantCafe"
+                                   th:checked="${selectedFilters?.propertyTypes != null && selectedFilters.propertyTypes.contains('Restaurant/Cafe')}">
+                            <label class="form-check-label" for="restaurantCafe">Restaurant/Cafe</label>
+                        </div>
+                    </div>
 
-                <div class="filter-group">
-                    <h6>Property Type</h6>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="officeSpace" value="Office Space">
-                        <label class="form-check-label" for="officeSpace">Office Space</label>
+                    <!-- Rent Range -->
+                    <div class="filter-group">
+                        <h6>Rent Range: ₹ <span id="minRentLabel" th:text="${selectedFilters?.minRent != null ? #numbers.formatInteger(selectedFilters.minRent, 0) : '0'}">0</span> to ₹ <span id="maxRentLabel" th:text="${selectedFilters?.maxRent != null ? #numbers.formatInteger(selectedFilters.maxRent, 0) : '5,00,000'}">5,00,000</span></h6>
+                        <div id="rentRangeSlider" style="margin: 20px 0;"></div>
+                        <div class="d-flex justify-content-between mt-2">
+                            <small>₹ 0</small>
+                            <small>₹ 5,00,000</small>
+                        </div>
+                        <input type="hidden" name="minRent" id="minRentInput" th:value="${selectedFilters?.minRent != null ? selectedFilters.minRent : 0}">
+                        <input type="hidden" name="maxRent" id="maxRentInput" th:value="${selectedFilters?.maxRent != null ? selectedFilters.maxRent : 500000}">
                     </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="coWorking" value="Co-Working">
-                        <label class="form-check-label" for="coWorking">Co-Working</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="shop" value="Shop">
-                        <label class="form-check-label" for="shop">Shop</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="showroom" value="Showroom">
-                        <label class="form-check-label" for="showroom">Showroom</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="godownWarehouse" value="Godown/Warehouse">
-                        <label class="form-check-label" for="godownWarehouse">Godown/Warehouse</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="industrialShed" value="Industrial Shed">
-                        <label class="form-check-label" for="industrialShed">Industrial Shed</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="industrialBuilding" value="Industrial Building">
-                        <label class="form-check-label" for="industrialBuilding">Industrial Building</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="otherBusiness" value="Other Business">
-                        <label class="form-check-label" for="otherBusiness">Other Business</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="restaurantCafe" value="Restaurant/Cafe">
-                        <label class="form-check-label" for="restaurantCafe">Restaurant/Cafe</label>
-                    </div>
-                </div>
 
-                <div class="filter-group">
-                    <h6>Rent Range: ₹ 0 to ₹ 5 Lacs</h6>
-                    <input type="range" class="form-range" min="0" max="500000" step="5000" id="rentRange">
-                    <div class="d-flex justify-content-between">
-                        <small>₹ 0</small>
-                        <small>₹ 5,00,000</small>
+                    <!-- Area Range -->
+                    <div class="filter-group">
+                        <h6>Built Up Area(sq. ft.): <span id="minAreaLabel" th:text="${selectedFilters?.minArea != null ? #numbers.formatInteger(selectedFilters.minArea, 0) : '0'}">0</span> sq. ft. to <span id="maxAreaLabel" th:text="${selectedFilters?.maxArea != null ? #numbers.formatInteger(selectedFilters.maxArea, 0) : '1,00,000'}">1,00,000</span> sq. ft.</h6>
+                        <div id="areaRangeSlider" style="margin: 20px 0;"></div>
+                        <div class="d-flex justify-content-between mt-2">
+                            <small>0 sq. ft.</small>
+                            <small>1,00,000 sq. ft.</small>
+                        </div>
+                        <input type="hidden" name="minArea" id="minAreaInput" th:value="${selectedFilters?.minArea != null ? selectedFilters.minArea : 0}">
+                        <input type="hidden" name="maxArea" id="maxAreaInput" th:value="${selectedFilters?.maxArea != null ? selectedFilters.maxArea : 100000}">
                     </div>
-                </div>
 
-                <div class="filter-group">
-                    <h6>Built Up Area(sq. ft.): 0 sq. ft. to 1,00,000 sq. ft.</h6>
-                    <input type="range" class="form-range" min="0" max="500000" step="5000" id="builtUpArea">
-                    <div class="d-flex justify-content-between">
-                        <small>0 sq. ft.</small>
-                        <small>1,00,000 sq. ft.</small>
+                    <!-- Furnishing - Multiple Selection -->
+                    <div class="filter-group">
+                        <h6>Furnishing</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="furnishing" value="Fully Furnished" id="full"
+                                   th:checked="${selectedFilters?.furnishing != null && selectedFilters.furnishing.contains('Fully Furnished')}">
+                            <label class="form-check-label" for="full">Full</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="furnishing" value="Semi" id="semi"
+                                   th:checked="${selectedFilters?.furnishing != null && selectedFilters.furnishing.contains('Semi Furnished')}">
+                            <label class="form-check-label" for="semi">Semi</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="furnishing" value="None" id="none"
+                                   th:checked="${selectedFilters?.furnishing != null && selectedFilters.furnishing.contains('None')}">
+                            <label class="form-check-label" for="none">None</label>
+                        </div>
                     </div>
-                </div>
 
-                <div class="filter-group">
-                    <h6>Furnishing</h6>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="full">
-                        <label class="form-check-label" for="full">Full</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="semi">
-                        <label class="form-check-label" for="semi">Semi</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="none">
-                        <label class="form-check-label" for="none">None</label>
-                    </div>
-                </div>
-
-                <div class="filter-group">
-                    <h6>Building Type</h6>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="independentHouse" value="Independent House">
-                        <label class="form-check-label" for="independentHouse">Independent House</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="businessPark" value="Business Park">
-                        <label class="form-check-label" for="businessPark">Business Park</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="mall" value="Mall">
-                        <label class="form-check-label" for="mall">Mall</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="standaloneBuilding" value="Standalone Building">
-                        <label class="form-check-label" for="standaloneBuilding">Standalone Building</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="independentShop" value="Independent Shop">
-                        <label class="form-check-label" for="independentShop">Independent Shop</label>
-                    </div>
-                </div>
-
-                <div class="filter-group">
-                    <h6>Parking</h6>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="publicParking" value="Public">
-                        <label class="form-check-label" for="publicParking">Public</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="reservedParking" value="Reserved">
-                        <label class="form-check-label" for="reservedParking">Reserved</label>
+                    <!-- Parking - Multiple Selection -->
+                    <div class="filter-group">
+                        <h6>Parking</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="parking" value="Public" id="publicParking"
+                                   th:checked="${selectedFilters?.parking != null && selectedFilters.parking.contains('Public')}">
+                            <label class="form-check-label" for="publicParking">Public</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="parking" value="Reserved" id="reservedParking"
+                                   th:checked="${selectedFilters?.parking != null && selectedFilters.parking.contains('Reserved')}">
+                            <label class="form-check-label" for="reservedParking">Reserved</label>
+                        </div>
                     </div>
                 </div>
-
-            </div>
+            </form>
         </div>
 
         <!-- Property Listings -->
@@ -605,12 +603,11 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    function filterByBHK(bhkType) {
-        const url = new URL(window.location.href);
-        url.searchParams.set('bhkType', bhkType);
-        url.searchParams.set('page', '0');
-        window.location.href = url.toString();
-    }
+    document.querySelectorAll('#filterForm input[type="checkbox"], #filterForm input[type="radio"]').forEach(el => {
+        el.addEventListener('change', () => {
+            document.getElementById('filterForm').submit();
+        });
+    });
 
     function toggleWishlist(button) {
         const icon = button.querySelector('i');
@@ -625,14 +622,83 @@
         }
     }
 
-    // Range slider value display
-    const rentRange = document.getElementById('rentRange');
-    if (rentRange) {
-        rentRange.addEventListener('input', function() {
-            const value = this.value;
-            console.log('Rent range:', value);
+    var rentSlider = document.getElementById('rentRangeSlider');
+    var minRentLabel = document.getElementById('minRentLabel');
+    var maxRentLabel = document.getElementById('maxRentLabel');
+    var minRentInput = document.getElementById('minRentInput');
+    var maxRentInput = document.getElementById('maxRentInput');
+
+    if(rentSlider) {
+        var currentMinRent = parseInt(minRentInput.value) || 0;
+        var currentMaxRent = parseInt(maxRentInput.value) || 500000;
+
+        noUiSlider.create(rentSlider, {
+            start: [currentMinRent, currentMaxRent],
+            connect: true,
+            step: 5000,
+            range: {
+                'min': 0,
+                'max': 500000
+            },
+            format: {
+                to: function(value) { return Math.round(value); },
+                from: function(value) { return Number(value); }
+            }
+        });
+
+        // Update labels & hidden inputs on slider change
+        rentSlider.noUiSlider.on('update', function(values, handle) {
+            minRentLabel.innerText = Number(values[0]).toLocaleString('en-IN');
+            maxRentLabel.innerText = Number(values[1]).toLocaleString('en-IN');
+            minRentInput.value = values[0];
+            maxRentInput.value = values[1];
+        });
+
+        // Submit form on slider change
+        rentSlider.noUiSlider.on('change', function() {
+            document.getElementById('filterForm').submit();
         });
     }
+
+    // --- NOUISLIDER BUILT UP AREA ---
+    var areaSlider = document.getElementById('areaRangeSlider');
+    var minAreaLabel = document.getElementById('minAreaLabel');
+    var maxAreaLabel = document.getElementById('maxAreaLabel');
+    var minAreaInput = document.getElementById('minAreaInput');
+    var maxAreaInput = document.getElementById('maxAreaInput');
+
+    if(areaSlider) {
+        var currentMinArea = parseInt(minAreaInput.value) || 0;
+        var currentMaxArea = parseInt(maxAreaInput.value) || 100000;
+
+        noUiSlider.create(areaSlider, {
+            start: [currentMinArea, currentMaxArea],
+            connect: true,
+            step: 1000,
+            range: {
+                'min': 0,
+                'max': 100000
+            },
+            format: {
+                to: function(value) { return Math.round(value); },
+                from: function(value) { return Number(value); }
+            }
+        });
+
+        // Update labels & hidden inputs on slider change
+        areaSlider.noUiSlider.on('update', function(values, handle) {
+            minAreaLabel.innerText = Number(values[0]).toLocaleString('en-IN');
+            maxAreaLabel.innerText = Number(values[1]).toLocaleString('en-IN');
+            minAreaInput.value = values[0];
+            maxAreaInput.value = values[1];
+        });
+
+        // Submit form on slider change
+        areaSlider.noUiSlider.on('change', function() {
+            document.getElementById('filterForm').submit();
+        });
+    }
+
 </script>
 </body>
 </html>

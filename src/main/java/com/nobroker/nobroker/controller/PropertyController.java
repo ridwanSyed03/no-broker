@@ -1,5 +1,6 @@
 package com.nobroker.nobroker.controller;
 
+import com.nobroker.nobroker.dto.CommercialRequestDto;
 import com.nobroker.nobroker.dto.ResidentialRequestDto;
 import com.nobroker.nobroker.entity.*;
 import com.nobroker.nobroker.service.PhotoService;
@@ -124,18 +125,18 @@ public class PropertyController {
     }
 
     @GetMapping("/property/commercial/rent")
-    public String getCommercialRentList(Model model){
+    public String getCommercialRentList(@ModelAttribute CommercialRequestDto commercialRequestDto, Model model){
         List<Property> properties =  propertyService.fetchCommercialList("Commercial", "Rent");
-        System.out.println(properties);
         model.addAttribute("properties",properties);
+        model.addAttribute("selectedFilters", commercialRequestDto);
         return "commercial-rent-list";
     }
 
     @GetMapping("/property/commercial/buy")
-    public String getCommercialBuyList(Model model){
+    public String getCommercialBuyList(@ModelAttribute CommercialRequestDto commercialRequestDto, Model model){
         List<Property> properties =  propertyService.fetchCommercialList("Commercial", "Resale");
-        System.out.println(properties);
         model.addAttribute("properties",properties);
+        model.addAttribute("selectedFilters",commercialRequestDto);
         return "commercial-buy-list";
     }
 }
