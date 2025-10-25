@@ -127,6 +127,10 @@ public class Property {
     @JoinColumn(name = "residential_amenities_id" )
     private ResidentialAmenities residentialAmenities;
 
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "flatmate_amenities_id" )
+    private FlatMateAmenities flatMateAmenities;
+
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
