@@ -35,4 +35,5 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
             @Param("parking") Boolean parking
     );
 
+ List<Property> findByPropertyCategoryAndPropertyAd(String propertyCategory, String propertyAd);
 }

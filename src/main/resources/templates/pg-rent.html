@@ -561,7 +561,7 @@
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Preferred Guests *</label>
-                        <select class="form-select" name="guests" required>
+                        <select th:field="*{pgAmenities.preferredGuests}" class="form-select" name="guests" required>
                             <option value="">Select</option>
                             <option value="Working Professional">Working Professional</option>
                             <option value="Student">Student</option>
@@ -594,20 +594,28 @@
 
                 <div class="mb-3">
                     <label class="form-label">PG/Hostel Rules</label>
+
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="noSmoking">
+                        <input class="form-check-input" type="checkbox"
+                               th:field="*{pgAmenities.isNoSmoking}" id="noSmoking">
                         <label class="form-check-label" for="noSmoking">No Smoking</label>
                     </div>
+
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="noGuardians">
+                        <input class="form-check-input" type="checkbox"
+                               th:field="*{pgAmenities.isNoGuardianStay}" id="noGuardians">
                         <label class="form-check-label" for="noGuardians">No Guardians Stay</label>
                     </div>
+
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="noDrinking">
+                        <input class="form-check-input" type="checkbox"
+                               th:field="*{pgAmenities.isNoDrinking}" id="noDrinking">
                         <label class="form-check-label" for="noDrinking">No Drinking</label>
                     </div>
+
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="noNonVeg">
+                        <input class="form-check-input" type="checkbox"
+                               th:field="*{pgAmenities.isNoNonVeg}" id="noNonVeg">
                         <label class="form-check-label" for="noNonVeg">No Non-Veg</label>
                     </div>
                 </div>
