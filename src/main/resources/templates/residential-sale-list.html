@@ -1,10 +1,643 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Listings - NoBroker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #ff385c;
+            --secondary-color: #00a699;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f7f7;
+        }
+
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        .search-bar {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin: 1rem 0;
+        }
+
+        .search-btn {
+            background-color: var(--primary-color);
+            border: none;
+            color: white;
+            padding: 10px 30px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .filters-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .filter-title {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .filter-group {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .filter-group:last-child {
+            border-bottom: none;
+        }
+
+        .filter-group h6 {
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: #333;
+        }
+
+        .filter-btn {
+            border: 1px solid #ddd;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .property-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .property-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            position: relative;
+        }
+
+        .image-badge {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        .image-count {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        .property-details {
+            padding: 1.2rem;
+        }
+
+        .property-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .property-location {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .property-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .price-item {
+            text-align: center;
+        }
+
+        .price-label {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .price-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .property-features {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 0;
+        }
+
+        .feature-item i {
+            color: var(--secondary-color);
+        }
+
+        .feature-badge {
+            background: #f0f0f0;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: #333;
+            border: 1px solid #e0e0e0;
+        }
+
+        .property-tour {
+            background: #f0f9ff;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tour-link {
+            color: var(--secondary-color);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .owner-details-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .owner-details-btn:hover {
+            background: #e63046;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .wishlist-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .listing-header {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+
+        .sort-dropdown {
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+
+        .chat-available {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .chat-available .dot {
+            width: 8px;
+            height: 8px;
+            background: #4caf50;
+            border-radius: 50%;
+        }
+    </style>
 </head>
 <body>
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center w-100">
+            <div class="d-flex align-items-center">
+                <h3 class="mb-0" style="color: var(--primary-color);">
+                    <i class="fas fa-home"></i> NOBROKER
+                </h3>
+                <select class="form-select ms-3" style="width: auto;">
+                    <option>Rent</option>
+                    <option>Buy</option>
+                    <option>PG/Hostel</option>
+                    <option>Flatmates</option>
+                    <option>Land/Plot</option>
+                    <option>Commercial Rent</option>
+                    <option>Commercial Buy</option>
+                </select>
+            </div>
+            <div class="d-flex gap-3 align-items-center">
+                <button class="btn" style="background: var(--secondary-color); color: white;">
+                    Post Your Property
+                </button>
+                <i class="fas fa-heart" style="font-size: 1.2rem; cursor: pointer;"></i>
+                <i class="fas fa-bell" style="font-size: 1.2rem; cursor: pointer;"></i>
+                <button class="btn btn-outline-secondary rounded-circle">
+                    <i class="fas fa-user"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
 
+<!-- Search Bar -->
+<div class="container">
+    <div class="search-bar">
+        <form th:action="@{/properties/search}" method="get" class="row g-3">
+            <div class="col-md-4">
+                <input type="text" class="form-control" name="location"
+                       th:value="${selectedLocation}" placeholder="Enter Location (e.g., Koramangala)">
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="search-btn w-100">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="container">
+    <div class="row">
+        <!-- Filters Sidebar -->
+        <div class="col-md-3">
+            <div class="filters-section">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="filter-title mb-0">Filters</h5>
+                </div>
+
+                <div class="filter-group">
+                    <h6>BHK Type</h6>
+                    <div class="d-flex flex-wrap">
+                        <button class="filter-btn" onclick="filterByBHK('1 RK')">1 RK</button>
+                        <button class="filter-btn" onclick="filterByBHK('1 BHK')">1 BHK</button>
+                        <button class="filter-btn" onclick="filterByBHK('2 BHK')">2 BHK</button>
+                        <button class="filter-btn" onclick="filterByBHK('3 BHK')">3 BHK</button>
+                        <button class="filter-btn" onclick="filterByBHK('4 BHK')">4 BHK</button>
+                        <button class="filter-btn" onclick="filterByBHK('4+ BHK')">4+ BHK</button>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h6>Rent Range: ₹ 0 to ₹ 5 Lacs</h6>
+                    <input type="range" class="form-range" min="0" max="500000" step="5000" id="rentRange">
+                    <div class="d-flex justify-content-between">
+                        <small>₹ 0</small>
+                        <small>₹ 5,00,000</small>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h6>Property Status</h6>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="propertyStatus" id="underConstruction">
+                        <label class="form-check-label" for="underConstruction">Under Construction</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="ready" id="ready">
+                        <label class="form-check-label" for="ready">Ready</label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h6>Property Type</h6>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="apartment">
+                        <label class="form-check-label" for="apartment">Apartment</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="independent">
+                        <label class="form-check-label" for="independent">Independent House/Villa</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="gated">
+                        <label class="form-check-label" for="gated">Gated Community Villa</label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h6>Furnishing</h6>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="full">
+                        <label class="form-check-label" for="full">Full</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="semi">
+                        <label class="form-check-label" for="semi">Semi</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="none">
+                        <label class="form-check-label" for="none">None</label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h6>Parking</h6>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="2wheeler">
+                        <label class="form-check-label" for="2wheeler">2 Wheeler</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="4wheeler">
+                        <label class="form-check-label" for="4wheeler">4 Wheeler</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Property Listings -->
+        <div class="col-md-9">
+            <div class="listing-header d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="mb-0">
+                        <span th:text="${totalItems}">346</span> - Apartments, Flats for Rent in
+                        <span th:text="${selectedLocation != null && !selectedLocation.isEmpty() ? selectedLocation : 'Koramangala'}">Koramangala</span>, Bangalore Karnataka Without Brokerage
+                    </h5>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <label class="mb-0">Sort By:</label>
+                    <select class="sort-dropdown" onchange="location.href=this.value">
+                        <option value="?sortBy=createdAt">NoBroker Rank</option>
+                        <option value="?sortBy=expectedRent">Price: Low to High</option>
+                        <option value="?sortBy=expectedRent,desc">Price: High to Low</option>
+                        <option value="?sortBy=createdAt,desc">Newest First</option>
+                    </select>
+                </div>
+            </div>
+
+
+            <!-- Property Cards -->
+            <div th:each="property : ${properties}">
+                <div class="property-card">
+                    <div class="position-relative">
+
+                        <!-- Carousel for property photos -->
+                        <div th:id="'carousel-' + ${property.id}" class="carousel slide" data-bs-ride="carousel">
+                            <div class="carousel-inner">
+                                <div th:each="photo, iterStat : ${property.photos}"
+                                     th:classappend="${iterStat.index == 0} ? ' active' : ''"
+                                     class="carousel-item">
+                                    <img th:src="${photo.imageUrl}" alt="Property Image" class="d-block w-100 property-image">
+                                </div>
+
+                                <!-- Fallback image if no photos -->
+                                <div th:if="${property.photos == null or property.photos.isEmpty()}" class="carousel-item active">
+                                    <img src="https://res.cloudinary.com/dtcphjv80/image/upload/v1735725191/travelnest_DEV/obngotcr3v23yopfo6pt.jpg"
+                                         alt="Default Property Image" class="d-block w-100 property-image">
+                                </div>
+                            </div>
+
+                            <!-- Carousel controls -->
+                            <button class="carousel-control-prev" type="button" th:attr="data-bs-target='#carousel-' + ${property.id}" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Previous</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" th:attr="data-bs-target='#carousel-' + ${property.id}" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Next</span>
+                            </button>
+                        </div>
+
+                        <span class="image-badge">
+            <i class="fas fa-subway"></i> Commute Friendly
+        </span>
+                        <span class="image-count"
+                              th:text="${property.photos != null ? property.photos.size() : 0}"></span>
+                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+
+
+                    <div class="property-details">
+                        <h5 class="property-title" th:text="${property.title}">
+                            1 BHK Flat In Utsav For Rent In Jakkasandra
+                        </h5>
+                        <p class="property-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span th:text="${property.location != null ? (property.location.locality != null ? property.location.locality : '') + (property.location.city != null ? ', ' + property.location.city : '') : 'Location not specified'}">
+                                    Jakkasandra, Bangalore
+                                </span>
+                            <a href="#" class="text-decoration-none ms-2">Explore Nearby</a>
+                        </p>
+
+                        <div class="property-price">
+                            <div class="price-item">
+                                <div class="price-value">
+                                    ₹ <span th:text="${property.expectedRent != null ? #numbers.formatDecimal(property.expectedRent, 0, 0) : '0'}">12,500</span>
+                                    <span th:if="${property.maintenanceCost != null && property.maintenanceCost > 0}"
+                                          style="font-size: 0.75rem; color: #666;">
+                                            + ₹ <span th:text="${#numbers.formatDecimal(property.maintenanceCost, 0, 0)}"></span> Included
+                                        </span>
+                                </div>
+                                <div class="price-label">Price</div>
+                            </div>
+                            <div class="price-item">
+                                <div class="price-value">
+                                    <span th:text="${property.propertyAge != null ? property.propertyAge : 'N/A'}">5 years old</span>
+                                </div>
+                                <div class="price-label">Property Age</div>
+                            </div>
+
+                            <div class="price-item">
+                                <div class="price-value">
+                                    <span th:text="${property.builtUpArea != null ? property.builtUpArea : property.carpetArea != null ? property.carpetArea : '0'}">300</span> sqft
+                                </div>
+                                <div class="price-label">Builtup</div>
+                            </div>
+                        </div>
+
+                        <div class="property-features">
+                            <div class="row">
+                                <!-- Facing -->
+                                <div class="col-6">
+                                    <div class="feature-item">
+                                        <i class="fas fa-compass"></i>
+                                        <span class="feature-badge"
+                                              th:text="${property.facing != null ? property.facing : 'Not Specified'}">North</span>
+                                    </div>
+                                </div>
+
+                                <!-- Apartment Type -->
+                                <div class="col-6">
+                                    <div class="feature-item">
+                                        <i class="fas fa-building"></i>
+                                        <span class="feature-badge"
+                                              th:text="${property.apartmentType != null ? property.apartmentType : 'Not Specified'}">Apartment</span>
+                                    </div>
+                                </div>
+
+                                <!-- Bathrooms -->
+                                <div class="col-6 mt-2">
+                                    <div class="feature-item">
+                                        <i class="fas fa-bath"></i>
+                                        <span class="feature-badge"
+                                              th:text="${property.bathroom != null ? property.bathroom : 'N/A'}">2</span>
+                                    </div>
+                                </div>
+
+                                <!-- Parking -->
+                                <div class="col-6 mt-2">
+                                    <div class="feature-item">
+                                        <i class="fas fa-parking"></i>
+                                        <span class="feature-badge"
+                                              th:text="${property.parkingType != null ? property.parkingType : 'N/A'}">1 Covered</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Property Tour Info -->
+                        <div class="property-tour" th:if="${property.startTime != null}">
+                            <div>
+                                <i class="fas fa-calendar-alt text-primary"></i>
+                                <span th:text="'Property tour at ' + ${#temporals.format(property.startTime, 'hh:mm a')} + ' Today'">
+                                        Property tour at 04:00 PM Today
+                                    </span>
+                            </div>
+                            <a href="#" class="tour-link">Join Visit</a>
+                        </div>
+
+                        <!-- Chat Available -->
+                        <div class="chat-available" th:if="${property.contactPhone != null}">
+                            <span class="dot"></span>
+                            <span>Owner is available to chat now</span>
+                            <a href="#" class="ms-auto tour-link">Start Chat</a>
+                        </div>
+
+                        <button class="owner-details-btn"
+                                th:onclick="'location.href=\'/properties/' + ${property.id} + '\''">
+                            Get Owner Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No Results Message -->
+            <div th:if="${properties.isEmpty()}" class="text-center py-5">
+                <i class="fas fa-home fa-3x text-muted mb-3"></i>
+                <h5>No properties found</h5>
+                <p class="text-muted">Try adjusting your search filters</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function filterByBHK(bhkType) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('bhkType', bhkType);
+        url.searchParams.set('page', '0');
+        window.location.href = url.toString();
+    }
+
+    function toggleWishlist(button) {
+        const icon = button.querySelector('i');
+        if (icon.classList.contains('far')) {
+            icon.classList.remove('far');
+            icon.classList.add('fas');
+            button.style.color = 'var(--primary-color)';
+        } else {
+            icon.classList.remove('fas');
+            icon.classList.add('far');
+            button.style.color = '';
+        }
+    }
+
+    // Range slider value display
+    const rentRange = document.getElementById('rentRange');
+    if (rentRange) {
+        rentRange.addEventListener('input', function() {
+            const value = this.value;
+            console.log('Rent range:', value);
+        });
+    }
+</script>
 </body>
 </html>
