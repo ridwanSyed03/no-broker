@@ -17,9 +17,7 @@ public class Location {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String address;
     private String city;
-    private String pincode;
     private String landmark;
     private String locality;
     private String street;
