@@ -379,7 +379,7 @@
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Water Supply</label>
-                        <select class="form-select" th:field = *{amenities.waterSupplyType}>
+                        <select class="form-select" th:field = *{landAmenities.waterSupply}>
                             <option value="">Select</option>
                             <option value="Corporation">Corporation</option>
                             <option value="Borewell">Borewell</option>
@@ -389,7 +389,7 @@
                     </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Electricity Connection</label>
-                        <select class="form-select" th:field=*{amenities.electricityConnection}>
+                        <select class="form-select" th:field=*{landAmenities.electricityConnection}>
                             <option value="">Select</option>
                             <option value="Electricity Board">Electricity Board</option>
                             <option value="Solar">Solar</option>
@@ -402,7 +402,7 @@
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Sewage Connection</label>
-                        <select class="form-select" th:field=*{amenities.sewageConnection}>
+                        <select class="form-select" th:field=*{landAmenities.sewageConnection}>
                             <option value="">Select</option>
                             <option value="Open">Open</option>
                             <option value="Underground">Underground</option>
@@ -412,7 +412,7 @@
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Width of Facing Road (ft.)</label>
                         <div class="input-group">
-                            <input type="number" class="form-control" placeholder="Width" th:field=*{amenities.roadWidth}>
+                            <input type="number" class="form-control" placeholder="Width" th:field=*{landAmenities.widthOfFacingRoad}>
                             <span class="input-group-text">ft.</span>
                         </div>
                     </div>
@@ -420,8 +420,8 @@
 
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label class="form-label">Security</label>
-                        <select class="form-select" th:field=*{amenities.security}>
+                        <label class="form-label">Gated Security</label>
+                        <select class="form-select" th:field=*{landAmenities.gatedSecurity}>
                             <option value=false>Select</option>
                             <option value=true>Yes</option>
                             <option value=false>No</option>

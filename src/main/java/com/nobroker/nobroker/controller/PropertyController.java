@@ -1,9 +1,6 @@
 package com.nobroker.nobroker.controller;
 
-import com.nobroker.nobroker.entity.Amenities;
-import com.nobroker.nobroker.entity.Location;
-import com.nobroker.nobroker.entity.Photo;
-import com.nobroker.nobroker.entity.Property;
+import com.nobroker.nobroker.entity.*;
 import com.nobroker.nobroker.service.PhotoService;
 import com.nobroker.nobroker.service.PropertyService;
 import org.springframework.stereotype.Controller;
@@ -47,6 +44,7 @@ public class PropertyController {
         Location location=new Location();
         location.setCity(city);
         property.setLocation(location);
+        property.setLandAmenities(new LandAmenities());
         property.setPropertyCategory(propertyType);
         property.setPropertyAd(category);
 

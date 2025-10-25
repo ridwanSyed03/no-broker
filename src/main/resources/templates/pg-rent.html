@@ -411,11 +411,11 @@
                         <!-- Column 1 -->
                         <div class="col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="cupboard" id="cupboard">
+                                <input class="form-check-input" th:field="*{pgAmenities.isCupboard}" type="checkbox" value="cupboard" id="cupboard">
                                 <label class="form-check-label" for="cupboard">Cupboard</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="geyser" id="geyser">
+                                <input class="form-check-input" th:field="*{pgAmenities.isGeyser}" type="checkbox" value="geyser" id="geyser">
                                 <label class="form-check-label" for="geyser">Geyser</label>
                             </div>
                         </div>
@@ -423,11 +423,11 @@
                         <!-- Column 2 -->
                         <div class="col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="TV" id="tv">
+                                <input class="form-check-input" th:field="*{pgAmenities.isTv}" type="checkbox" value="TV" id="tv">
                                 <label class="form-check-label" for="tv">TV</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="AC" id="ac">
+                                <input class="form-check-input" th:field="*{pgAmenities.isAc}" type="checkbox" value="AC" id="ac">
                                 <label class="form-check-label" for="ac">AC</label>
                             </div>
                         </div>
@@ -435,11 +435,11 @@
                         <!-- Column 3 -->
                         <div class="col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Bedding" id="bedding">
+                                <input class="form-check-input" th:field="*{pgAmenities.isBedding}" type="checkbox" value="Bedding" id="bedding">
                                 <label class="form-check-label" for="bedding">Bedding</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="Attached Bathroom" id="attachedBathroom">
+                                <input class="form-check-input" th:field="*{pgAmenities.isAttachedBathroom}" type="checkbox" value="Attached Bathroom" id="attachedBathroom">
                                 <label class="form-check-label" for="attachedBathroom">Attached Bathroom</label>
                             </div>
                         </div>
@@ -594,23 +594,23 @@
                 <div class="row">
                     <div class="col-md-4 mb-3">
                         <label class="form-label">Laundry *</label>
-                        <select class="form-select" name="laundry" required>
+                        <select class="form-select" th:field="*{pgAmenities.isLaundry}" name="laundry" required>
                             <option value="">Select</option>
-                            <option value="Yes">Yes</option>
-                            <option value="No">No</option>
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
                         </select>
                     </div>
                     <div class="col-md-4 mb-3">
                         <label class="form-label">Room Cleaning *</label>
-                        <select class="form-select" name="roomCleaning" required>
+                        <select class="form-select" th:field="*{pgAmenities.isRoomCleaning}" name="roomCleaning" required>
                             <option value="">Select</option>
-                            <option value="Yes">Yes</option>
-                            <option value="No">No</option>
+                            <option value="true">Yes</option>
+                            <option value="false">No</option>
                         </select>
                     </div>
                     <div class="col-md-4 mb-3">
                         <label class="form-label">Warden Facility *</label>
-                        <select class="form-select" name="wardenFacility" required>
+                        <select class="form-select" th:field="*{pgAmenities.isWardenFacility}" name="wardenFacility" required>
                             <option value="">Select</option>
                             <option value="Yes">Yes</option>
                             <option value="No">No</option>
@@ -624,19 +624,19 @@
                         <!-- Column 1 -->
                         <div class="col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="commonTv" id="commonTv">
+                                <input class="form-check-input" th:field="*{pgAmenities.isCommonTv}" type="checkbox" value="commonTv" id="commonTv">
                                 <label class="form-check-label" for="commonTv">Common TV</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="lift" id="lift">
+                                <input class="form-check-input" th:field="*{pgAmenities.isLift}" type="checkbox" value="lift" id="lift">
                                 <label class="form-check-label" for="lift">lift</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="wifi" id="wifi">
+                                <input class="form-check-input" th:field="*{pgAmenities.isWifi}" type="checkbox" value="wifi" id="wifi">
                                 <label class="form-check-label" for="wifi">Wifi</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="powerBackup" id="powerBackup">
+                                <input class="form-check-input" th:field="*{pgAmenities.isPowerBackup}" type="checkbox" value="powerBackup" id="powerBackup">
                                 <label class="form-check-label" for="powerBackup">Power Backup</label>
                             </div>
                         </div>
@@ -644,15 +644,15 @@
                         <!-- Column 2 -->
                         <div class="col-md-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="mess" id="mess">
+                                <input class="form-check-input" th:field="*{pgAmenities.isMess}" type="checkbox" value="mess" id="mess">
                                 <label class="form-check-label" for="tv">Mess</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="refrigerator" id="refrigerator">
+                                <input class="form-check-input" th:field="*{pgAmenities.isRefrigerator}" type="checkbox" value="refrigerator" id="refrigerator">
                                 <label class="form-check-label" for="refrigerator">Refrigerator</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="cooking allowed" id="cookingAllowed">
+                                <input class="form-check-input" th:field="*{pgAmenities.isCookingAllowed}" type="checkbox" value="cooking allowed" id="cookingAllowed">
                                 <label class="form-check-label" for="cookingAllowed">Cooking Allowed</label>
                             </div>
                         </div>
@@ -662,7 +662,7 @@
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Parking</label>
-                        <select class="form-select" name="parking">
+                        <select class="form-select" th:field="*{pgAmenities.parking}" name="parking">
                             <option value="">Select</option>
                             <option value="Bike">Bike</option>
                             <option value="Car">Car</option>
@@ -726,10 +726,6 @@
                         <div class="d-flex align-items-center gap-2">
                             <input type="time" class="form-control time-input" th:field="*{startTime}" placeholder="Start time">
                             <input type="time" class="form-control time-input" th:field="*{endTime}" placeholder="End time">
-                        </div>
-                        <div class="form-check mt-2">
-                            <input class="form-check-input" type="checkbox" th:field="*{availableAllDay}" id="allDay">
-                            <label class="form-check-label" for="allDay">Available All Day</label>
                         </div>
                     </div>
                 </div>
