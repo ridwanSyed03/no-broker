@@ -1,6 +1,8 @@
 package com.nobroker.nobroker.controller;
 
 import com.nobroker.nobroker.dto.CommercialRequestDto;
+import com.nobroker.nobroker.dto.LandPlotRequestDto;
+import com.nobroker.nobroker.dto.PgRequestDto;
 import com.nobroker.nobroker.dto.ResidentialRequestDto;
 import com.nobroker.nobroker.entity.*;
 import com.nobroker.nobroker.service.PhotoService;
@@ -113,16 +115,18 @@ public class PropertyController {
     }
 
     @GetMapping("/property/pg")
-    public String getPgList(Model model){
+    public String getPgList(@ModelAttribute PgRequestDto pgRequestDto, Model model){
         List<Property> properties =  propertyService.fetchRentList();
         model.addAttribute("properties",properties);
+        model.addAttribute("selectedFilters", pgRequestDto);
         return "residential-pg-list";
     }
 
     @GetMapping("/property/plot")
-    public String getPlotList(Model model){
+    public String getPlotList(@ModelAttribute LandPlotRequestDto landPlotRequestDto, Model model){
         List<Property> properties =  propertyService.fetchRentList();
         model.addAttribute("properties",properties);
+        model.addAttribute("selectedFilters", landPlotRequestDto);
         return "residential-plot-list";
     }
 

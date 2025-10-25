@@ -3,10 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Property Listings - NoBroker</title>
+    <title>PG/Hostel Listings - NoBroker</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.7.0/nouislider.min.css" rel="stylesheet"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.7.0/nouislider.min.js"></script>
+
     <style>
+        /* Your existing CSS styles remain the same */
         :root {
             --primary-color: #ff385c;
             --secondary-color: #00a699;
@@ -71,22 +75,6 @@
             font-weight: 600;
             margin-bottom: 0.8rem;
             color: #333;
-        }
-
-        .filter-btn {
-            border: 1px solid #ddd;
-            background: white;
-            padding: 8px 16px;
-            border-radius: 20px;
-            margin: 4px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .filter-btn:hover, .filter-btn.active {
-            background: var(--secondary-color);
-            color: white;
-            border-color: var(--secondary-color);
         }
 
         .property-card {
@@ -270,7 +258,6 @@
             border-radius: 4px;
         }
 
-
         .chat-available {
             background: #e8f5e9;
             color: #2e7d32;
@@ -327,10 +314,14 @@
 <!-- Search Bar -->
 <div class="container">
     <div class="search-bar">
-        <form th:action="@{/properties/search}" method="get" class="row g-3">
+        <form th:action="@{/property/pg}" method="get" class="row g-3">
             <div class="col-md-4">
                 <input type="text" class="form-control" name="location"
-                       th:value="${selectedLocation}" placeholder="Enter Location (e.g., Koramangala)">
+                       th:value="${selectedFilters?.location}" placeholder="Enter Location (e.g., Koramangala)">
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" name="city"
+                       th:value="${selectedFilters?.city}" placeholder="Enter City (e.g., Bangalore)">
             </div>
             <div class="col-md-2">
                 <button type="submit" class="search-btn w-100">
@@ -346,80 +337,104 @@
     <div class="row">
         <!-- Filters Sidebar -->
         <div class="col-md-3">
-            <div class="filters-section">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="filter-title mb-0">Filters</h5>
-                </div>
+            <form id="filterForm" action="/property/pg" method="get">
+                <!-- Hidden inputs to preserve search parameters -->
+                <input type="hidden" name="location" th:value="${selectedFilters?.location}">
+                <input type="hidden" name="city" th:value="${selectedFilters?.city}">
 
-                <div class="filter-group">
-                    <h6>PG For</h6>
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="pgFor" id="Male">
-                        <label class="form-check-label" for="Male">Male</label>
+                <div class="filters-section">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="filter-title mb-0">Filters</h5>
                     </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="pgFor" id="Female">
-                        <label class="form-check-label" for="Female">Female</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="pgFor" id="Anyone">
-                        <label class="form-check-label" for="Anyone">Anyone</label>
-                    </div>
-                </div>
 
-                <div class="filter-group">
-                    <h6>Room Type</h6>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="singleRoom">
-                        <label class="form-check-label" for="singleRoom">Single Room</label>
+                    <!-- PG For - Radio Buttons -->
+                    <div class="filter-group">
+                        <h6>PG For</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="pgFor" id="Male" value="Male"
+                                   th:checked="${selectedFilters?.pgFor == 'Male'}">
+                            <label class="form-check-label" for="Male">Male</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="pgFor" id="Female" value="Female"
+                                   th:checked="${selectedFilters?.pgFor == 'Female'}">
+                            <label class="form-check-label" for="Female">Female</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="pgFor" id="Anyone" value="Anyone"
+                                   th:checked="${selectedFilters?.pgFor == 'Anyone'}">
+                            <label class="form-check-label" for="Anyone">Anyone</label>
+                        </div>
                     </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="doubleRoom">
-                        <label class="form-check-label" for="doubleRoom">Double Room</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="tripleRoom">
-                        <label class="form-check-label" for="tripleRoom">Triple Room</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="fourRoom">
-                        <label class="form-check-label" for="fourRoom">Four Room</label>
-                    </div>
-                </div>
 
-                <div class="filter-group">
-                    <h6>Rent Range: ₹ 0 to ₹ 5 Lacs</h6>
-                    <input type="range" class="form-range" min="0" max="500000" step="5000" id="rentRange">
-                    <div class="d-flex justify-content-between">
-                        <small>₹ 0</small>
-                        <small>₹ 5,00,000</small>
+                    <!-- Room Type - Checkboxes -->
+                    <div class="filter-group">
+                        <h6>Room Type</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="roomType" id="singleRoom" value="Single Room"
+                                   th:checked="${selectedFilters?.roomType != null && selectedFilters.roomType.contains('Single Room')}">
+                            <label class="form-check-label" for="singleRoom">Single Room</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="roomType" id="doubleRoom" value="Double Room"
+                                   th:checked="${selectedFilters?.roomType != null && selectedFilters.roomType.contains('Double Room')}">
+                            <label class="form-check-label" for="doubleRoom">Double Room</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="roomType" id="tripleRoom" value="Triple Room"
+                                   th:checked="${selectedFilters?.roomType != null && selectedFilters.roomType.contains('Triple Room')}">
+                            <label class="form-check-label" for="tripleRoom">Triple Room</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="roomType" id="fourRoom" value="Four Room"
+                                   th:checked="${selectedFilters?.roomType != null && selectedFilters.roomType.contains('Four Room')}">
+                            <label class="form-check-label" for="fourRoom">Four Room</label>
+                        </div>
                     </div>
-                </div>
 
-                <div class="filter-group">
-                    <h6>Preferred For</h6>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="student">
-                        <label class="form-check-label" for="student">Student</label>
+                    <!-- Rent Range -->
+                    <div class="filter-group">
+                        <h6>Rent Range: ₹ <span id="minRentLabel" th:text="${selectedFilters?.minRent != null ? #numbers.formatInteger(selectedFilters.minRent, 0) : '0'}">0</span> to ₹ <span id="maxRentLabel" th:text="${selectedFilters?.maxRent != null ? #numbers.formatInteger(selectedFilters.maxRent, 0) : '5,00,000'}">5,00,000</span></h6>
+                        <div id="rentRangeSlider" style="margin: 20px 0;"></div>
+                        <div class="d-flex justify-content-between mt-2">
+                            <small>₹ 0</small>
+                            <small>₹ 5,00,000</small>
+                        </div>
+                        <input type="hidden" name="minRent" id="minRentInput" th:value="${selectedFilters?.minRent != null ? selectedFilters.minRent : 0}">
+                        <input type="hidden" name="maxRent" id="maxRentInput" th:value="${selectedFilters?.maxRent != null ? selectedFilters.maxRent : 500000}">
                     </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="professional">
-                        <label class="form-check-label" for="professional">Professional</label>
-                    </div>
-                </div>
 
-                <div class="filter-group">
-                    <h6>Shown Only</h6>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="withPhotos">
-                        <label class="form-check-label" for="withPhotos">With Photos</label>
+                    <!-- Preferred For - Checkboxes -->
+                    <div class="filter-group">
+                        <h6>Preferred For</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="preferredFor" id="student" value="Student"
+                                   th:checked="${selectedFilters?.preferredFor != null && selectedFilters.preferredFor.contains('Student')}">
+                            <label class="form-check-label" for="student">Student</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="preferredFor" id="professional" value="Professional"
+                                   th:checked="${selectedFilters?.preferredFor != null && selectedFilters.preferredFor.contains('Professional')}">
+                            <label class="form-check-label" for="professional">Professional</label>
+                        </div>
                     </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="attachedRoom">
-                        <label class="form-check-label" for="attachedRoom">Attached Room</label>
+
+                    <!-- Shown Only - Checkboxes -->
+                    <div class="filter-group">
+                        <h6>Shown Only</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="shownOnly" id="withPhotos" value="With Photos"
+                                   th:checked="${selectedFilters?.shownOnly != null && selectedFilters.shownOnly.contains('With Photos')}">
+                            <label class="form-check-label" for="withPhotos">With Photos</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="shownOnly" id="attachedRoom" value="Attached Room"
+                                   th:checked="${selectedFilters?.shownOnly != null && selectedFilters.shownOnly.contains('Attached Room')}">
+                            <label class="form-check-label" for="attachedRoom">Attached Room</label>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </form>
         </div>
 
         <!-- Property Listings -->
@@ -427,8 +442,9 @@
             <div class="listing-header d-flex justify-content-between align-items-center">
                 <div>
                     <h5 class="mb-0">
-                        <span th:text="${totalItems}">346</span> - Apartments, Flats for Rent in
-                        <span th:text="${selectedLocation != null && !selectedLocation.isEmpty() ? selectedLocation : 'Koramangala'}">Koramangala</span>, Bangalore Karnataka Without Brokerage
+                        <span th:text="${totalItems}">346</span> - PG/Hostel Rooms in
+                        <span th:text="${selectedFilters?.location != null && !selectedFilters.location.isEmpty() ? selectedFilters.location : 'Koramangala'}">Koramangala</span>,
+                        <span th:text="${selectedFilters?.city != null && !selectedFilters.city.isEmpty() ? selectedFilters.city : 'Bangalore'}">Bangalore</span> Without Brokerage
                     </h5>
                 </div>
                 <div class="d-flex align-items-center gap-2">
@@ -442,12 +458,10 @@
                 </div>
             </div>
 
-
             <!-- Property Cards -->
             <div th:each="property : ${properties}">
                 <div class="property-card">
                     <div class="position-relative">
-
                         <!-- Carousel for property photos -->
                         <div th:id="'carousel-' + ${property.id}" class="carousel slide" data-bs-ride="carousel">
                             <div class="carousel-inner">
@@ -481,16 +495,15 @@
                         </button>
                     </div>
 
-
                     <div class="property-details">
                         <h5 class="property-title" th:text="${property.title}">
-                            1 BHK Flat In Utsav For Rent In Jakkasandra
+                            PG Room In Utsav For Rent In Jakkasandra
                         </h5>
                         <p class="property-location">
                             <i class="fas fa-map-marker-alt"></i>
                             <span th:text="${property.location != null ? (property.location.locality != null ? property.location.locality : '') + (property.location.city != null ? ', ' + property.location.city : '') : 'Location not specified'}">
-                                    Jakkasandra, Bangalore
-                                </span>
+                                Jakkasandra, Bangalore
+                            </span>
                             <a href="#" class="text-decoration-none ms-2">Explore Nearby</a>
                         </p>
 
@@ -500,8 +513,8 @@
                                     ₹ <span th:text="${property.expectedRent != null ? #numbers.formatDecimal(property.expectedRent, 0, 0) : '0'}">12,500</span>
                                     <span th:if="${property.maintenanceCost != null && property.maintenanceCost > 0}"
                                           style="font-size: 0.75rem; color: #666;">
-                                            + ₹ <span th:text="${#numbers.formatDecimal(property.maintenanceCost, 0, 0)}"></span> Included
-                                        </span>
+                                        + ₹ <span th:text="${#numbers.formatDecimal(property.maintenanceCost, 0, 0)}"></span> Included
+                                    </span>
                                 </div>
                                 <div class="price-label">Rent</div>
                             </div>
@@ -513,7 +526,7 @@
                             </div>
                             <div class="price-item">
                                 <div class="price-value">
-                                    <span th:text="${property.pgRoomType != null ? property.pgRoomType : 'Not Specified'}">1 BHK</span>
+                                    <span th:text="${property.pgRoomType != null ? property.pgRoomType : 'Not Specified'}">Single Room</span>
                                 </div>
                                 <div class="price-label">Room Type</div>
                             </div>
@@ -522,21 +535,21 @@
                         <div class="property-features">
                             <div class="col-6">
                                 <div class="feature-item">
-                                    <i class="fas fa-clock"></i>
-                                    <span class="feature-badge" th:text="${property.startTime != null ? property.startTime : 'Not Specified'}">09:00 AM</span>
+                                    <i class="fas fa-users"></i>
+                                    <span class="feature-badge" th:text="${property.pgFor != null ? property.pgFor : 'Anyone'}">Anyone</span>
                                 </div>
                             </div>
 
                             <div class="col-6">
                                 <div class="feature-item">
-                                    <i class="fas fa-clock"></i>
-                                    <span class="feature-badge" th:text="${property.endTime != null ? property.endTime : 'Not Specified'}">06:00 PM</span>
+                                    <i class="fas fa-utensils"></i>
+                                    <span class="feature-badge" th:text="${property.foodIncluded != null ? (property.foodIncluded ? 'Food Included' : 'No Food') : 'Not Specified'}">Food Included</span>
                                 </div>
                             </div>
 
                             <div class="col-6 mt-2">
                                 <div class="feature-item">
-                                    <i class="fas fa-users"></i>
+                                    <i class="fas fa-user-graduate"></i>
                                     <span class="feature-badge" th:text="${property.preferredTenant != null ? property.preferredTenant : 'All'}">All</span>
                                 </div>
                             </div>
@@ -549,14 +562,13 @@
                             </div>
                         </div>
 
-
                         <!-- Property Tour Info -->
                         <div class="property-tour" th:if="${property.startTime != null}">
                             <div>
                                 <i class="fas fa-calendar-alt text-primary"></i>
-                                <span th:text="'Property tour at ' + ${#temporals.format(property.startTime, 'hh:mm a')} + ' Today'">
-                                        Property tour at 04:00 PM Today
-                                    </span>
+                                <span th:text="'Property tour available'">
+                                    Property tour available
+                                </span>
                             </div>
                             <a href="#" class="tour-link">Join Visit</a>
                         </div>
@@ -579,7 +591,7 @@
             <!-- No Results Message -->
             <div th:if="${properties.isEmpty()}" class="text-center py-5">
                 <i class="fas fa-home fa-3x text-muted mb-3"></i>
-                <h5>No properties found</h5>
+                <h5>No PG/Hostel rooms found</h5>
                 <p class="text-muted">Try adjusting your search filters</p>
             </div>
         </div>
@@ -588,12 +600,12 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    function filterByBHK(bhkType) {
-        const url = new URL(window.location.href);
-        url.searchParams.set('bhkType', bhkType);
-        url.searchParams.set('page', '0');
-        window.location.href = url.toString();
-    }
+    // Auto-submit form when filters change
+    document.querySelectorAll('#filterForm input[type="checkbox"], #filterForm input[type="radio"]').forEach(el => {
+        el.addEventListener('change', () => {
+            document.getElementById('filterForm').submit();
+        });
+    });
 
     function toggleWishlist(button) {
         const icon = button.querySelector('i');
@@ -608,12 +620,42 @@
         }
     }
 
-    // Range slider value display
-    const rentRange = document.getElementById('rentRange');
-    if (rentRange) {
-        rentRange.addEventListener('input', function() {
-            const value = this.value;
-            console.log('Rent range:', value);
+    // Initialize rent range slider
+    var rentSlider = document.getElementById('rentRangeSlider');
+    var minRentLabel = document.getElementById('minRentLabel');
+    var maxRentLabel = document.getElementById('maxRentLabel');
+    var minRentInput = document.getElementById('minRentInput');
+    var maxRentInput = document.getElementById('maxRentInput');
+
+    if(rentSlider) {
+        var currentMinRent = parseInt(minRentInput.value) || 0;
+        var currentMaxRent = parseInt(maxRentInput.value) || 500000;
+
+        noUiSlider.create(rentSlider, {
+            start: [currentMinRent, currentMaxRent],
+            connect: true,
+            step: 5000,
+            range: {
+                'min': 0,
+                'max': 500000
+            },
+            format: {
+                to: function(value) { return Math.round(value); },
+                from: function(value) { return Number(value); }
+            }
+        });
+
+        // Update labels & hidden inputs on slider change
+        rentSlider.noUiSlider.on('update', function(values, handle) {
+            minRentLabel.innerText = Number(values[0]).toLocaleString('en-IN');
+            maxRentLabel.innerText = Number(values[1]).toLocaleString('en-IN');
+            minRentInput.value = values[0];
+            maxRentInput.value = values[1];
+        });
+
+        // Submit form on slider change
+        rentSlider.noUiSlider.on('change', function() {
+            document.getElementById('filterForm').submit();
         });
     }
 </script>
