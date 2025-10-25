@@ -8,4 +8,6 @@ public interface PropertyService {
     Property saveProperty(Property property);
 
     List<Property> fetchRentList();
+
+    List<Property> fetchCommercialList(String propertyCategory, String propertyAd);
 }

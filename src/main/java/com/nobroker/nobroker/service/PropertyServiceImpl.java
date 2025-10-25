@@ -23,4 +23,9 @@ public class PropertyServiceImpl implements PropertyService{
     public List<Property> fetchRentList() {
         return propertyRepository.findAll();
     }
+
+    @Override
+    public List<Property> fetchCommercialList(String propertyCategory, String propertyAd) {
+        return propertyRepository.findByPropertyCategoryAndPropertyAd(propertyCategory, propertyAd);
+    }
 }
