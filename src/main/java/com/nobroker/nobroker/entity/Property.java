@@ -135,6 +135,12 @@ public class Property {
     @JoinColumn(name = "pg_amenities_id" )
     private PGAmenities pgAmenities;
 
+    @JoinColumn(name = "commercial_amenities_id")
+    private CommercialAmenities commercialAmenities;
+    
+    @JoinColumn(name = "flatmate_amenities_id" )
+    private FlatMateAmenities flatMateAmenities;
+
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
