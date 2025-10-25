@@ -34,4 +34,9 @@ public class PGAmenities {
     private Boolean isGeyser;
     private Boolean isAc;
     private Boolean isAttachedBathroom;
+    private Boolean isNoSmoking;
+    private Boolean isNoGuardianStay;
+    private Boolean isNoDrinking;
+    private Boolean isNoNonVeg;
+    private String preferredGuests;
 }
