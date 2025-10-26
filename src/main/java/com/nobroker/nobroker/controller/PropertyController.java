@@ -52,7 +52,7 @@ public class PropertyController {
         property.setLandAmenities(new LandAmenities());
         property.setFlatMateAmenities(new FlatMateAmenities());
         property.setPropertyCategory(propertyType);
-        property.setPropertyAd(category);
+        if(property.getPropertyAd()==null) property.setPropertyAd(category);
 
         model.addAttribute("city", city);
         model.addAttribute("propertyType", propertyType);
@@ -103,6 +103,7 @@ public class PropertyController {
     @GetMapping("/property/rent")
     public String getRentList(@ModelAttribute ResidentialRequestDto residentialRequestDto, Model model){
         List<Property> properties =  propertyService.fetchResidentialList(residentialRequestDto, "Rent");
+        System.out.println(properties);
         model.addAttribute("properties",properties);
         model.addAttribute("filters",residentialRequestDto);
         return "residential-rent-list";

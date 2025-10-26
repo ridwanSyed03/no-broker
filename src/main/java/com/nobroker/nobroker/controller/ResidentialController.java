@@ -18,6 +18,7 @@ public class ResidentialController {
     @GetMapping("/residential-rent-details/{propertyId}")
     public String getCommercialDetails(@PathVariable Long propertyId, Model model){
         Property property = propertyService.getResidentialDetailsById(propertyId);
+        System.out.println(property);
         model.addAttribute("property",property);
         return "residential-rent-details";
     }
