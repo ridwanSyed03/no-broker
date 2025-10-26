@@ -11,7 +11,7 @@
 
     <style>
         /* Your existing CSS styles remain the same */
-        :root {
+         :root {
             --primary-color: #ff385c;
             --secondary-color: #00a699;
         }
@@ -75,6 +75,22 @@
             font-weight: 600;
             margin-bottom: 0.8rem;
             color: #333;
+        }
+
+        .filter-btn {
+            border: 1px solid #ddd;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
         }
 
         .property-card {
@@ -258,6 +274,7 @@
             border-radius: 4px;
         }
 
+
         .chat-available {
             background: #e8f5e9;
             color: #2e7d32;
@@ -276,9 +293,62 @@
             background: #4caf50;
             border-radius: 50%;
         }
+                .location-container {
+            background: white;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .location-tag {
+            background: var(--secondary-color);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+
+        .location-tag .remove-tag {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 0.8rem;
+            line-height: 1;
+        }
+
+        .location-tag .remove-tag:hover {
+            color: #ddd;
+        }
+
+        .clear-location-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0;
+        }
+
+        .clear-location-btn:hover {
+            color: var(--primary-color);
+        }
     </style>
 </head>
 <body>
+
+<form id="filterForm" action="/property/pg" method="get">
 <!-- Navbar -->
 <nav class="navbar">
     <div class="container">
@@ -312,32 +382,35 @@
 </nav>
 
 <!-- Search Bar -->
-<div class="container">
-    <div class="search-bar">
-        <form th:action="@{/property/pg}" method="get" class="row g-3">
-            <div class="col-md-4">
-                <input type="text" class="form-control" name="location"
-                       th:value="${selectedFilters?.location}" placeholder="Enter Location (e.g., Koramangala)">
-            </div>
-            <div class="col-md-4">
-                <input type="text" class="form-control" name="city"
-                       th:value="${selectedFilters?.city}" placeholder="Enter City (e.g., Bangalore)">
-            </div>
-            <div class="col-md-2">
-                <button type="submit" class="search-btn w-100">
-                    <i class="fas fa-search"></i> Search
-                </button>
-            </div>
-        </form>
-    </div>
-</div>
+
+
+<!--    <div class="container">-->
+<!--        <input type="hidden" th:field="*{selectedFilters.city}" id="city">-->
+<!--        <div class="search-bar">-->
+<!--            <div class="row align-items-center">-->
+<!--                <div class="col-md-4 position-relative">-->
+<!--                    <div class="location-container form-control" style="min-height: 38px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 5px;">-->
+<!--                        <div id="selectedLocations" style="display: flex; flex-wrap: wrap; gap: 5px;" aria-live="polite"></div>-->
+<!--                        <input type="text" id="locationInput" placeholder="Enter Location" style="border: none; outline: none; flex-grow: 1;">-->
+<!--                        <button type="button" class="clear-location-btn" style="display: none;" aria-label="Clear all locations">-->
+<!--                            <i class="fas fa-times"></i>-->
+<!--                        </button>-->
+<!--                    </div>-->
+<!--                    <input type="hidden" name="location" id="locationHiddenInput" th:value="${selectedFilters.location != null and not #lists.isEmpty(selectedFilters.location) ? #strings.listJoin(selectedFilters.location, ',') : ''}">-->
+<!--                    <ul id="locationSuggestions" class="list-group position-absolute w-100" style="z-index: 1000;"></ul>-->
+<!--                </div>-->
+<!--                <div class="col-md-2">-->
+<!--                    <button type="submit" class="search-btn">Search</button>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
 
 <!-- Main Content -->
 <div class="container">
     <div class="row">
         <!-- Filters Sidebar -->
         <div class="col-md-3">
-            <form id="filterForm" action="/property/pg" method="get">
                 <!-- Hidden inputs to preserve search parameters -->
                 <input type="hidden" name="location" th:value="${selectedFilters?.location}">
                 <input type="hidden" name="city" th:value="${selectedFilters?.city}">
@@ -434,7 +507,6 @@
                         </div>
                     </div>
                 </div>
-            </form>
         </div>
 
         <!-- Property Listings -->
@@ -599,67 +671,16 @@
         </div>
     </div>
 </div>
+</form>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    // Auto-submit form when filters change
     document.querySelectorAll('#filterForm input[type="checkbox"], #filterForm input[type="radio"]').forEach(el => {
-        el.addEventListener('change', () => {
-            document.getElementById('filterForm').submit();
-        });
+    el.addEventListener('change', () => {
+        document.getElementById('filterForm').submit();
     });
-
-    function toggleWishlist(button) {
-        const icon = button.querySelector('i');
-        if (icon.classList.contains('far')) {
-            icon.classList.remove('far');
-            icon.classList.add('fas');
-            button.style.color = 'var(--primary-color)';
-        } else {
-            icon.classList.remove('fas');
-            icon.classList.add('far');
-            button.style.color = '';
-        }
-    }
-
-    // Initialize rent range slider
-    var rentSlider = document.getElementById('rentRangeSlider');
-    var minRentLabel = document.getElementById('minRentLabel');
-    var maxRentLabel = document.getElementById('maxRentLabel');
-    var minRentInput = document.getElementById('minRentInput');
-    var maxRentInput = document.getElementById('maxRentInput');
-
-    if(rentSlider) {
-        var currentMinRent = parseInt(minRentInput.value) || 0;
-        var currentMaxRent = parseInt(maxRentInput.value) || 500000;
-
-        noUiSlider.create(rentSlider, {
-            start: [currentMinRent, currentMaxRent],
-            connect: true,
-            step: 5000,
-            range: {
-                'min': 0,
-                'max': 500000
-            },
-            format: {
-                to: function(value) { return Math.round(value); },
-                from: function(value) { return Number(value); }
-            }
-        });
-
-        // Update labels & hidden inputs on slider change
-        rentSlider.noUiSlider.on('update', function(values, handle) {
-            minRentLabel.innerText = Number(values[0]).toLocaleString('en-IN');
-            maxRentLabel.innerText = Number(values[1]).toLocaleString('en-IN');
-            minRentInput.value = values[0];
-            maxRentInput.value = values[1];
-        });
-
-        // Submit form on slider change
-        rentSlider.noUiSlider.on('change', function() {
-            document.getElementById('filterForm').submit();
-        });
-    }
+});
 </script>
+
 </body>
 </html>

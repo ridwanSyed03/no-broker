@@ -1,9 +1,6 @@
 package com.nobroker.nobroker.controller;
 
-import com.nobroker.nobroker.dto.CommercialRequestDto;
-import com.nobroker.nobroker.dto.LandPlotRequestDto;
-import com.nobroker.nobroker.dto.PgRequestDto;
-import com.nobroker.nobroker.dto.ResidentialRequestDto;
+import com.nobroker.nobroker.dto.*;
 import com.nobroker.nobroker.entity.*;
 import com.nobroker.nobroker.service.PhotoService;
 import com.nobroker.nobroker.service.PropertyService;
@@ -28,7 +25,8 @@ public class PropertyController {
     }
 
     @GetMapping("/")
-    public String indexPage(){
+    public String showHomePage(Model model) {
+        model.addAttribute("searchRequestDto", new SearchRequestDto());
         return "index";
     }
 
@@ -149,6 +147,12 @@ public class PropertyController {
         model.addAttribute("properties",properties);
         model.addAttribute("selectedFilters",commercialRequestDto);
         return "commercial-buy-list";
+    }
+
+    @GetMapping("/search")
+    public String searchRecord(@ModelAttribute SearchRequestDto searchRequestDto, Model model){
+        String screen = propertyService.fetchSearchScreen(searchRequestDto,model);
+        return "redirect:/" +screen;
     }
 
 //    @GetMapping("/property/flatmates")

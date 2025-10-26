@@ -3,9 +3,11 @@ package com.nobroker.nobroker.service;
 import com.nobroker.nobroker.dto.CommercialRequestDto;
 import com.nobroker.nobroker.dto.LandPlotRequestDto;
 import com.nobroker.nobroker.dto.ResidentialRequestDto;
+import com.nobroker.nobroker.dto.SearchRequestDto;
 import com.nobroker.nobroker.entity.Property;
 import com.nobroker.nobroker.repository.PropertyRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.ui.Model;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -135,5 +137,28 @@ public class PropertyServiceImpl implements PropertyService{
     @Override
     public List<Property> fetchPgList() {
         return propertyRepository.findByPropertyCategoryAndPropertyAd("Residential", "PG/Hostel");
+    }
+
+    @Override
+    public String fetchSearchScreen(SearchRequestDto searchRequestDto, Model model) {
+        String screen = "error";
+        if(searchRequestDto.getSearchType().equalsIgnoreCase("commercial")){
+            if(searchRequestDto.getSubSearch().equalsIgnoreCase("Buy")){
+                screen ="property/commercial/buy";
+            } else if (searchRequestDto.getSubSearch().equalsIgnoreCase("Rent")) {
+                screen ="property/commercial/rent";
+            }
+        }
+        else if(searchRequestDto.getSearchType().equalsIgnoreCase("buy")){
+            if(searchRequestDto.getSubSearch().equalsIgnoreCase("full")){
+                screen ="property/sale";
+            }
+        }
+        else if (searchRequestDto.getSearchType().equalsIgnoreCase("rent")){
+            if(searchRequestDto.getSubSearch().equalsIgnoreCase("full")){
+                screen ="property/rent";
+            }
+        }
+        return screen;
     }
 }

@@ -12,13 +12,13 @@ import java.util.List;
 @AllArgsConstructor
 public class PgRequestDto {
     private String pgFor;
-    private List<String> roomType = new ArrayList<>();
-    private List<String> preferredFor = new ArrayList<>();
-    private List<String> shownOnly = new ArrayList<>();
+    private List<String> roomType;
+    private List<String> preferredFor;
+    private List<String> shownOnly;
 
     private Integer minRent;
     private Integer maxRent;
 
-    private String location;
-    private String city;
+    private List<String> location;
+    private String city = "Bangalore";
 }
