@@ -33,7 +33,7 @@ public class FlatMateAmenities {
     private Boolean isPowerBackUp;
     private Boolean isPark;
     private Boolean isHouseKeeping;
-    private Boolean gasPipeLine;
+    private Boolean isGasPipeLine;
     private Boolean isVisitorParking;
     private Boolean isShoppingCentre;
     private Boolean isInterCom;
