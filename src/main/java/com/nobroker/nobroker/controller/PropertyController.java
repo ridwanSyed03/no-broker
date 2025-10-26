@@ -133,7 +133,7 @@ public class PropertyController {
 
     @GetMapping("/property/commercial/rent")
     public String getCommercialRentList(@ModelAttribute CommercialRequestDto commercialRequestDto, Model model){
-        List<Property> properties =  propertyService.fetchCommercialRentList(commercialRequestDto, "Rent");
+        List<Property> properties =  propertyService.fetchCommercialList(commercialRequestDto, "Rent");
         model.addAttribute("properties",properties);
         model.addAttribute("selectedFilters", commercialRequestDto);
         return "commercial-rent-list";
@@ -141,7 +141,7 @@ public class PropertyController {
 
     @GetMapping("/property/commercial/buy")
     public String getCommercialBuyList(@ModelAttribute CommercialRequestDto commercialRequestDto, Model model){
-        List<Property> properties =  propertyService.fetchCommercialList("Commercial", "Resale");
+        List<Property> properties =  propertyService.fetchCommercialList(commercialRequestDto, "Resale");
         model.addAttribute("properties",properties);
         model.addAttribute("selectedFilters",commercialRequestDto);
         return "commercial-buy-list";

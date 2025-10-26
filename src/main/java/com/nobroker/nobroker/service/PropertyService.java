@@ -10,9 +10,9 @@ import java.util.List;
 public interface PropertyService {
     Property saveProperty(Property property);
 
-    List<Property> fetchCommercialRentList(CommercialRequestDto propertyCategory, String propertyAd);
+    List<Property> fetchCommercialList(CommercialRequestDto propertyCategory, String propertyAd);
 
-    List<Property> fetchCommercialList(String propertyCategory, String propertyAd);
+//    List<Property> fetchCommercialList(String propertyCategory, String propertyAd);
 
     List<Property> fetchRentList(ResidentialRequestDto residentialRequestDto);
 }

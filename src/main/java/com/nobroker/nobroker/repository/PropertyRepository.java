@@ -34,7 +34,7 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
 
     List<Property> findByPropertyCategoryAndPropertyAd(String propertyCategory, String propertyAd);
 
-    @Query("SELECT p FROM Property p join p.location l join p.commercialAmenities a where p.propertyAd = 'Rent'" +
+    @Query("SELECT p FROM Property p join p.location l join p.commercialAmenities a where p.propertyAd = :property " +
             "AND p.propertyCategory = 'Commercial' " +
             "AND (:city IS NULL OR LOWER(l.city) = LOWER(:city)) " +
             "AND p.expectedRent >= :minRent AND p.expectedRent <= :maxRent " +
@@ -50,5 +50,6 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
             @Param("maxArea") Integer maxArea,
             @Param("furnishings") List<String> furnishing,
             @Param("parking") List<String> parking,
-            @Param("locations") List<String> location);
+            @Param("locations") List<String> location,
+            @Param("property") String propertyAd);
 }

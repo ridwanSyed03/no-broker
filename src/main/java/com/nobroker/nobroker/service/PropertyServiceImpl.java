@@ -23,7 +23,7 @@ public class PropertyServiceImpl implements PropertyService{
     }
 
     @Override
-    public List<Property> fetchCommercialRentList(CommercialRequestDto commercialRequestDto, String propertyAd) {
+    public List<Property> fetchCommercialList(CommercialRequestDto commercialRequestDto, String propertyAd) {
         if (commercialRequestDto.getFurnishing() != null && commercialRequestDto.getFurnishing().isEmpty()) {
             commercialRequestDto.setFurnishing(null);
         }
@@ -41,7 +41,8 @@ public class PropertyServiceImpl implements PropertyService{
                 commercialRequestDto.getMaxArea(),
                 commercialRequestDto.getFurnishing(),
                 commercialRequestDto.getParking(),
-                commercialRequestDto.getLocation()
+                commercialRequestDto.getLocation(),
+                propertyAd
         );
     }
 
@@ -66,10 +67,5 @@ public class PropertyServiceImpl implements PropertyService{
                 residentialRequestDto.getFurnishing(),
                 residentialRequestDto.getParking()
         );
-    }
-
-    @Override
-    public List<Property> fetchCommercialList(String propertyCategory, String propertyAd) {
-        return propertyRepository.findByPropertyCategoryAndPropertyAd(propertyCategory, propertyAd);
     }
 }
