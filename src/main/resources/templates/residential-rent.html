@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -423,440 +423,450 @@
             </div>
         </div>
 
-        <!-- Property Details Section -->
-        <div class="form-container" id="property-details">
-            <h4 class="form-title">Property Details</h4>
+        <!-- Single Form -->
+        <form th:action="@{/property/save}" th:object="${property}" method="post" enctype="multipart/form-data">
 
-            <div class="form-section">
-                <h5 class="section-title">Property Details</h5>
+            <input type="hidden" th:field="*{propertyCategory}" id="propertyCategory">
+            <input type="hidden" th:field="*{propertyAd}" id="propertyAd">
 
-                <div class="mb-3">
-                    <label class="form-label">Apartment Type*</label>
-                    <select class="form-select" id="apartmentType" required>
-                        <option value="">Select</option>
-                        <option value="Apartment">Apartment</option>
-                        <option value="Villa">Villa</option>
-                        <option value="Independent House">Independent House</option>
-                    </select>
-                </div>
+            <!-- Property Details Section -->
+            <div class="form-container" id="property-details">
+                <h4 class="form-title">Property Details</h4>
 
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">BHK Type*</label>
-                        <select class="form-select" id="bhkType" required>
+                <div class="form-section">
+                    <h5 class="section-title">Property Details</h5>
+
+                    <div class="mb-3">
+                        <label class="form-label">Apartment Type*</label>
+                        <select class="form-select" th:field="*{apartmentType}" required>
                             <option value="">Select</option>
-                            <option value="1 RK">1 RK</option>
-                            <option value="1 BHK">1 BHK</option>
-                            <option value="2 BHK">2 BHK</option>
-                            <option value="3 BHK">3 BHK</option>
-                            <option value="4 BHK">4 BHK</option>
-                            <option value="4+ BHK">4+ BHK</option>
+                            <option value="Apartment">Apartment</option>
+                            <option value="Villa">Villa</option>
+                            <option value="Independent House">Independent House</option>
                         </select>
                     </div>
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Property Age*</label>
-                        <select class="form-select" id="propertyAge" required>
-                            <option value="">Select</option>
-                            <option value="New">New</option>
-                            <option value="1-5 Years">1-5 Years</option>
-                            <option value="5-10 Years">5-10 Years</option>
-                            <option value="10+ Years">10+ Years</option>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">BHK Type*</label>
+                            <select class="form-select" th:field="*{bhkType}" required>
+                                <option value="">Select</option>
+                                <option value="1 RK">1 RK</option>
+                                <option value="1 BHK">1 BHK</option>
+                                <option value="2 BHK">2 BHK</option>
+                                <option value="3 BHK">3 BHK</option>
+                                <option value="4 BHK">4 BHK</option>
+                                <option value="4+ BHK">4+ BHK</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Property Age*</label>
+                            <select class="form-select" th:field="*{propertyAge}" required>
+                                <option value="">Select</option>
+                                <option value="New">New</option>
+                                <option value="1-5 Years">1-5 Years</option>
+                                <option value="5-10 Years">5-10 Years</option>
+                                <option value="10+ Years">10+ Years</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Built Up Area*</label>
+                        <div class="input-group">
+                            <input type="number" class="form-control" th:field="*{builtUpArea}" placeholder="Built Up Area" required>
+                            <span class="input-group-text">Sq.ft</span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Floor No*</label>
+                            <input type="number" class="form-control" th:field="*{floorNumber}" placeholder="Floor no." required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Facing</label>
+                            <select class="form-select" th:field="*{facing}">
+                                <option value="">Select</option>
+                                <option value="North">North</option>
+                                <option value="South">South</option>
+                                <option value="East">East</option>
+                                <option value="West">West</option>
+                                <option value="North-East">North-East</option>
+                                <option value="North-West">North-West</option>
+                                <option value="South-East">South-East</option>
+                                <option value="South-West">South-West</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Total Floor*</label>
+                            <input type="number" class="form-control" th:field="*{totalFloors}" placeholder="Total floor" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <button type="button" class="btn btn-outline-primary" disabled>Back</button>
+                    <button type="button" class="btn btn-primary" onclick="showSection('locality-details')">Save & Continue</button>
+                </div>
+            </div>
+
+            <!-- Locality Details Section -->
+            <div class="form-container d-none" id="locality-details">
+                <h4 class="form-title">Locality Details</h4>
+
+                <div class="form-section">
+                    <h5 class="section-title">Locality Details</h5>
+
+                    <div class="mb-3">
+                        <label class="form-label">City*</label>
+                        <select class="form-select" th:field="*{location.city}" id="citySelect" required onchange="selectCity()">
+                            <option value="">Select City</option>
+                            <option value="Bangalore">Bangalore</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Chennai">Chennai</option>
+                            <option value="Hyderabad">Hyderabad</option>
                         </select>
                     </div>
-                </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Built Up Area*</label>
-                    <div class="input-group">
-                        <input type="number" class="form-control" id="builtUpArea" placeholder="Built Up Area" required>
-                        <span class="input-group-text">Sq.ft</span>
+                    <div class="mb-3">
+                        <label class="form-label">Landmark / Street*</label>
+                        <input type="text" class="form-control" th:field="*{location.landmark}" placeholder="e.g. Evergreen street" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Locality*</label>
+                        <input type="text" class="form-control" th:field="*{location.locality}" placeholder="Enter location / society name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <h5 class="section-title">Search Location</h5>
+                        <input type="text" class="form-control" id="searchInput" placeholder="Search for a location" oninput="searchLocations()">
+                        <ul id="searchResults" class="search-results"></ul>
+
+                        <div class="map-container">
+                            <div id="map"></div>
+                        </div>
+                        <input type="hidden" th:field="*{location.latitude}" id="latitude">
+                        <input type="hidden" th:field="*{location.longitude}" id="longitude">
                     </div>
                 </div>
 
-                <div class="row">
-                    <div class="col-md-4 mb-3">
-                        <label class="form-label">Floor No*</label>
-                        <input type="number" class="form-control" id="floorNumber" placeholder="Floor no." required>
+                <div class="d-flex justify-content-between">
+                    <button type="button" class="btn btn-outline-primary" onclick="showSection('property-details')">Back</button>
+                    <button type="button" class="btn btn-primary" onclick="showSection('rental-details')">Save & Continue</button>
+                </div>
+            </div>
+
+            <!-- Rental Details Section -->
+            <div class="form-container d-none" id="rental-details">
+                <h4 class="form-title">Rental Details</h4>
+
+                <div class="form-section">
+                    <h5 class="section-title">Rental Details</h5>
+
+                    <div class="mb-3">
+                        <label class="form-label">Expected Rent*</label>
+                        <div class="input-group">
+                            <span class="input-group-text">₹</span>
+                            <input type="number" class="form-control" th:field="*{expectedRent}" placeholder="Enter Amount / Month" required>
+                        </div>
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" th:field="*{priceNegotiable}" id="rentNegotiable">
+                            <label class="form-check-label" for="rentNegotiable">Rent Negotiable</label>
+                        </div>
                     </div>
-                    <div class="col-md-4 mb-3">
-                        <label class="form-label">Facing</label>
-                        <select class="form-select" id="facing">
+
+                    <div class="mb-3">
+                        <label class="form-label">Monthly Maintenance</label>
+                        <div class="input-group">
+                            <span class="input-group-text">₹</span>
+                            <input type="number" class="form-control" th:field="*{maintenanceCost}" placeholder="Monthly Maintenance">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Available From*</label>
+                        <input type="date" class="form-control" th:field="*{availableFrom}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Preferred Tenant*</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" th:field="*{preferredTenant}" value="Anyone" id="anyone">
+                                <label for="anyone">Anyone</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" th:field="*{preferredTenant}" value="Family" id="family">
+                                <label for="family">Family</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" th:field="*{preferredTenant}" value="Bachelor Female" id="bachelor-female">
+                                <label for="bachelor-female">Bachelor Female</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" th:field="*{preferredTenant}" value="Bachelor Male" id="bachelor-male">
+                                <label for="bachelor-male">Bachelor Male</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" th:field="*{preferredTenant}" value="Company" id="company">
+                                <label for="company">Company</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Furnishing*</label>
+                        <select class="form-select" th:field="*{furnishing}" required>
                             <option value="">Select</option>
-                            <option value="North">North</option>
-                            <option value="South">South</option>
-                            <option value="East">East</option>
-                            <option value="West">West</option>
-                            <option value="North-East">North-East</option>
-                            <option value="North-West">North-West</option>
-                            <option value="South-East">South-East</option>
-                            <option value="South-West">South-West</option>
+                            <option value="Unfurnished">Unfurnished</option>
+                            <option value="Semi-Furnished">Semi-Furnished</option>
+                            <option value="Fully-Furnished">Fully-Furnished</option>
                         </select>
                     </div>
-                    <div class="col-md-4 mb-3">
-                        <label class="form-label">Total Floor*</label>
-                        <input type="number" class="form-control" id="totalFloors" placeholder="Total floor" required>
+
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" th:field="*{description}" rows="4" placeholder="Write a few lines about your property..."></textarea>
                     </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Expected Deposit*</label>
+                        <div class="input-group">
+                            <span class="input-group-text">₹</span>
+                            <input type="number" class="form-control" th:field="*{securityDeposit}" placeholder="Enter Amount" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <button type="button" class="btn btn-outline-primary" onclick="showSection('locality-details')">Back</button>
+                    <button type="button" class="btn btn-primary" onclick="showSection('amenities')">Save & Continue</button>
                 </div>
             </div>
 
-            <div class="d-flex justify-content-between">
-                <button type="button" class="btn btn-outline-primary" disabled>Back</button>
-                <button type="button" class="btn btn-primary" onclick="showSection('locality-details')">Save & Continue</button>
+            <!-- Amenities Section -->
+            <div class="form-container d-none" id="amenities">
+                <h4 class="form-title">Amenities</h4>
+
+                <div class="form-section">
+                    <h5 class="section-title">Provide additional details about your property</h5>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Bathroom(s)*</label>
+                            <div class="counter-control">
+                                <button type="button" class="counter-btn" onclick="decrementCounter('bathroom-counter')">-</button>
+                                <span id="bathroom-counter" class="counter-value">1</span>
+                                <button type="button" class="counter-btn" onclick="incrementCounter('bathroom-counter')">+</button>
+                            </div>
+                            <input type="hidden" th:field="*{residentialAmenities.bathrooms}" id="bathroom-input" value="1">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Balcony</label>
+                            <div class="counter-control">
+                                <button type="button" class="counter-btn" onclick="decrementCounter('balcony-counter')">-</button>
+                                <span id="balcony-counter" class="counter-value">0</span>
+                                <button type="button" class="counter-btn" onclick="incrementCounter('balcony-counter')">+</button>
+                            </div>
+                            <input type="hidden" th:field="*{residentialAmenities.balcony}" id="balcony-input" value="0">
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Pet Allowed*</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" th:field="*{residentialAmenities.isPetAllowed}" id="pet-no" th:value="false">
+                                    <label for="pet-no">No</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" th:field="*{residentialAmenities.isPetAllowed}" id="pet-yes" th:value="true">
+                                    <label for="pet-yes">Yes</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Gym*</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" th:field="*{residentialAmenities.isGymAvailable}" id="gym-no" th:value="false">
+                                    <label for="gym-no">No</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" th:field="*{residentialAmenities.isGymAvailable}" id="gym-yes" th:value="true">
+                                    <label for="gym-yes">Yes</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Non-Veg Allowed*</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" th:field="*{residentialAmenities.isNonVegAllowed}" id="nonveg-no" th:value="false">
+                                    <label for="nonveg-no">No</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" th:field="*{residentialAmenities.isNonVegAllowed}" id="nonveg-yes" th:value="true">
+                                    <label for="nonveg-yes">Yes</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Gated Security*</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" th:field="*{residentialAmenities.isGatedSecurity}" id="security-no" th:value="false">
+                                    <label for="security-no">No</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" th:field="*{residentialAmenities.isGatedSecurity}" id="security-yes" th:value="true">
+                                    <label for="security-yes">Yes</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h6 class="section-title">Select the available amenities:</h6>
+                    <div class="amenities-grid">
+                        <div class="amenity-item">
+                            <input type="checkbox" th:field="*{residentialAmenities.isLift}" id="lift">
+                            <label for="lift">Lift</label>
+                        </div>
+                        <div class="amenity-item">
+                            <input type="checkbox" th:field="*{residentialAmenities.isInternetService}" id="internet">
+                            <label for="internet">Internet Services</label>
+                        </div>
+                        <div class="amenity-item">
+                            <input type="checkbox" th:field="*{residentialAmenities.isClubHouse}" id="club-house">
+                            <label for="club-house">Club House</label>
+                        </div>
+                        <div class="amenity-item">
+                            <input type="checkbox" th:field="*{residentialAmenities.isInterCom}" id="intercom">
+                            <label for="intercom">Intercom</label>
+                        </div>
+                        <div class="amenity-item">
+                            <input type="checkbox" th:field="*{residentialAmenities.isSwimmingPool}" id="swimming-pool">
+                            <label for="swimming-pool">Swimming Pool</label>
+                        </div>
+                        <div class="amenity-item">
+                            <input type="checkbox" th:field="*{residentialAmenities.isChildrenPlayArea}" id="play-area">
+                            <label for="play-area">Children Play Area</label>
+                        </div>
+                        <div class="amenity-item">
+                            <input type="checkbox" th:field="*{residentialAmenities.isFireSafety}" id="fire-safety">
+                            <label for="fire-safety">Fire Safety</label>
+                        </div>
+                        <div class="amenity-item">
+                            <input type="checkbox" th:field="*{residentialAmenities.isPark}" id="park">
+                            <label for="park">Park</label>
+                        </div>
+                        <div class="amenity-item">
+                            <input type="checkbox" th:field="*{residentialAmenities.isRainWaterHarvesting}" id="rain-water">
+                            <label for="rain-water">Rain Water Harvesting</label>
+                        </div>
+                        <div class="amenity-item">
+                            <input type="checkbox" th:field="*{residentialAmenities.isSewageTreatmentPlant}" id="sewage-plant">
+                            <label for="sewage-plant">Sewage Treatment Plant</label>
+                        </div>
+                        <div class="amenity-item">
+                            <input type="checkbox" th:field="*{residentialAmenities.isHouseKeeping}" id="house-keeping">
+                            <label for="house-keeping">House Keeping</label>
+                        </div>
+                        <div class="amenity-item">
+                            <input type="checkbox" th:field="*{residentialAmenities.isPowerBackup}" id="power-backup">
+                            <label for="power-backup">Power Backup</label>
+                        </div>
+                        <div class="amenity-item">
+                            <input type="checkbox" th:field="*{residentialAmenities.isVisitorParking}" id="visitor-parking">
+                            <label for="visitor-parking">Parking</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <button type="button" class="btn btn-outline-primary" onclick="showSection('rental-details')">Back</button>
+                    <button type="button" class="btn btn-primary" onclick="showSection('gallery')">Save & Continue</button>
+                </div>
             </div>
-        </div>
 
-        <!-- Locality Details Section -->
-        <div class="form-container d-none" id="locality-details">
-            <h4 class="form-title">Locality Details</h4>
+            <!-- Gallery Section -->
+            <div class="form-container d-none" id="gallery">
+                <h4 class="form-title">Upload Photos & Videos</h4>
 
-            <div class="form-section">
-                <h5 class="section-title">Locality Details</h5>
+                <div class="form-section">
+                    <h5 class="section-title">Add photos to get 5X more responses</h5>
+                    <p>90% tenants contact on properties with photos.</p>
 
-                <div class="mb-3">
-                    <label class="form-label">City*</label>
-                    <select class="form-select" id="citySelect" required onchange="selectCity()">
-                        <option value="">Select City</option>
-                        <option value="Bangalore">Bangalore</option>
-                        <option value="Mumbai">Mumbai</option>
-                        <option value="Delhi">Delhi</option>
-                        <option value="Chennai">Chennai</option>
-                        <option value="Hyderabad">Hyderabad</option>
-                    </select>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Landmark / Street*</label>
-                    <input type="text" class="form-control" id="landmark" placeholder="e.g. Evergreen street" required>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Locality*</label>
-                    <input type="text" class="form-control" id="locality" placeholder="Enter location / society name" required>
-                </div>
-
-                <div class="mb-3">
-                    <h5 class="section-title">Search Location</h5>
-                    <input type="text" class="form-control" id="searchInput" placeholder="Search for a location" oninput="searchLocations()">
-                    <ul id="searchResults" class="search-results"></ul>
-
-                    <div class="map-container">
-                        <div id="map"></div>
+                    <div class="upload-area">
+                        <p>Drag & drop photos here or click to upload</p>
+                        <input type="file" class="d-none" id="propertyImages" name="propertyImages" multiple accept="image/*">
+                        <button type="button" class="upload-btn" onclick="document.getElementById('propertyImages').click()">Add Photos</button>
+                        <div id="fileNames"></div>
                     </div>
-                    <input type="hidden" id="latitude">
-                    <input type="hidden" id="longitude">
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <button type="button" class="btn btn-outline-primary" onclick="showSection('amenities')">Back</button>
+                    <button type="button" class="btn btn-primary" onclick="showSection('schedule')">Save & Continue</button>
                 </div>
             </div>
 
-            <div class="d-flex justify-content-between">
-                <button type="button" class="btn btn-outline-primary" onclick="showSection('property-details')">Back</button>
-                <button type="button" class="btn btn-primary" onclick="showSection('rental-details')">Save & Continue</button>
-            </div>
-        </div>
+            <!-- Schedule Section -->
+            <div class="form-container d-none" id="schedule">
+                <h4 class="form-title">Schedule</h4>
 
-        <!-- Rental Details Section -->
-        <div class="form-container d-none" id="rental-details">
-            <h4 class="form-title">Rental Details</h4>
+                <div class="form-section">
+                    <h5 class="section-title">Schedule</h5>
 
-            <div class="form-section">
-                <h5 class="section-title">Rental Details</h5>
-
-                <div class="mb-3">
-                    <label class="form-label">Expected Rent*</label>
-                    <div class="input-group">
-                        <span class="input-group-text">₹</span>
-                        <input type="number" class="form-control" id="expectedRent" placeholder="Enter Amount / Month" required>
-                    </div>
-                    <div class="form-check mt-2">
-                        <input class="form-check-input" type="checkbox" id="rentNegotiable">
-                        <label class="form-check-label" for="rentNegotiable">Rent Negotiable</label>
-                    </div>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Monthly Maintenance</label>
-                    <div class="input-group">
-                        <span class="input-group-text">₹</span>
-                        <input type="number" class="form-control" id="maintenanceCost" placeholder="Monthly Maintenance">
-                    </div>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Available From*</label>
-                    <input type="date" class="form-control" id="availableFrom" required>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Preferred Tenant*</label>
-                    <div class="radio-group">
-                        <div class="radio-option">
-                            <input type="radio" name="preferredTenant" value="Anyone" id="anyone" checked>
-                            <label for="anyone">Anyone</label>
-                        </div>
-                        <div class="radio-option">
-                            <input type="radio" name="preferredTenant" value="Family" id="family">
-                            <label for="family">Family</label>
-                        </div>
-                        <div class="radio-option">
-                            <input type="radio" name="preferredTenant" value="Bachelor Female" id="bachelor-female">
-                            <label for="bachelor-female">Bachelor Female</label>
-                        </div>
-                        <div class="radio-option">
-                            <input type="radio" name="preferredTenant" value="Bachelor Male" id="bachelor-male">
-                            <label for="bachelor-male">Bachelor Male</label>
-                        </div>
-                        <div class="radio-option">
-                            <input type="radio" name="preferredTenant" value="Company" id="company">
-                            <label for="company">Company</label>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Furnishing*</label>
-                    <select class="form-select" id="furnishing" required>
-                        <option value="">Select</option>
-                        <option value="Unfurnished">Unfurnished</option>
-                        <option value="Semi-Furnished">Semi-Furnished</option>
-                        <option value="Fully-Furnished">Fully-Furnished</option>
-                    </select>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Description</label>
-                    <textarea class="form-control" id="description" rows="4" placeholder="Write a few lines about your property..."></textarea>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Expected Deposit*</label>
-                    <div class="input-group">
-                        <span class="input-group-text">₹</span>
-                        <input type="number" class="form-control" id="securityDeposit" placeholder="Enter Amount" required>
-                    </div>
-                </div>
-            </div>
-
-            <div class="d-flex justify-content-between">
-                <button type="button" class="btn btn-outline-primary" onclick="showSection('locality-details')">Back</button>
-                <button type="button" class="btn btn-primary" onclick="showSection('amenities')">Save & Continue</button>
-            </div>
-        </div>
-
-        <!-- Amenities Section -->
-        <div class="form-container d-none" id="amenities">
-            <h4 class="form-title">Amenities</h4>
-
-            <div class="form-section">
-                <h5 class="section-title">Provide additional details about your property</h5>
-
-                <div class="row mb-4">
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Bathroom(s)*</label>
-                        <div class="counter-control">
-                            <button type="button" class="counter-btn" onclick="decrementCounter('bathroom-counter')">-</button>
-                            <span id="bathroom-counter" class="counter-value">1</span>
-                            <button type="button" class="counter-btn" onclick="incrementCounter('bathroom-counter')">+</button>
-                        </div>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Balcony</label>
-                        <div class="counter-control">
-                            <button type="button" class="counter-btn" onclick="decrementCounter('balcony-counter')">-</button>
-                            <span id="balcony-counter" class="counter-value">0</span>
-                            <button type="button" class="counter-btn" onclick="incrementCounter('balcony-counter')">+</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row mb-4">
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Pet Allowed*</label>
+                    <div class="mb-4">
+                        <label class="form-label">Availability</label>
                         <div class="radio-group">
                             <div class="radio-option">
-                                <input type="radio" name="petAllowed" id="pet-no" value="false" checked>
-                                <label for="pet-no">No</label>
+                                <input type="radio" th:field="*{availabilityType}" id="everyday" value="EVERYDAY">
+                                <label for="everyday">Everyday (Mon-Sun)</label>
                             </div>
                             <div class="radio-option">
-                                <input type="radio" name="petAllowed" id="pet-yes" value="true">
-                                <label for="pet-yes">Yes</label>
+                                <input type="radio" th:field="*{availabilityType}" id="weekday" value="WEEKDAY">
+                                <label for="weekday">Weekday (Mon-Fri)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" th:field="*{availabilityType}" id="weekend" value="WEEKEND">
+                                <label for="weekend">Weekend (Sat, Sun)</label>
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Gym*</label>
-                        <div class="radio-group">
-                            <div class="radio-option">
-                                <input type="radio" name="gym" id="gym-no" value="false" checked>
-                                <label for="gym-no">No</label>
+
+                    <div class="mb-3">
+                        <label class="form-label">Select Time Schedule</label>
+                        <div class="time-schedule">
+                            <div class="time-input">
+                                <label>Start time</label>
+                                <input type="time" class="form-control" th:field="*{startTime}">
                             </div>
-                            <div class="radio-option">
-                                <input type="radio" name="gym" id="gym-yes" value="true">
-                                <label for="gym-yes">Yes</label>
+                            <div class="time-input">
+                                <label>End time</label>
+                                <input type="time" class="form-control" th:field="*{endTime}">
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="row mb-4">
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Non-Veg Allowed*</label>
-                        <div class="radio-group">
-                            <div class="radio-option">
-                                <input type="radio" name="nonVeg" id="nonveg-no" value="false" checked>
-                                <label for="nonveg-no">No</label>
-                            </div>
-                            <div class="radio-option">
-                                <input type="radio" name="nonVeg" id="nonveg-yes" value="true">
-                                <label for="nonveg-yes">Yes</label>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Gated Security*</label>
-                        <div class="radio-group">
-                            <div class="radio-option">
-                                <input type="radio" name="security" id="security-no" value="false" checked>
-                                <label for="security-no">No</label>
-                            </div>
-                            <div class="radio-option">
-                                <input type="radio" name="security" id="security-yes" value="true">
-                                <label for="security-yes">Yes</label>
-                            </div>
-                        </div>
-                    </div>
+                <div class="d-flex justify-content-between">
+                    <button type="button" class="btn btn-outline-primary" onclick="showSection('gallery')">Back</button>
+                    <button type="submit" class="btn btn-primary">Finish Posting</button>
                 </div>
             </div>
 
-            <div class="form-section">
-                <h6 class="section-title">Select the available amenities:</h6>
-                <div class="amenities-grid">
-                    <div class="amenity-item">
-                        <input type="checkbox" id="lift">
-                        <label for="lift">Lift</label>
-                    </div>
-                    <div class="amenity-item">
-                        <input type="checkbox" id="internet">
-                        <label for="internet">Internet Services</label>
-                    </div>
-                    <div class="amenity-item">
-                        <input type="checkbox" id="club-house">
-                        <label for="club-house">Club House</label>
-                    </div>
-                    <div class="amenity-item">
-                        <input type="checkbox" id="intercom">
-                        <label for="intercom">Intercom</label>
-                    </div>
-                    <div class="amenity-item">
-                        <input type="checkbox" id="swimming-pool">
-                        <label for="swimming-pool">Swimming Pool</label>
-                    </div>
-                    <div class="amenity-item">
-                        <input type="checkbox" id="play-area">
-                        <label for="play-area">Children Play Area</label>
-                    </div>
-                    <div class="amenity-item">
-                        <input type="checkbox" id="fire-safety">
-                        <label for="fire-safety">Fire Safety</label>
-                    </div>
-                    <div class="amenity-item">
-                        <input type="checkbox" id="park">
-                        <label for="park">Park</label>
-                    </div>
-                    <div class="amenity-item">
-                        <input type="checkbox" id="rain-water">
-                        <label for="rain-water">Rain Water Harvesting</label>
-                    </div>
-                    <div class="amenity-item">
-                        <input type="checkbox" id="sewage-plant">
-                        <label for="sewage-plant">Sewage Treatment Plant</label>
-                    </div>
-                    <div class="amenity-item">
-                        <input type="checkbox" id="house-keeping">
-                        <label for="house-keeping">House Keeping</label>
-                    </div>
-                    <div class="amenity-item">
-                        <input type="checkbox" id="power-backup">
-                        <label for="power-backup">Power Backup</label>
-                    </div>
-                    <div class="amenity-item">
-                        <input type="checkbox" id="visitor-parking">
-                        <label for="visitor-parking">Parking</label>
-                    </div>
-                </div>
-            </div>
-
-            <div class="d-flex justify-content-between">
-                <button type="button" class="btn btn-outline-primary" onclick="showSection('rental-details')">Back</button>
-                <button type="button" class="btn btn-primary" onclick="showSection('gallery')">Save & Continue</button>
-            </div>
-        </div>
-
-        <!-- Gallery Section -->
-        <div class="form-container d-none" id="gallery">
-            <h4 class="form-title">Upload Photos & Videos</h4>
-
-            <div class="form-section">
-                <h5 class="section-title">Add photos to get 5X more responses</h5>
-                <p>90% tenants contact on properties with photos.</p>
-
-                <div class="upload-area">
-                    <p>Drag & drop photos here or click to upload</p>
-                    <input type="file" class="d-none" id="propertyImages" multiple accept="image/*">
-                    <button type="button" class="upload-btn" onclick="document.getElementById('propertyImages').click()">Add Photos</button>
-                    <div id="fileNames"></div>
-                </div>
-            </div>
-
-            <div class="d-flex justify-content-between">
-                <button type="button" class="btn btn-outline-primary" onclick="showSection('amenities')">Back</button>
-                <button type="button" class="btn btn-primary" onclick="showSection('schedule')">Save & Continue</button>
-            </div>
-        </div>
-
-        <!-- Schedule Section -->
-        <div class="form-container d-none" id="schedule">
-            <h4 class="form-title">Schedule</h4>
-
-            <div class="form-section">
-                <h5 class="section-title">Schedule</h5>
-
-                <div class="mb-4">
-                    <label class="form-label">Availability</label>
-                    <div class="radio-group">
-                        <div class="radio-option">
-                            <input type="radio" name="availability" id="everyday" value="EVERYDAY" checked>
-                            <label for="everyday">Everyday (Mon-Sun)</label>
-                        </div>
-                        <div class="radio-option">
-                            <input type="radio" name="availability" id="weekday" value="WEEKDAY">
-                            <label for="weekday">Weekday (Mon-Fri)</label>
-                        </div>
-                        <div class="radio-option">
-                            <input type="radio" name="availability" id="weekend" value="WEEKEND">
-                            <label for="weekend">Weekend (Sat, Sun)</label>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Select Time Schedule</label>
-                    <div class="time-schedule">
-                        <div class="time-input">
-                            <label>Start time</label>
-                            <input type="time" class="form-control" id="startTime">
-                        </div>
-                        <div class="time-input">
-                            <label>End time</label>
-                            <input type="time" class="form-control" id="endTime">
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="d-flex justify-content-between">
-                <button type="button" class="btn btn-outline-primary" onclick="showSection('gallery')">Back</button>
-                <button type="button" class="btn btn-primary" onclick="submitForm()">Finish Posting</button>
-            </div>
-        </div>
+        </form>
     </div>
 </div>
 
@@ -948,15 +958,19 @@
     // Counter functionality
     function incrementCounter(counterId) {
         const counter = document.getElementById(counterId);
+        const input = document.getElementById(counterId.replace('counter', 'input'));
         let value = parseInt(counter.textContent);
         counter.textContent = value + 1;
+        if (input) input.value = value + 1;
     }
 
     function decrementCounter(counterId) {
         const counter = document.getElementById(counterId);
+        const input = document.getElementById(counterId.replace('counter', 'input'));
         let value = parseInt(counter.textContent);
         if (value > 0) {
             counter.textContent = value - 1;
+            if (input) input.value = value - 1;
         }
     }
 
@@ -1089,91 +1103,6 @@
 
         document.getElementById('latitude').value = lat;
         document.getElementById('longitude').value = lon;
-    }
-
-    // Submit form function
-    async function submitForm() {
-        // Collect all form data
-        const formData = new FormData();
-
-        // Property Details
-        formData.append('apartmentType', document.getElementById('apartmentType').value);
-        formData.append('bhkType', document.getElementById('bhkType').value);
-        formData.append('propertyAge', document.getElementById('propertyAge').value);
-        formData.append('builtUpArea', document.getElementById('builtUpArea').value);
-        formData.append('floorNumber', document.getElementById('floorNumber').value);
-        formData.append('facing', document.getElementById('facing').value);
-        formData.append('totalFloors', document.getElementById('totalFloors').value);
-
-        // Locality Details
-        formData.append('location.city', document.getElementById('citySelect').value);
-        formData.append('location.landmark', document.getElementById('landmark').value);
-        formData.append('location.locality', document.getElementById('locality').value);
-        formData.append('location.latitude', document.getElementById('latitude').value);
-        formData.append('location.longitude', document.getElementById('longitude').value);
-
-        // Rental Details
-        formData.append('expectedRent', document.getElementById('expectedRent').value);
-        formData.append('priceNegotiable', document.getElementById('rentNegotiable').checked);
-        formData.append('maintenanceCost', document.getElementById('maintenanceCost').value);
-        formData.append('availableFrom', document.getElementById('availableFrom').value);
-        formData.append('preferredTenant', document.querySelector('input[name="preferredTenant"]:checked').value);
-        formData.append('furnishing', document.getElementById('furnishing').value);
-        formData.append('description', document.getElementById('description').value);
-        formData.append('securityDeposit', document.getElementById('securityDeposit').value);
-
-        // Amenities
-        formData.append('residentialAmenities.bathrooms', document.getElementById('bathroom-counter').textContent);
-        formData.append('residentialAmenities.balcony', document.getElementById('balcony-counter').textContent);
-        formData.append('residentialAmenities.isPetAllowed', document.querySelector('input[name="petAllowed"]:checked').value);
-        formData.append('residentialAmenities.isGymAvailable', document.querySelector('input[name="gym"]:checked').value);
-        formData.append('residentialAmenities.isNonVegAllowed', document.querySelector('input[name="nonVeg"]:checked').value);
-        formData.append('residentialAmenities.isGatedSecurity', document.querySelector('input[name="security"]:checked').value);
-        formData.append('residentialAmenities.isLift', document.getElementById('lift').checked);
-        formData.append('residentialAmenities.isInternetService', document.getElementById('internet').checked);
-        formData.append('residentialAmenities.isClubHouse', document.getElementById('club-house').checked);
-        formData.append('residentialAmenities.isInterCom', document.getElementById('intercom').checked);
-        formData.append('residentialAmenities.isSwimmingPool', document.getElementById('swimming-pool').checked);
-        formData.append('residentialAmenities.isChildrenPlayArea', document.getElementById('play-area').checked);
-        formData.append('residentialAmenities.isFireSafety', document.getElementById('fire-safety').checked);
-        formData.append('residentialAmenities.isPark', document.getElementById('park').checked);
-        formData.append('residentialAmenities.isRainWaterHarvesting', document.getElementById('rain-water').checked);
-        formData.append('residentialAmenities.isSewageTreatmentPlant', document.getElementById('sewage-plant').checked);
-        formData.append('residentialAmenities.isHouseKeeping', document.getElementById('house-keeping').checked);
-        formData.append('residentialAmenities.isPowerBackup', document.getElementById('power-backup').checked);
-        formData.append('residentialAmenities.isVisitorParking', document.getElementById('visitor-parking').checked);
-
-        // Schedule
-        formData.append('availabilityType', document.querySelector('input[name="availability"]:checked').value);
-        formData.append('startTime', document.getElementById('startTime').value);
-        formData.append('endTime', document.getElementById('endTime').value);
-
-        // Images
-        const fileInput = document.getElementById('propertyImages');
-        if (fileInput.files.length > 0) {
-            for (let i = 0; i < fileInput.files.length; i++) {
-                formData.append('propertyImages', fileInput.files[i]);
-            }
-        }
-
-        try {
-            const response = await fetch('http://localhost:8080/property/save', {
-                method: 'POST',
-                body: formData
-            });
-
-            if (response.ok) {
-                // Redirect to post-property page on success
-                window.location.href = 'http://localhost:8080/post-property';
-            } else {
-                const errorText = await response.text();
-                console.error('Error response:', errorText);
-                alert('Failed to submit property. Please try again.');
-            }
-        } catch (error) {
-            console.error('Error submitting form:', error);
-            alert('An error occurred while submitting the form. Please check your connection and try again.');
-        }
     }
 
     // Close search results when clicking outside
