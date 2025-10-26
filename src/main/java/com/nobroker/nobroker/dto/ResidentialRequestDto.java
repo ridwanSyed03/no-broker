@@ -3,6 +3,9 @@ package com.nobroker.nobroker.dto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 @Data
@@ -11,37 +14,18 @@ import java.util.List;
 public class ResidentialRequestDto {
 
     private List<String> bhkTypes;
-
     private Integer minRent;
     private Integer maxRent;
+    private List<String> leaseType;
+    private List<String> buildingType;
+    private List<String> furnishing;
+    private Boolean parking;
 
-    private Boolean visitProperty;
+    private String sortBy;
+    private String sortDirection;
 
-    private String availability;
-
-    private Boolean family;
-    private Boolean company;
-    private Boolean bachelorMale;
-    private Boolean bachelorFemale;
-
-    private Boolean apartment;
-    private Boolean independentHouse;
-    private Boolean gatedCommunityVilla;
-
-    private Boolean fullFurnishing;
-    private Boolean semiFurnishing;
-    private Boolean noFurnishing;
-
-    private Boolean twoWheelerParking;
-    private Boolean fourWheelerParking;
-
-    private Boolean leaseProperty;
-
-    private String sortBy; // e.g., "createdAt", "expectedRent", etc.
-    private String sortDirection; // e.g., "asc" or "desc"
-
-    private String location;
-    private String city;
+    private List<String> location;
+    private String city = "Bangalore"; //"Bengaluru";
 
     private Integer pageNumber;
     private Integer pageSize;

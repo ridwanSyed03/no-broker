@@ -1,6 +1,8 @@
 package com.nobroker.nobroker.controller;
 
 import com.nobroker.nobroker.dto.CommercialRequestDto;
+import com.nobroker.nobroker.dto.LandPlotRequestDto;
+import com.nobroker.nobroker.dto.PgRequestDto;
 import com.nobroker.nobroker.dto.ResidentialRequestDto;
 import com.nobroker.nobroker.entity.*;
 import com.nobroker.nobroker.service.PhotoService;
@@ -101,35 +103,38 @@ public class PropertyController {
 
     @GetMapping("/property/rent")
     public String getRentList(@ModelAttribute ResidentialRequestDto residentialRequestDto, Model model){
-        List<Property> properties =  propertyService.fetchRentList();
+        List<Property> properties =  propertyService.fetchRentList(residentialRequestDto);
         model.addAttribute("properties",properties);
+        model.addAttribute("filters",residentialRequestDto);
         return "residential-rent-list";
     }
 
     @GetMapping("/property/sale")
     public String getSaleList(Model model){
-        List<Property> properties =  propertyService.fetchRentList();
-        model.addAttribute("properties",properties);
+//        List<Property> properties =  propertyService.fetchRentList(residentialRequestDto);
+//        model.addAttribute("properties",properties);
         return "residential-sale-list";
     }
 
     @GetMapping("/property/pg")
-    public String getPgList(Model model){
-        List<Property> properties =  propertyService.fetchRentList();
-        model.addAttribute("properties",properties);
+    public String getPgList(@ModelAttribute PgRequestDto pgRequestDto, Model model){
+//        List<Property> properties =  propertyService.fetchRentList();
+//        model.addAttribute("properties",properties);
+//        model.addAttribute("selectedFilters", pgRequestDto);
         return "residential-pg-list";
     }
 
     @GetMapping("/property/plot")
-    public String getPlotList(Model model){
-        List<Property> properties =  propertyService.fetchRentList();
-        model.addAttribute("properties",properties);
+    public String getPlotList(@ModelAttribute LandPlotRequestDto landPlotRequestDto, Model model){
+//        List<Property> properties =  propertyService.fetchRentList();
+//        model.addAttribute("properties",properties);
+//        model.addAttribute("selectedFilters", landPlotRequestDto);
         return "residential-plot-list";
     }
 
     @GetMapping("/property/commercial/rent")
     public String getCommercialRentList(@ModelAttribute CommercialRequestDto commercialRequestDto, Model model){
-        List<Property> properties =  propertyService.fetchCommercialList("Commercial", "Rent");
+        List<Property> properties =  propertyService.fetchCommercialList(commercialRequestDto, "Rent");
         model.addAttribute("properties",properties);
         model.addAttribute("selectedFilters", commercialRequestDto);
         return "commercial-rent-list";
@@ -137,7 +142,7 @@ public class PropertyController {
 
     @GetMapping("/property/commercial/buy")
     public String getCommercialBuyList(@ModelAttribute CommercialRequestDto commercialRequestDto, Model model){
-        List<Property> properties =  propertyService.fetchCommercialList("Commercial", "Resale");
+        List<Property> properties =  propertyService.fetchCommercialList(commercialRequestDto, "Resale");
         model.addAttribute("properties",properties);
         model.addAttribute("selectedFilters",commercialRequestDto);
         return "commercial-buy-list";
