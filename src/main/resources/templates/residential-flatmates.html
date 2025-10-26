@@ -438,162 +438,160 @@
             <!-- Amenities Section -->
             <div class="form-section" id="amenities">
                 <h4 class="form-title">Amenities</h4>
-                <div class="row">
-                    <div class="col-md-4 mb-3">
-                        <label class="form-label">Attached Bathroom *</label>
-                        <select class="form-select" th:field="*{flatMateAmenities.isAttachedBathroom}" required>
-                            <option value=false>Select</option>
-                            <option value=true>Yes</option>
-                            <option value=false>No</option>
-                        </select>
-                    </div>
-                    <div class="col-md-4 mb-3">
-                        <label class="form-label">AC Room *</label>
-                        <select class="form-select" th:field="*{flatMateAmenities.isAcRoom}" required>
-                            <option value=false>Select</option>
-                            <option value=true>Yes</option>
-                            <option value=false>No</option>
-                        </select>
-                    </div>
-                    <div class="col-md-4 mb-3">
-                        <label class="form-label">Balcony</label>
-                        <select class="form-select" th:field="*{flatMateAmenities.isBalcony}">
-                            <option value=false>Select</option>
-                            <option value=true>Yes</option>
-                            <option value=false>No</option>
-                        </select>
-                    </div>
-                </div>
+<!--                                <div class="row">-->
+<!--                                    <div class="col-md-4 mb-3">-->
+<!--                                        <label class="form-label">Attached Bathroom *</label>-->
+<!--                                        <select class="form-select" th:field="*{flatMateAmenities.isAttachedBathroom}" required>-->
+<!--                                            <option value="">Select</option>-->
+<!--                                            <option value="true">Yes</option>-->
+<!--                                            <option value="false">No</option>-->
+<!--                                        </select>-->
+<!--                                    </div>-->
+<!--                                    <div class="col-md-4 mb-3">-->
+<!--                                        <label class="form-label">AC Room *</label>-->
+<!--                                        <select class="form-select" th:field="*{flatMateAmenities.isAcRoom}" required>-->
+<!--                                            <option value="">Select</option>-->
+<!--                                            <option value="true">Yes</option>-->
+<!--                                            <option value="false">No</option>-->
+<!--                                        </select>-->
+<!--                                    </div>-->
+<!--                                    <div class="col-md-4 mb-3">-->
+<!--                                        <label class="form-label">Balcony</label>-->
+<!--                                        <select class="form-select" th:field="*{flatMateAmenities.isBalcony}">-->
+<!--                                            <option value="">Select</option>-->
+<!--                                            <option value="true">Yes</option>-->
+<!--                                            <option value="false">No</option>-->
+<!--                                        </select>-->
+<!--                                    </div>-->
+<!--                                </div>-->
 
-                <div class="divider"></div>
+<!--                                <div class="divider"></div>-->
 
-                <div class="row">
-                    <div class="col-md-4 mb-3">
-                        <label class="form-label">Non-Veg Allowed *</label>
-                        <select class="form-select" th:field="*{flatMateAmenities.isNonVeg}" required>
-                            <option value=false>Select</option>
-                            <option value=true>Yes</option>
-                            <option value=false>No</option>
-                        </select>
-                    </div>
-                    <div class="col-md-4 mb-3">
-                        <label class="form-label">Smoking Allowed</label>
-                        <select class="form-select" th:field="*{flatMateAmenities.isSmoking}">
-                            <option value=false>Select</option>
-                            <option value=true>Yes</option>
-                            <option value=false>No</option>
-                        </select>
-                    </div>
-                    <div class="col-md-4 mb-3">
-                        <label class="form-label">Drinking Allowed</label>
-                        <select class="form-select" th:field="*{flatMateAmenities.isDrinking}">
-                            <option value=false>Select</option>
-                            <option value=true>Yes</option>
-                            <option value=false>No</option>
-                        </select>
-                    </div>
-                </div>
+<!--                                <div class="row">-->
+<!--                                    <div class="col-md-4 mb-3">-->
+<!--                                        <label class="form-label">Non-Veg Allowed *</label>-->
+<!--                                        <select class="form-select" th:field="*{flatMateAmenities.isNonVeg}" required>-->
+<!--                                            <option value="">Select</option>-->
+<!--                                            <option value="true">Yes</option>-->
+<!--                                            <option value="false">No</option>-->
+<!--                                        </select>-->
+<!--                                    </div>-->
+<!--                                    <div class="col-md-4 mb-3">-->
+<!--                                        <label class="form-label">Smoking Allowed</label>-->
+<!--                                        <select class="form-select" th:field="*{flatMateAmenities.isSmoking}">-->
+<!--                                            <option value="">Select</option>-->
+<!--                                            <option value="true">Yes</option>-->
+<!--                                            <option value="false">No</option>-->
+<!--                                        </select>-->
+<!--                                    </div>-->
+<!--                                    <div class="col-md-4 mb-3">-->
+<!--                                        <label class="form-label">Drinking Allowed</label>-->
+<!--                                        <select class="form-select" th:field="*{flatMateAmenities.isDrinking}">-->
+<!--                                            <option value="">Select</option>-->
+<!--                                            <option value="true">Yes</option>-->
+<!--                                            <option value="false">No</option>-->
+<!--                                        </select>-->
+<!--                                    </div>-->
+<!--                                </div>-->
 
 
-                <div class="divider"></div>
+<!--                                <div class="divider"></div>-->
 
-                <div class="row">
-                    <div class="col-md-4 mb-3">
-                        <label class="form-label">Gym *</label>
-                        <select class="form-select" th:field="*{flatMateAmenities.isGym}" required>
-                            <option value=false>Select</option>
-                            <option value=true>Yes</option>
-                            <option value=false>No</option>
-                        </select>
-                    </div>
-                    <div class="col-md-4 mb-3">
-                        <label class="form-label">Gated Security</label>
-                        <select class="form-select" th:field="*{flatMateAmenities.isGatedSecurity}">
-                            <option value=false>Select</option>
-                            <option value=true>Yes</option>
-                            <option value=false>No</option>
-                        </select>
-                    </div>
-                </div>
+<!--                                <div class="row">-->
+<!--                                    <div class="col-md-4 mb-3">-->
+<!--                                        <label class="form-label">Gym *</label>-->
+<!--                                        <select class="form-select" th:field="*{flatMateAmenities.isGym}" required>-->
+<!--                                            <option value="">Select</option>-->
+<!--                                            <option value="true">Yes</option>-->
+<!--                                            <option value="false">No</option>-->
+<!--                                        </select>-->
+<!--                                    </div>-->
+<!--                                    <div class="col-md-4 mb-3">-->
+<!--                                        <label class="form-label">Gated Security</label>-->
+<!--                                        <select class="form-select" th:field="*{flatMateAmenities.isGatedSecurity}">-->
+<!--                                            <option value="">Select</option>-->
+<!--                                            <option value="true">Yes</option>-->
+<!--                                            <option value="false">No</option>-->
+<!--                                        </select>-->
+<!--                                    </div>-->
+<!--                                </div>-->
 
-                <div class="divider"></div>
+                                <div class="mb-4">
+                                    <label class="form-label">Water Supply</label>
+                                    <select class="form-select" th:field="*{flatMateAmenities.waterSupply}">
+                                        <option value="">Select</option>
+                                        <option value="Corporation">Corporation</option>
+                                        <option value="Borewell">Borewell</option>
+                                        <option value="Both">Both</option>
+                                    </select>
+                                </div>
 
-                <div class="mb-4">
-                    <label class="form-label">Water Supply</label>
-                    <select class="form-select" th:field="*{flatMateAmenities.waterSupply}">
-                        <option value="">Select</option>
-                        <option value="Corporation">Corporation</option>
-                        <option value="Borewell">Borewell</option>
-                        <option value="Both">Both</option>
-                    </select>
-                </div>
+                                <div class="divider"></div>
 
-                <div class="divider"></div>
+                                <div class="mt-4">
+                                    <label class="availability-label d-block mb-2">Select Available Amenities</label>
+                                    <div class="row">
+                                        <!-- Column 1 -->
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isLift}" id="lift">
+                                                <label class="form-check-label" for="lift">Lift</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isSwimmingPool}" id="swimmingPool">
+                                                <label class="form-check-label" for="swimmingPool">Swimming Pool</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isClubHouse}" id="clubHouse">
+                                                <label class="form-check-label" for="clubHouse">Club House</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isPowerBackUp}" id="powerBackup">
+                                                <label class="form-check-label" for="powerBackup">Power Backup</label>
+                                            </div>
+                                        </div>
 
-                <div class="mt-4">
-                    <label class="availability-label d-block mb-2">Select Available Amenities</label>
-                    <div class="row">
-                        <!-- Column 1 -->
-                        <div class="col-md-4">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isLift}" id="lift">
-                                <label class="form-check-label" for="lift">Lift</label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isSwimmingPool}" id="swimmingPool">
-                                <label class="form-check-label" for="swimmingPool">Swimming Pool</label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isClubHouse}" id="clubHouse">
-                                <label class="form-check-label" for="clubHouse">Club House</label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isPowerBackUp}" id="powerBackup">
-                                <label class="form-check-label" for="powerBackup">Power Backup</label>
-                            </div>
-                        </div>
+                                        <!-- Column 2 -->
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isPark}" id="park">
+                                                <label class="form-check-label" for="park">Park</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isShoppingCentre}" id="shoppingCenter">
+                                                <label class="form-check-label" for="shoppingCenter">Shopping Center</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isHouseKeeping}" id="houseKeeping">
+                                                <label class="form-check-label" for="houseKeeping">House Keeping</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isInterCom}" id="intercom">
+                                                <label class="form-check-label" for="intercom">Intercom</label>
+                                            </div>
+                                        </div>
 
-                        <!-- Column 2 -->
-                        <div class="col-md-4">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isPark}" id="park">
-                                <label class="form-check-label" for="park">Park</label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isShoppingCentre}" id="shoppingCenter">
-                                <label class="form-check-label" for="shoppingCenter">Shopping Center</label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isHouseKeeping}" id="houseKeeping">
-                                <label class="form-check-label" for="houseKeeping">House Keeping</label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isInterCom}" id="intercom">
-                                <label class="form-check-label" for="intercom">Intercom</label>
-                            </div>
-                        </div>
-
-                        <!-- Column 3 -->
-                        <div class="col-md-4">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.gasPipeLine}" id="gasPipeline">
-                                <label class="form-check-label" for="gasPipeline">Gas Pipeline</label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isSewageTreatmentPlant}" id="sewagePlant">
-                                <label class="form-check-label" for="sewagePlant">Sewage Treatment Plant</label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isVisitorParking}" id="visitorParking">
-                                <label class="form-check-label" for="visitorParking">Visitor Parking</label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isFireSafety}" id="fireSafety">
-                                <label class="form-check-label" for="fireSafety">Fire Safety</label>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                                        <!-- Column 3 -->
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isGasPipeLine}" id="gasPipeline">
+                                                <label class="form-check-label" for="gasPipeline">Gas Pipeline</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isSewageTreatmentPlant}" id="sewagePlant">
+                                                <label class="form-check-label" for="sewagePlant">Sewage Treatment Plant</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isVisitorParking}" id="visitorParking">
+                                                <label class="form-check-label" for="visitorParking">Visitor Parking</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isFireSafety}" id="fireSafety">
+                                                <label class="form-check-label" for="fireSafety">Fire Safety</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
 
                 <!-- Navigation with Back button -->
                 <div class="form-navigation">

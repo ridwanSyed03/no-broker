@@ -48,7 +48,6 @@ public class PropertyController {
         Location location=new Location();
         location.setCity(city);
         property.setLocation(location);
-        property.setLandAmenities(new LandAmenities());
         property.setPgAmenities(new PGAmenities());
         property.setLandAmenities(new LandAmenities());
         property.setFlatMateAmenities(new FlatMateAmenities());
