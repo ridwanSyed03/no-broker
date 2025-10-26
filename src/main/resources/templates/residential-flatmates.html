@@ -266,7 +266,7 @@
                     <div class="col-md-4 mb-3">
                         <label class="form-label">Property Age*</label>
                         <select class="form-select" th:field="*{propertyAge}" name="propertyAge" required>
-                            <<option value="">Select</option>
+                            <option value="">Select</option>
                             <option value="Less than a year">Less than a year</option>
                             <option value="1 to 3 year">1 to 3 year</option>
                             <option value="3 to 5 year">3 to 5 year</option>
@@ -365,7 +365,7 @@
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Expected Rent *</label>
                         <div class="input-group" style="max-width: 500px;">
-                            <input type="number" class="form-control" placeholder="Enter Amount" required>
+                            <input type="number" th:field="*{expectedRent}" class="form-control" placeholder="Enter Amount" required>
                             <span class="input-group-text">/ Month</span>
                         </div>
                         <div class="checkbox-option mt-2">
@@ -375,7 +375,7 @@
                     </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Expected Deposit*</label>
-                        <input type="number" class="form-control" placeholder="Enter Amount" required>
+                        <input type="number" th:field="*{securityDeposit}" class="form-control" placeholder="Enter Amount" required>
                     </div>
                 </div>
 
@@ -385,7 +385,7 @@
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Maintenance Amount *</label>
                         <div class="input-group" style="max-width: 500px;">
-                            <input type="number" class="form-control" placeholder="Enter Amount" required>
+                            <input type="number" th:field="*{maintenanceCost}" class="form-control" placeholder="Enter Amount" required>
                             <span class="input-group-text">/ Month</span>
                         </div>
                     </div>
@@ -401,7 +401,7 @@
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Furnishing *</label>
-                        <select class="form-select" name="furnishing" required>
+                        <select class="form-select" th:field="*{furnishing}" name="furnishing" required>
                             <option value="">Select</option>
                             <option value="Fully furnished">Fully furnished</option>
                             <option value="Semi-furnished">Semi-furnished</option>
@@ -410,7 +410,7 @@
                     </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Parking *</label>
-                        <select class="form-select" name="parking" required>
+                        <select class="form-select" th:field="*{parkingType}" name="parking" required>
                             <option value="">Select</option>
                             <option value="Bike">Bike</option>
                             <option value="Car">Car</option>
@@ -450,7 +450,7 @@
                     <div class="col-md-4 mb-3">
                         <label class="form-label">AC Room *</label>
                         <select class="form-select" th:field="*{flatMateAmenities.isAcRoom}" required>
-                            <option value=fasle>Select</option>
+                            <option value=false>Select</option>
                             <option value=true>Yes</option>
                             <option value=false>No</option>
                         </select>
@@ -471,7 +471,7 @@
                     <div class="col-md-4 mb-3">
                         <label class="form-label">Non-Veg Allowed *</label>
                         <select class="form-select" th:field="*{flatMateAmenities.isNonVeg}" required>
-                            <<option value=false>Select</option>
+                            <option value=false>Select</option>
                             <option value=true>Yes</option>
                             <option value=false>No</option>
                         </select>

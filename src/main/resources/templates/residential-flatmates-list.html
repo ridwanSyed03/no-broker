@@ -352,20 +352,51 @@
                 </div>
 
                 <div class="filter-group">
-                    <h6>Rent Range: ₹ 0 to ₹ 5 Lacs</h6>
-                    <input type="range" class="form-range" min="0" max="500000" step="5000" id="rentRange">
-                    <div class="d-flex justify-content-between">
-                        <small>₹ 0</small>
-                        <small>₹ 5,00,00,000</small>
+                    <h6>Room Type</h6>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="sharedRoom">
+                        <label class="form-check-label" for="sharedRoom">Shared Room</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="singleRoom">
+                        <label class="form-check-label" for="singleRoom">Single Room</label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h6>Tenate Type</h6>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="male">
+                        <label class="form-check-label" for="sharedRoom">Male</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="female">
+                        <label class="form-check-label" for="singleRoom">Female</label>
                     </div>
                 </div>
 
                 <div class="filter-group">
                     <h6>Rent Range: ₹ 0 to ₹ 5 Lacs</h6>
-                    <input type="range" class="form-range" min="0" max="500000" step="5000" id="rentRange">
+                    <input type="range" class="form-range" min="0" max="100000" step="5000" id="rentRange">
                     <div class="d-flex justify-content-between">
-                        <small>0</small>
-                        <small>1,00,000 sqft</small>
+                        <small>₹ 0</small>
+                        <small>₹ 1,00,000</small>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h6>Furnishing</h6>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="full">
+                        <label class="form-check-label" for="full">Full</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="semi">
+                        <label class="form-check-label" for="semi">Semi</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="None">
+                        <label class="form-check-label" for="None">None</label>
                     </div>
                 </div>
 
@@ -373,33 +404,31 @@
                     <h6>Shown Only</h6>
                     <div class="form-check">
                         <input class="form-check-input" type="checkbox" id="withPhotos">
-                        <label class="form-check-label" for="withPhotos">with Photos</label>
+                        <label class="form-check-label" for="withPhotos">With Photos</label>
                     </div>
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="havingBoundaryWall">
-                        <label class="form-check-label" for="havingBoundaryWall">Having Boundary Wall</label>
+                        <input class="form-check-input" type="checkbox" id="nonVegAllowed">
+                        <label class="form-check-label" for="nonVegAllowed">Non Veg Allowed</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="gym">
+                        <label class="form-check-label" for="gym">Gym</label>
                     </div>
                 </div>
 
                 <div class="filter-group">
-                    <h6>Amenities</h6>
+                    <h6>Parking</h6>
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="swimmingPool">
-                        <label class="form-check-label" for="swimmingPool">Swimming Pool</label>
+                        <input class="form-check-input" type="checkbox" id="twoWheeler">
+                        <label class="form-check-label" for="twoWheeler">2 Wheeler</label>
                     </div>
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="childerPlayArea">
-                        <label class="form-check-label" for="childerPlayArea">Childern Play Area</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="clubHouse">
-                        <label class="form-check-label" for="clubHouse">Club House</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="park">
-                        <label class="form-check-label" for="park">Park</label>
+                        <input class="form-check-input" type="checkbox" id="fourWheeler">
+                        <label class="form-check-label" for="fourWheeler">4 Wheeler</label>
                     </div>
                 </div>
+
+
             </div>
         </div>
 
@@ -480,7 +509,7 @@
                                 <div class="price-value">
                                     ₹ <span th:text="${property.price != null ? #numbers.formatDecimal(property.price, 0, 0) : '0'}">12,50,000</span>
                                 </div>
-                                <div class="price-label">Price</div>
+                                <div class="price-label">Rent</div>
                             </div>
 
                             <div class="price-item">

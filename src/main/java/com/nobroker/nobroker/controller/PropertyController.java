@@ -49,6 +49,7 @@ public class PropertyController {
         property.setLandAmenities(new LandAmenities());
         property.setPgAmenities(new PGAmenities());
         property.setLandAmenities(new LandAmenities());
+        property.setFlatMateAmenities(new FlatMateAmenities());
         property.setPropertyCategory(propertyType);
         property.setPropertyAd(category);
 
@@ -142,10 +143,10 @@ public class PropertyController {
         return "commercial-buy-list";
     }
 
-    @GetMapping("/property/flatmates")
-    public String getResidentialFlatmateList(Model model){
-        List<Property> properties =  propertyService.fetchRentList();
-        model.addAttribute("properties",properties);
-        return "residential-flatmates";
-    }
+//    @GetMapping("/property/flatmates")
+//    public String getResidentialFlatmateList(Model model){
+//        List<Property> properties =  propertyService.fetchRentList();
+//        model.addAttribute("properties",properties);
+//        return "residential-flatmates-list";
+//    }
 }
