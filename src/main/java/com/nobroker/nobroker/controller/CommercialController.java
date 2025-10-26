@@ -15,7 +15,7 @@ public class CommercialController {
         this.propertyService = propertyService;
     }
 
-    @GetMapping("/commercial-rent-details/{propertyId}")
+    @GetMapping("/commercial-details/{propertyId}")
     public String getCommercialDetails(@PathVariable Long propertyId, Model model){
         Property property = propertyService.getCommercialDetailsById(propertyId);
         model.addAttribute("property",property);
