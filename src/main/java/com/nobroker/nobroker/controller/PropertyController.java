@@ -145,6 +145,7 @@ public class PropertyController {
     @GetMapping("/property/commercial/buy")
     public String getCommercialBuyList(@ModelAttribute CommercialRequestDto commercialRequestDto, Model model){
         List<Property> properties =  propertyService.fetchCommercialList(commercialRequestDto, "Resale");
+        System.out.println(properties);
         model.addAttribute("properties",properties);
         model.addAttribute("selectedFilters",commercialRequestDto);
         return "commercial-buy-list";
