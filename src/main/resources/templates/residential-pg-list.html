@@ -532,132 +532,134 @@
 
             <!-- Property Cards -->
             <div th:each="property : ${properties}">
-                <div class="property-card">
-                    <div class="position-relative">
-                        <!-- Carousel for property photos -->
-                        <div th:id="'carousel-' + ${property.id}" class="carousel slide" data-bs-ride="carousel">
-                            <div class="carousel-inner">
-                                <div th:each="photo, iterStat : ${property.photos}"
-                                     th:classappend="${iterStat.index == 0} ? ' active' : ''"
-                                     class="carousel-item">
-                                    <img th:src="${photo.imageUrl}" alt="Property Image" class="d-block w-100 property-image">
+                <a th:href="@{'/residential-pg-details/' + ${property.id}}" class="property-card-link">
+                    <div class="property-card">
+                        <div class="position-relative">
+                            <!-- Carousel for property photos -->
+                            <div th:id="'carousel-' + ${property.id}" class="carousel slide" data-bs-ride="carousel">
+                                <div class="carousel-inner">
+                                    <div th:each="photo, iterStat : ${property.photos}"
+                                         th:classappend="${iterStat.index == 0} ? ' active' : ''"
+                                         class="carousel-item">
+                                        <img th:src="${photo.imageUrl}" alt="Property Image" class="d-block w-100 property-image">
+                                    </div>
+
+                                    <!-- Fallback image if no photos -->
+                                    <div th:if="${property.photos == null or property.photos.isEmpty()}" class="carousel-item active">
+                                        <img src="https://res.cloudinary.com/dtcphjv80/image/upload/v1735725191/travelnest_DEV/obngotcr3v23yopfo6pt.jpg"
+                                             alt="Default Property Image" class="d-block w-100 property-image">
+                                    </div>
                                 </div>
 
-                                <!-- Fallback image if no photos -->
-                                <div th:if="${property.photos == null or property.photos.isEmpty()}" class="carousel-item active">
-                                    <img src="https://res.cloudinary.com/dtcphjv80/image/upload/v1735725191/travelnest_DEV/obngotcr3v23yopfo6pt.jpg"
-                                         alt="Default Property Image" class="d-block w-100 property-image">
-                                </div>
+                                <!-- Carousel controls -->
+                                <button class="carousel-control-prev" type="button" th:attr="data-bs-target='#carousel-' + ${property.id}" data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Previous</span>
+                                </button>
+                                <button class="carousel-control-next" type="button" th:attr="data-bs-target='#carousel-' + ${property.id}" data-bs-slide="next">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Next</span>
+                                </button>
                             </div>
-
-                            <!-- Carousel controls -->
-                            <button class="carousel-control-prev" type="button" th:attr="data-bs-target='#carousel-' + ${property.id}" data-bs-slide="prev">
-                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Previous</span>
-                            </button>
-                            <button class="carousel-control-next" type="button" th:attr="data-bs-target='#carousel-' + ${property.id}" data-bs-slide="next">
-                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Next</span>
+                            <span class="image-count"
+                                  th:text="${property.photos != null ? property.photos.size() : 0}"></span>
+                            <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                                <i class="far fa-heart"></i>
                             </button>
                         </div>
-                        <span class="image-count"
-                              th:text="${property.photos != null ? property.photos.size() : 0}"></span>
-                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
-                            <i class="far fa-heart"></i>
-                        </button>
-                    </div>
 
-                    <div class="property-details">
-                        <h5 class="property-title" th:text="${property.title}">
-                            PG Room In Utsav For Rent In Jakkasandra
-                        </h5>
-                        <p class="property-location">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span th:text="${property.location != null ? (property.location.locality != null ? property.location.locality : '') + (property.location.city != null ? ', ' + property.location.city : '') : 'Location not specified'}">
+                        <div class="property-details">
+                            <h5 class="property-title" th:text="${property.title}">
+                                PG Room In Utsav For Rent In Jakkasandra
+                            </h5>
+                            <p class="property-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span th:text="${property.location != null ? (property.location.locality != null ? property.location.locality : '') + (property.location.city != null ? ', ' + property.location.city : '') : 'Location not specified'}">
                                 Jakkasandra, Bangalore
                             </span>
-                            <a href="#" class="text-decoration-none ms-2">Explore Nearby</a>
-                        </p>
+                                <a href="#" class="text-decoration-none ms-2">Explore Nearby</a>
+                            </p>
 
-                        <div class="property-price">
-                            <div class="price-item">
-                                <div class="price-value">
-                                    ₹ <span th:text="${property.expectedRent != null ? #numbers.formatDecimal(property.expectedRent, 0, 0) : '0'}">12,500</span>
-                                    <span th:if="${property.maintenanceCost != null && property.maintenanceCost > 0}"
-                                          style="font-size: 0.75rem; color: #666;">
+                            <div class="property-price">
+                                <div class="price-item">
+                                    <div class="price-value">
+                                        ₹ <span th:text="${property.expectedRent != null ? #numbers.formatDecimal(property.expectedRent, 0, 0) : '0'}">12,500</span>
+                                        <span th:if="${property.maintenanceCost != null && property.maintenanceCost > 0}"
+                                              style="font-size: 0.75rem; color: #666;">
                                         + ₹ <span th:text="${#numbers.formatDecimal(property.maintenanceCost, 0, 0)}"></span> Included
                                     </span>
+                                    </div>
+                                    <div class="price-label">Rent</div>
                                 </div>
-                                <div class="price-label">Rent</div>
-                            </div>
-                            <div class="price-item">
-                                <div class="price-value">
-                                    ₹ <span th:text="${property.securityDeposit != null ? #numbers.formatDecimal(property.securityDeposit, 0, 0) : '0'}">50,000</span>
+                                <div class="price-item">
+                                    <div class="price-value">
+                                        ₹ <span th:text="${property.securityDeposit != null ? #numbers.formatDecimal(property.securityDeposit, 0, 0) : '0'}">50,000</span>
+                                    </div>
+                                    <div class="price-label">Deposit</div>
                                 </div>
-                                <div class="price-label">Deposit</div>
-                            </div>
-                            <div class="price-item">
-                                <div class="price-value">
-                                    <span th:text="${property.pgRoomType != null ? property.pgRoomType : 'Not Specified'}">Single Room</span>
-                                </div>
-                                <div class="price-label">Room Type</div>
-                            </div>
-                        </div>
-
-                        <div class="property-features">
-                            <div class="col-6">
-                                <div class="feature-item">
-                                    <i class="fas fa-users"></i>
-                                    <span class="feature-badge" th:text="${property.pgFor != null ? property.pgFor : 'Anyone'}">Anyone</span>
+                                <div class="price-item">
+                                    <div class="price-value">
+                                        <span th:text="${property.pgRoomType != null ? property.pgRoomType : 'Not Specified'}">Single Room</span>
+                                    </div>
+                                    <div class="price-label">Room Type</div>
                                 </div>
                             </div>
 
-                            <div class="col-6">
-                                <div class="feature-item">
-                                    <i class="fas fa-utensils"></i>
-                                    <span class="feature-badge" th:text="${property.foodIncluded != null ? (property.foodIncluded ? 'Food Included' : 'No Food') : 'Not Specified'}">Food Included</span>
+                            <div class="property-features">
+                                <div class="col-6">
+                                    <div class="feature-item">
+                                        <i class="fas fa-users"></i>
+                                        <span class="feature-badge" th:text="${property.pgFor != null ? property.pgFor : 'Anyone'}">Anyone</span>
+                                    </div>
+                                </div>
+
+                                <div class="col-6">
+                                    <div class="feature-item">
+                                        <i class="fas fa-utensils"></i>
+                                        <span class="feature-badge" th:text="${property.foodIncluded != null ? (property.foodIncluded ? 'Food Included' : 'No Food') : 'Not Specified'}">Food Included</span>
+                                    </div>
+                                </div>
+
+                                <div class="col-6 mt-2">
+                                    <div class="feature-item">
+                                        <i class="fas fa-user-graduate"></i>
+                                        <span class="feature-badge" th:text="${property.preferredTenant != null ? property.preferredTenant : 'All'}">All</span>
+                                    </div>
+                                </div>
+
+                                <div class="col-6 mt-2">
+                                    <div class="feature-item">
+                                        <i class="fas fa-key"></i>
+                                        <span class="feature-badge" th:text="${property.availabilityStatus != null ? property.availabilityStatus : 'Ready to Move'}">Ready to Move</span>
+                                    </div>
                                 </div>
                             </div>
 
-                            <div class="col-6 mt-2">
-                                <div class="feature-item">
-                                    <i class="fas fa-user-graduate"></i>
-                                    <span class="feature-badge" th:text="${property.preferredTenant != null ? property.preferredTenant : 'All'}">All</span>
-                                </div>
-                            </div>
-
-                            <div class="col-6 mt-2">
-                                <div class="feature-item">
-                                    <i class="fas fa-key"></i>
-                                    <span class="feature-badge" th:text="${property.availabilityStatus != null ? property.availabilityStatus : 'Ready to Move'}">Ready to Move</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Property Tour Info -->
-                        <div class="property-tour" th:if="${property.startTime != null}">
-                            <div>
-                                <i class="fas fa-calendar-alt text-primary"></i>
-                                <span th:text="'Property tour available'">
+                            <!-- Property Tour Info -->
+                            <div class="property-tour" th:if="${property.startTime != null}">
+                                <div>
+                                    <i class="fas fa-calendar-alt text-primary"></i>
+                                    <span th:text="'Property tour available'">
                                     Property tour available
                                 </span>
+                                </div>
+                                <a href="#" class="tour-link">Join Visit</a>
                             </div>
-                            <a href="#" class="tour-link">Join Visit</a>
-                        </div>
 
-                        <!-- Chat Available -->
-                        <div class="chat-available" th:if="${property.contactPhone != null}">
-                            <span class="dot"></span>
-                            <span>Owner is available to chat now</span>
-                            <a href="#" class="ms-auto tour-link">Start Chat</a>
-                        </div>
+                            <!-- Chat Available -->
+                            <div class="chat-available" th:if="${property.contactPhone != null}">
+                                <span class="dot"></span>
+                                <span>Owner is available to chat now</span>
+                                <a href="#" class="ms-auto tour-link">Start Chat</a>
+                            </div>
 
-                        <button class="owner-details-btn"
-                                th:onclick="'location.href=\'/properties/' + ${property.id} + '\''">
-                            Get Owner Details
-                        </button>
+                            <button class="owner-details-btn"
+                                    th:onclick="'location.href=\'/properties/' + ${property.id} + '\''">
+                                Get Owner Details
+                            </button>
+                        </div>
                     </div>
-                </div>
+                </a>
             </div>
 
             <!-- No Results Message -->

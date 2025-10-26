@@ -133,7 +133,7 @@ public class PropertyServiceImpl implements PropertyService {
 
     @Override
     public List<Property> fetchPgList() {
-        return propertyRepository.findAll();
+        return propertyRepository.findByPropertyCategoryAndPropertyAd("Residential", "PG/Hostel");
     }
 
     @Override
