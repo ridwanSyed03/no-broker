@@ -542,110 +542,110 @@
 
             <!-- Property Cards -->
             <div th:each="property : ${properties}">
-                <div class="property-card">
-                    <div class="position-relative">
+                <a th:href="@{'/residential-rent-details/' + ${property.id}}" class="property-card-link">
+                    <div class="property-card">
+                        <div class="position-relative">
 
-                        <!-- Carousel for property photos -->
-                        <div th:id="'carousel-' + ${property.id}" class="carousel slide" data-bs-ride="carousel">
-                            <div class="carousel-inner">
-                                <div th:each="photo, iterStat : ${property.photos}"
-                                     th:classappend="${iterStat.index == 0} ? ' active' : ''"
-                                     class="carousel-item">
-                                    <img th:src="${photo.imageUrl}" alt="Property Image" class="d-block w-100 property-image">
+                            <!-- Carousel for property photos -->
+                            <div th:id="'carousel-' + ${property.id}" class="carousel slide" data-bs-ride="carousel">
+                                <div class="carousel-inner">
+                                    <div th:each="photo, iterStat : ${property.photos}"
+                                         th:classappend="${iterStat.index == 0} ? ' active' : ''"
+                                         class="carousel-item">
+                                        <img th:src="${photo.imageUrl}" alt="Property Image" class="d-block w-100 property-image">
+                                    </div>
+
+                                    <!-- Fallback image if no photos -->
+                                    <div th:if="${property.photos == null or property.photos.isEmpty()}" class="carousel-item active">
+                                        <img src="https://res.cloudinary.com/dtcphjv80/image/upload/v1735725191/travelnest_DEV/obngotcr3v23yopfo6pt.jpg"
+                                             alt="Default Property Image" class="d-block w-100 property-image">
+                                    </div>
                                 </div>
 
-                                <!-- Fallback image if no photos -->
-                                <div th:if="${property.photos == null or property.photos.isEmpty()}" class="carousel-item active">
-                                    <img src="https://res.cloudinary.com/dtcphjv80/image/upload/v1735725191/travelnest_DEV/obngotcr3v23yopfo6pt.jpg"
-                                         alt="Default Property Image" class="d-block w-100 property-image">
-                                </div>
+                                <!-- Carousel controls -->
+                                <button class="carousel-control-prev" type="button" th:attr="data-bs-target='#carousel-' + ${property.id}" data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Previous</span>
+                                </button>
+                                <button class="carousel-control-next" type="button" th:attr="data-bs-target='#carousel-' + ${property.id}" data-bs-slide="next">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Next</span>
+                                </button>
                             </div>
 
-                            <!-- Carousel controls -->
-                            <button class="carousel-control-prev" type="button" th:attr="data-bs-target='#carousel-' + ${property.id}" data-bs-slide="prev">
-                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Previous</span>
+                            <span class="image-count" th:text="${property.photos != null ? property.photos.size() : 0}"></span>
+                            <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                                <i class="far fa-heart"></i>
                             </button>
-                            <button class="carousel-control-next" type="button" th:attr="data-bs-target='#carousel-' + ${property.id}" data-bs-slide="next">
-                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Next</span>
+                        </div>
+
+                        <div class="property-details">
+                            <h5 class="property-title" th:text="${property.title}">
+                                1 BHK Flat In Utsav For Rent In Jakkasandra
+                            </h5>
+                            <p class="property-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span th:text="${property.location != null ? (property.location.locality != null ? property.location.locality : '') + (property.location.city != null ? ', ' + property.location.city : '') : 'Location not specified'}"></span>
+                            </p>
+
+                            <div class="property-price">
+                                <div class="price-item">
+                                    <div class="price-value">
+                                        ₹ <span th:text="${property.expectedRent != null ? #numbers.formatDecimal(property.expectedRent, 0, 0) : '0'}"></span>
+                                        <span th:if="${property.maintenanceCost != null && property.maintenanceCost > 0}"
+                                              style="font-size: 0.75rem; color: #666;">
+                                + ₹ <span th:text="${#numbers.formatDecimal(property.maintenanceCost, 0, 0)}"></span>
+                            </span>
+                                    </div>
+                                    <div class="price-label">Rent</div>
+                                </div>
+                                <div class="price-item">
+                                    <div class="price-value">
+                                        ₹ <span th:text="${property.securityDeposit != null ? #numbers.formatDecimal(property.securityDeposit, 0, 0) : '0'}"></span>
+                                    </div>
+                                    <div class="price-label">Deposit</div>
+                                </div>
+                                <div class="price-item">
+                                    <div class="price-value">
+                                        <span th:text="${property.builtUpArea != null ? property.builtUpArea : property.carpetArea != null ? property.carpetArea : '0'}"></span> sqft
+                                    </div>
+                                    <div class="price-label">Built-up</div>
+                                </div>
+                            </div>
+
+                            <div class="property-features">
+                                <div class="col-6">
+                                    <div class="feature-item">
+                                        <i class="fas fa-briefcase"></i>
+                                        <span class="feature-badge" th:text="${property.commercialType != null ? property.commercialType : 'Not Specified'}"></span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="feature-item">
+                                        <i class="fas fa-parking"></i>
+                                        <span class="feature-badge" th:text="${property.commercialAmenities.parking != null ? property.commercialAmenities.parking : 'Not Specified'}"></span>
+                                    </div>
+                                </div>
+                                <div class="col-6 mt-2">
+                                    <div class="feature-item">
+                                        <i class="fas fa-couch"></i>
+                                        <span class="feature-badge" th:text="${property.furnishing != null ? property.furnishing : 'Not Specified'}"></span>
+                                    </div>
+                                </div>
+                                <div class="col-6 mt-2">
+                                    <div class="feature-item">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        <span class="feature-badge" th:text="${property.availableFrom != null ? property.availableFrom : 'Not Specified'}"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="owner-details-btn" type="button">
+                                Get Owner Details
                             </button>
                         </div>
-
-                        <span class="image-count"
-                              th:text="${property.photos != null ? property.photos.size() : 0}"></span>
-                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
-                            <i class="far fa-heart"></i>
-                        </button>
                     </div>
-
-
-                    <div class="property-details">
-                        <h5 class="property-title" th:text="${property.title}">
-                            1 BHK Flat In Utsav For Rent In Jakkasandra
-                        </h5>
-                        <p class="property-location">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span th:text="${property.location != null ? (property.location.locality != null ? property.location.locality : '') + (property.location.city != null ? ', ' + property.location.city : '') : 'Location not specified'}"></span>
-                        </p>
-
-                        <div class="property-price">
-                            <div class="price-item">
-                                <div class="price-value">
-                                    ₹ <span th:text="${property.expectedRent != null ? #numbers.formatDecimal(property.expectedRent, 0, 0) : '0'}"></span>
-                                    <span th:if="${property.maintenanceCost != null && property.maintenanceCost > 0}"
-                                          style="font-size: 0.75rem; color: #666;">
-                                            + ₹ <span th:text="${#numbers.formatDecimal(property.maintenanceCost, 0, 0)}"></span> </span>
-                                </div>
-                                <div class="price-label">Rent</div>
-                            </div>
-                            <div class="price-item">
-                                <div class="price-value">
-                                    ₹ <span th:text="${property.securityDeposit != null ? #numbers.formatDecimal(property.securityDeposit, 0, 0) : '0'}"></span>
-                                </div>
-                                <div class="price-label">Deposit</div>
-                            </div>
-                            <div class="price-item">
-                                <div class="price-value">
-                                    <span th:text="${property.builtUpArea != null ? property.builtUpArea : property.carpetArea != null ? property.carpetArea : '0'}"></span> sqft
-                                </div>
-                                <div class="price-label">Built-up</div>
-                            </div>
-                        </div>
-
-                        <div class="property-features">
-                            <div class="col-6">
-                                <div class="feature-item">
-                                    <i class="fas fa-briefcase"></i> <!-- commercial type -->
-                                    <span class="feature-badge" th:text="${property.commercialType != null ? property.commercialType : 'Not Specified'}"></span>
-                                </div>
-                            </div>
-                            <div class="col-6">
-                                <div class="feature-item">
-                                    <i class="fas fa-parking"></i> <!-- parking -->
-                                    <span class="feature-badge" th:text="${property.commercialAmenities.parking != null ? property.commercialAmenities.parking : 'Not Specified'}"></span>
-                                </div>
-                            </div>
-                            <div class="col-6 mt-2">
-                                <div class="feature-item">
-                                    <i class="fas fa-couch"></i> <!-- furnishing -->
-                                    <span class="feature-badge" th:text="${property.furnishing != null ? property.furnishing : 'Not Specified'}"></span>
-                                </div>
-                            </div>
-                            <div class="col-6 mt-2">
-                                <div class="feature-item">
-                                    <i class="fas fa-calendar-alt"></i> <!-- available from -->
-                                    <span class="feature-badge" th:text="${property.availableFrom != null ? property.availableFrom : 'Not Specified'}"></span>
-                                </div>
-                            </div>
-                        </div>
-
-
-                        <button class="owner-details-btn" th:onclick="'location.href=\'/properties/' + ${property.id} + '\''">
-                            Get Owner Details
-                        </button>
-                    </div>
-                </div>
+                </a>
             </div>
 
             <!-- No Results Message -->

@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${property.title}">Property Details</title>
+    <link rel="stylesheet" th:href="@{/css/property-details.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        color: #333;
+        background: #f5f5f5;
+        line-height: 1.6;
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    /* Header Styles */
+    .header {
+        background: white;
+        border-bottom: 1px solid #e5e5e5;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 20px;
+        font-weight: 500;
+    }
+
+    .logo-text strong {
+        font-weight: 700;
+    }
+
+    .header-nav {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .btn-primary, .btn-secondary {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s;
+        position: relative;
+    }
+
+    .btn-primary {
+        background: #00b98d;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #009974;
+    }
+
+    .btn-secondary {
+        background: white;
+        color: #333;
+        border: 1px solid #ddd;
+    }
+
+    .new-badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: #ff385c;
+        color: white;
+        font-size: 10px;
+        padding: 2px 6px;
+        border-radius: 10px;
+    }
+
+    .user-menu {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .notification-badge {
+        width: 32px;
+        height: 32px;
+        background: #fff3cd;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        color: #856404;
+    }
+
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+    }
+
+    .favorites, .notifications {
+        font-size: 20px;
+        cursor: pointer;
+        color: #666;
+    }
+
+    .menu-toggle {
+        background: none;
+        border: none;
+        font-size: 16px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    /* Property Header */
+    .property-header {
+        background: white;
+        padding: 20px 0;
+        border-bottom: 1px solid #e5e5e5;
+    }
+
+    .property-header-card {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #e5e5e5;
+    }
+
+    .property-icon {
+        width: 80px;
+        height: 80px;
+        background: #fef5f5;
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #ff385c;
+    }
+
+    .property-icon i {
+        font-size: 28px;
+        margin-bottom: 4px;
+    }
+
+    .property-info {
+        flex: 1;
+    }
+
+    .property-info h1 {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 4px;
+    }
+
+    .location {
+        color: #666;
+        font-size: 14px;
+    }
+
+    .property-price h2,
+    .property-size h2,
+    .property-deposit h2 {
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 4px;
+    }
+
+    .property-price small {
+        font-size: 12px;
+        color: #666;
+        font-weight: 400;
+    }
+
+    .property-price p,
+    .property-size p,
+    .property-deposit p {
+        font-size: 14px;
+        color: #666;
+    }
+
+    .btn-apply-loan {
+        background: #ff385c;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+        background: white;
+        padding: 12px 0;
+        font-size: 13px;
+        color: #666;
+        border-bottom: 1px solid #e5e5e5;
+    }
+
+    .breadcrumb a {
+        color: #666;
+        text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+        color: #00b98d;
+    }
+
+    /* Main Content Layout */
+    .main-content {
+        padding: 24px 0;
+    }
+
+    .content-grid {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 24px;
+    }
+
+    /* Image Gallery */
+    .image-gallery {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        margin-bottom: 24px;
+    }
+
+    .gallery-controls {
+        padding: 16px;
+        display: flex;
+        gap: 12px;
+        background: #f8f8f8;
+        border-bottom: 1px solid #e5e5e5;
+    }
+
+    .btn-gallery {
+        padding: 8px 16px;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-shortlist {
+        padding: 8px 16px;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+        cursor: pointer;
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 8px;
+        padding: 16px;
+    }
+
+    .gallery-main {
+        grid-row: span 2;
+        position: relative;
+    }
+
+    .gallery-main img,
+    .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 6px;
+    }
+
+    .live-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: #ff385c;
+        color: white;
+        padding: 4px 12px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .gallery-item {
+        position: relative;
+    }
+
+    .more-photos .overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 24px;
+        font-weight: 600;
+        border-radius: 6px;
+    }
+
+    /* Section Cards */
+    .section-card {
+        background: white;
+        border-radius: 8px;
+        padding: 24px;
+        margin-bottom: 24px;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .section-card h2 {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .building-name {
+        font-size: 14px;
+        color: #666;
+        font-weight: 400;
+    }
+
+    /* Overview Grid */
+    .overview-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .overview-item {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .overview-item i {
+        font-size: 20px;
+        color: #666;
+        margin-top: 4px;
+    }
+
+    .overview-item > div {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .overview-item .label {
+        font-size: 13px;
+        color: #666;
+    }
+
+    .overview-item .value {
+        font-size: 15px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .badge-furnish {
+        display: inline-block;
+        background: #00b98d;
+        color: white;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 500;
+    }
+
+    /* Services Grid */
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 16px;
+    }
+
+    .service-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 16px;
+        border: 1px solid #e5e5e5;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+        position: relative;
+    }
+
+    .service-item:hover {
+        border-color: #00b98d;
+        background: #f0fdf9;
+    }
+
+    .service-item i {
+        font-size: 28px;
+        color: #00b98d;
+    }
+
+    .service-item span {
+        font-size: 13px;
+        text-align: center;
+        color: #333;
+    }
+
+    /* Description */
+    .scores {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 12px;
+    }
+
+    .score-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-weight: 600;
+    }
+
+    .score-item.walkability {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .score-item.transit {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .powered-by {
+        font-size: 12px;
+        color: #666;
+        margin-bottom: 16px;
+    }
+
+    .description-text {
+        font-size: 14px;
+        line-height: 1.8;
+        color: #555;
+    }
+
+    .description-text p {
+        margin-bottom: 12px;
+    }
+
+    .btn-show-more {
+        background: none;
+        border: none;
+        color: #00b98d;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    /* Amenities */
+    .amenities-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    .amenity-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border: 1px solid #e5e5e5;
+        border-radius: 6px;
+    }
+
+    .amenity-item i {
+        font-size: 24px;
+        color: #00b98d;
+    }
+
+    /* Neighbourhood */
+    .location-input {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        margin-bottom: 16px;
+    }
+
+    .location-input input {
+        flex: 1;
+        border: none;
+        outline: none;
+        font-size: 14px;
+    }
+
+    .btn-directions {
+        background: #00b98d;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 500;
+    }
+
+    .neighbourhood-tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .tab {
+        padding: 8px 20px;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .tab.active {
+        background: #00b98d;
+        color: white;
+        border-color: #00b98d;
+    }
+
+    .map-container {
+        height: 400px;
+        background: #e5e5e5;
+        border-radius: 8px;
+        margin-bottom: 16px;
+    }
+
+    #map {
+        width: 100%;
+        height: 100%;
+        border-radius: 8px;
+    }
+
+    .transit-list {
+        border-top: 1px solid #e5e5e5;
+        padding-top: 16px;
+    }
+
+    .transit-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+        cursor: pointer;
+    }
+
+    .transit-header h3 {
+        font-size: 16px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .transit-items {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .transit-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px;
+        background: #f8f8f8;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+
+    /* Right Column */
+    .right-column {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    /* Property Quick Info */
+    .property-quick-info {
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .info-row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .info-row i {
+        font-size: 20px;
+        color: #666;
+        width: 24px;
+    }
+
+    .info-row > div {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .info-row .value {
+        font-size: 15px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .info-row .label {
+        font-size: 13px;
+        color: #666;
+    }
+
+    /* Showing Info */
+    .showing-info {
+        background: #e3f2fd;
+        padding: 16px;
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        font-size: 14px;
+        color: #1976d2;
+    }
+
+    .showing-info i {
+        font-size: 20px;
+    }
+
+    .btn-join-visit {
+        background: white;
+        color: #1976d2;
+        border: 1px solid #1976d2;
+        padding: 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+        display: flex;
+        gap: 12px;
+    }
+
+    .btn-contact,
+    .btn-schedule {
+        flex: 1;
+        padding: 14px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .btn-contact {
+        background: white;
+        color: #ff385c;
+        border: 2px solid #ff385c;
+    }
+
+    .btn-schedule {
+        background: #00b98d;
+        color: white;
+        border: none;
+    }
+
+    .btn-schedule i {
+        font-size: 12px;
+    }
+
+    /* Report Section */
+    .report-section {
+        background: white;
+        padding: 16px;
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        font-size: 14px;
+    }
+
+    .report-section i {
+        color: #00b98d;
+    }
+
+    .report-buttons {
+        display: flex;
+        gap: 8px;
+    }
+
+    .report-buttons button {
+        padding: 6px 12px;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 12px;
+        cursor: pointer;
+    }
+
+    /* Activity Stats */
+    .activity-stats {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+    }
+
+    .activity-stats h3 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 16px;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 12px;
+    }
+
+    .stat-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .stat-item i {
+        font-size: 24px;
+        color: #00b98d;
+    }
+
+    .stat-item .number {
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .stat-item .label {
+        font-size: 12px;
+        color: #666;
+        text-align: center;
+    }
+
+    /* Rent Trend */
+    .rent-trend {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+    }
+
+    .rent-trend h3 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 16px;
+    }
+
+    .trend-chart {
+        position: relative;
+    }
+
+    .chart-label {
+        background: #f8f8f8;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 14px;
+        margin-bottom: 12px;
+        display: inline-block;
+    }
+
+    .slider {
+        width: 100%;
+        height: 6px;
+        border-radius: 3px;
+        background: linear-gradient(to right, #e5e5e5 0%, #00b98d 50%, #e5e5e5 100%);
+        outline: none;
+        margin: 16px 0;
+    }
+
+    .slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #00b98d;
+        cursor: pointer;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .chart-markers {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .chart-markers .active {
+        color: #00b98d;
+        font-weight: 600;
+    }
+
+    /* Similar Properties */
+    .similar-properties {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+    }
+
+    .similar-properties h3 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 16px;
+    }
+
+    .property-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+
+    .property-card {
+        border: 1px solid #e5e5e5;
+        border-radius: 8px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .property-card:hover {
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .property-card img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+    }
+
+    .card-content {
+        padding: 12px;
+    }
+
+    .card-content h4 {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 6px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .card-location {
+        font-size: 12px;
+        color: #666;
+        margin-bottom: 4px;
+    }
+
+    .distance {
+        display: inline-block;
+        background: #fef5f5;
+        color: #ff385c;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+        margin-bottom: 8px;
+    }
+
+    .card-details {
+        display: flex;
+        justify-content: space-between;
+        padding-top: 8px;
+        border-top: 1px solid #e5e5e5;
+    }
+
+    .card-details > div {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .card-details .label {
+        font-size: 11px;
+        color: #666;
+    }
+
+    .card-details .value {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .btn-more-properties {
+        width: 100%;
+        padding: 12px;
+        background: #00b98d;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+        .content-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .services-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .overview-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .property-header-card {
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .gallery-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .gallery-main {
+            grid-row: span 1;
+        }
+
+        .services-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .amenities-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<header class="header">
+    <div class="container">
+        <div class="header-content">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="10" fill="#FF385C"/>
+                    <path d="M8 12L11 15L16 9" stroke="white" stroke-width="2"/>
+                </svg>
+                <span class="logo-text">NO<strong>BROKER</strong></span>
+            </div>
+
+            <nav class="header-nav">
+                <button class="btn-secondary">
+                    <i class="fas fa-file-invoice"></i> Pay Rent
+                </button>
+                <button class="btn-primary">
+                    <span class="new-badge">New</span>
+                    Post Your Property
+                </button>
+                <div class="user-menu">
+                    <span class="notification-badge">N</span>
+                    <div class="user-info">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Ridwan</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <i class="far fa-heart favorites"></i>
+                    <i class="far fa-bell notifications"></i>
+                    <button class="menu-toggle">
+                        <i class="fas fa-bars"></i> Menu
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<!-- Property Header -->
+<div class="property-header">
+    <div class="container">
+        <div class="property-header-card">
+            <div class="property-icon">
+                <i class="fas fa-home"></i>
+                <span>Rent</span>
+            </div>
+            <div class="property-info">
+                <h1 th:text="${property.title}">1 BHK Flat In Utsav For Rent In Jakkasandra</h1>
+                <p class="location" th:text="${property.area}">jaksandra</p>
+            </div>
+            <div class="property-price">
+                <h2>₹<span th:text="${#numbers.formatInteger(property.rent, 0, 'COMMA')}">12,500</span>
+                    <small>₹ Included</small>
+                </h2>
+                <p>Rent</p>
+            </div>
+            <div class="property-size">
+                <h2 th:text="${property.sqft}">300</h2>
+                <p>Sq.Ft</p>
+            </div>
+            <div class="property-deposit">
+                <h2>₹ <span th:text="${#numbers.formatInteger(property.deposit, 0, 'COMMA')}">50,000</span></h2>
+                <p>Deposit</p>
+            </div>
+            <div class="apply-loan">
+                <button class="btn-apply-loan">Apply Loan</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+    <div class="container">
+        <a href="#">Home</a> /
+        <a href="#">Flats for Rent in Bangalore</a> /
+        <a href="#">Flats for Rent in Koramangala</a> /
+        <a href="#">1 bhk Flat for Rent in Koramangala</a> /
+        <span>Property Details</span>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+    <div class="container">
+        <div class="content-grid">
+            <!-- Left Column - Images and Details -->
+            <div class="left-column">
+                <!-- Image Gallery -->
+                <div class="image-gallery">
+                    <div class="gallery-controls">
+                        <button class="btn-gallery">
+                            <i class="fas fa-camera"></i> Photos
+                        </button>
+                        <button class="btn-gallery">
+                            <i class="fas fa-map-marker-alt"></i> Location
+                        </button>
+                        <button class="btn-shortlist">
+                            <i class="far fa-heart"></i> Shortlist
+                        </button>
+                    </div>
+
+                    <div class="gallery-grid">
+                        <div class="gallery-main">
+                            <img th:src="${property.imageUrls[0]}" src="/api/placeholder/576/400" alt="Kitchen">
+                            <span class="live-badge">LIVE</span>
+                        </div>
+                        <div class="gallery-item">
+                            <img th:src="${property.imageUrls[1]}" src="/api/placeholder/280/195" alt="Room">
+                        </div>
+                        <div class="gallery-item more-photos">
+                            <img th:src="${property.imageUrls[2]}" src="/api/placeholder/280/195" alt="More">
+                            <div class="overlay">+7</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overview Section -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2>Overview</h2>
+                        <span class="building-name">PVR Vega City PAYTM IMAX</span>
+                    </div>
+
+                    <div class="overview-grid">
+                        <div class="overview-item">
+                            <i class="fas fa-couch"></i>
+                            <div>
+                                <span class="label">Furnishing Status</span>
+                                <span class="value" th:text="${property.furnishingStatus}">Semi</span>
+                                <span class="badge-furnish">Furnish Now</span>
+                            </div>
+                        </div>
+
+                        <div class="overview-item">
+                            <i class="fas fa-compass"></i>
+                            <div>
+                                <span class="label">Facing</span>
+                                <span class="value" th:text="${property.facing}">North</span>
+                            </div>
+                        </div>
+
+                        <div class="overview-item">
+                            <i class="fas fa-tint"></i>
+                            <div>
+                                <span class="label">Water Supply</span>
+                                <span class="value" th:text="${property.waterSupply}">Corporation</span>
+                            </div>
+                        </div>
+
+                        <div class="overview-item">
+                            <i class="fas fa-layer-group"></i>
+                            <div>
+                                <span class="label">Floor</span>
+                                <span class="value" th:text="${property.floor}">3/4</span>
+                            </div>
+                        </div>
+
+                        <div class="overview-item">
+                            <i class="fas fa-bath"></i>
+                            <div>
+                                <span class="label">Bathroom</span>
+                                <span class="value" th:text="${property.bathrooms}">1</span>
+                            </div>
+                        </div>
+
+                        <div class="overview-item">
+                            <i class="fas fa-paw"></i>
+                            <div>
+                                <span class="label">Pet Allowed</span>
+                                <span class="value" th:text="${property.petAllowed ? 'Yes' : 'No'}">No</span>
+                            </div>
+                        </div>
+
+                        <div class="overview-item">
+                            <i class="fas fa-utensils"></i>
+                            <div>
+                                <span class="label">Non-Veg Allowed</span>
+                                <span class="value" th:text="${property.nonVegAllowed ? 'Yes' : 'No'}">Yes</span>
+                            </div>
+                        </div>
+
+                        <div class="overview-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <span class="label">Gated Security</span>
+                                <span class="value" th:text="${property.gatedSecurity ? 'Yes' : 'No'}">No</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NoBroker Services -->
+                <div class="section-card">
+                    <h2>NoBroker Services</h2>
+                    <div class="services-grid">
+                        <div class="service-item">
+                            <i class="fas fa-truck"></i>
+                            <span>Packers and Movers</span>
+                        </div>
+                        <div class="service-item">
+                            <i class="fas fa-file-contract"></i>
+                            <span>Create Agreement</span>
+                        </div>
+                        <div class="service-item">
+                            <i class="fas fa-paint-roller"></i>
+                            <span>Painting</span>
+                        </div>
+                        <div class="service-item">
+                            <i class="fas fa-broom"></i>
+                            <span>Cleaning</span>
+                        </div>
+                        <div class="service-item">
+                            <i class="fas fa-tools"></i>
+                            <span>Home Repairs</span>
+                            <span class="new-badge">NEW</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="section-card">
+                    <h2>Description</h2>
+                    <div class="scores">
+                        <div class="score-item walkability">
+                            <i class="fas fa-walking"></i>
+                            <span>6.2</span>
+                        </div>
+                        <div class="score-item transit">
+                            <i class="fas fa-car"></i>
+                            <span>7.3</span>
+                        </div>
+                    </div>
+                    <p class="powered-by">Powered By: Smart Recommendation</p>
+
+                    <div class="description-text" th:utext="${property.description}">
+                        <p>studio appt...good location..very close to HSR N KORAMANGALA..</p>
+                        <p>This semi furnished apartment for rent is very close to Jakkasandra, HSR Layout 5th Sector. Hurry, rent it now. This 300 sqft. home is on the 3rd floor & comes with ample parking space for bike. This home faces the North direction.</p>
+                        <p>With premium amenities such as rainwater harvesting this home provides you with many added benefits. With park available in this home, you will always have something to do here.</p>
+                        <p>If you are looking for gifts, or just want to spoil yourself, Tibet Mall, Just Shopping Pvt. Ltd, and Momentous Gifting have a wide variety of things that you can choose from.</p>
+                    </div>
+                    <button class="btn-show-more">Show More <i class="fas fa-chevron-down"></i></button>
+                </div>
+
+                <!-- Amenities -->
+                <div class="section-card">
+                    <h2>Amenities</h2>
+                    <div class="amenities-grid">
+                        <div class="amenity-item" th:each="amenity : ${property.amenities}">
+                            <i class="fas fa-tree"></i>
+                            <span th:text="${amenity}">Park</span>
+                        </div>
+                        <div class="amenity-item">
+                            <i class="fas fa-tint"></i>
+                            <span>Rain water harvesting</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Neighbourhood -->
+                <div class="section-card neighbourhood">
+                    <h2>Neighbourhood</h2>
+                    <div class="location-input">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Your Location -</span>
+                        <input type="text" placeholder="Type in place to get direction">
+                        <button class="btn-directions">Get Directions</button>
+                    </div>
+
+                    <div class="neighbourhood-tabs">
+                        <button class="tab active">Transit</button>
+                        <button class="tab">Essentials</button>
+                        <button class="tab">Utility</button>
+                    </div>
+
+                    <div class="map-container">
+                        <div id="map"></div>
+                    </div>
+
+                    <div class="transit-list">
+                        <div class="transit-header">
+                            <h3><i class="fas fa-bus"></i> Bus Stations</h3>
+                            <i class="fas fa-chevron-up"></i>
+                        </div>
+                        <div class="transit-items">
+                            <div class="transit-item">
+                                <span>Silk Board</span>
+                                <span>2.6 km | 9 mins</span>
+                            </div>
+                            <div class="transit-item">
+                                <span>Rupena Agrahara</span>
+                                <span>5.7 km | 17 mins</span>
+                            </div>
+                            <div class="transit-item">
+                                <span>BDA Complex Koramangala</span>
+                                <span>2.4 km | 8 mins</span>
+                            </div>
+                            <div class="transit-item">
+                                <span>Madiwala Police Station</span>
+                                <span>2.8 km | 9 mins</span>
+                            </div>
+                            <div class="transit-item">
+                                <span>Mangammanapalya</span>
+                                <span>2.4 km | 9 mins</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Property Info and Similar Properties -->
+            <div class="right-column">
+                <!-- Property Quick Info -->
+                <div class="property-quick-info">
+                    <div class="info-row">
+                        <i class="fas fa-bed"></i>
+                        <div>
+                            <span class="value" th:text="${property.bedrooms} + ' Bedroom'">1 Bedroom</span>
+                            <span class="label">No. of Bedroom</span>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-home"></i>
+                        <div>
+                            <span class="value" th:text="${property.propertyType}">Apartment</span>
+                            <span class="label">Property Type</span>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <span class="value" th:text="${property.preferredTenant}">Anyone</span>
+                            <span class="label">Preferred Tenant</span>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-key"></i>
+                        <div>
+                            <span class="value" th:text="${property.possession}">Immediately</span>
+                            <span class="label">Possession</span>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-motorcycle"></i>
+                        <div>
+                            <span class="value" th:text="${property.parking}">Bike</span>
+                            <span class="label">Parking</span>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-building"></i>
+                        <div>
+                            <span class="value" th:text="${property.ageOfBuilding}">3-5 Years</span>
+                            <span class="label">Age of Building</span>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-door-open"></i>
+                        <div>
+                            <span class="value" th:text="${property.balcony}">NA</span>
+                            <span class="label">Balcony</span>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <i class="fas fa-calendar"></i>
+                        <div>
+                            <span class="value" th:text="${#temporals.format(property.postedOn, 'MMM dd, yyyy')}">Sep 19, 2025</span>
+                            <span class="label">Posted On</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Showing Info -->
+                <div class="showing-info">
+                    <i class="fas fa-clock"></i>
+                    <span>The owner will be showing this property at 03:00 PM Today!</span>
+                    <button class="btn-join-visit">Join Visit <i class="fas fa-arrow-right"></i></button>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn-contact">Contact</button>
+                    <button class="btn-schedule">
+                        <i class="fas fa-check-circle"></i> Verified Availability
+                        Schedule Visit
+                    </button>
+                </div>
+
+                <!-- Report -->
+                <div class="report-section">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>Report what was not correct in this property</span>
+                    <div class="report-buttons">
+                        <button>Listed by Broker</button>
+                        <button>Rented Out</button>
+                        <button>Wrong Info</button>
+                    </div>
+                </div>
+
+                <!-- Activity Stats -->
+                <div class="activity-stats">
+                    <h3>Activity On This Property</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <i class="fas fa-eye"></i>
+                            <span class="number" th:text="${property.uniqueViews}">1853</span>
+                            <span class="label">Unique Views</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-heart"></i>
+                            <span class="number" th:text="${property.shortlists}">136</span>
+                            <span class="label">Shortlists</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-phone"></i>
+                            <span class="number" th:text="${property.contacted}">97</span>
+                            <span class="label">Contacted</span>
+                        </div>
+                    </div>
+                    <p class="powered-by">Powered By : NBEstimate</p>
+                </div>
+
+                <!-- Rent Trend -->
+                <div class="rent-trend">
+                    <h3>Rent Trend in Bangalore</h3>
+                    <div class="trend-chart">
+                        <div class="chart-label">Average rent</div>
+                        <input type="range" min="10000" max="18000" value="13000" class="slider">
+                        <div class="chart-markers">
+                            <span>10k</span>
+                            <span>12k</span>
+                            <span class="active">13k</span>
+                            <span>16k</span>
+                            <span>18k</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Similar Properties -->
+                <div class="similar-properties">
+                    <h3>Similar Properties</h3>
+                    <div class="property-cards">
+                        <div class="property-card" th:each="similar : ${similarProperties}">
+                            <img th:src="${similar.imageUrls[0]}" src="/api/placeholder/200/150" alt="Property">
+                            <div class="card-content">
+                                <h4 th:text="${similar.title}">1 BHK Flat for Rent In Hsr Layout 5th S...</h4>
+                                <p class="card-location" th:text="${similar.location}">Standalone building, Jakkasandra, Near Apna Bakery</p>
+                                <span class="distance">Within a km</span>
+                                <div class="card-details">
+                                    <div>
+                                        <span class="label">Rent</span>
+                                        <span class="value">₹<span th:text="${similar.rent}">14000</span></span>
+                                    </div>
+                                    <div>
+                                        <span class="label">Area</span>
+                                        <span class="value"><span th:text="${similar.sqft}">600</span> Sqft</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-more-properties">More 1 BHK Properties for rent in Koramangala</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY"></script>
+<script th:src="@{/js/property-details.js}"></script>
+</body>
+</html>
