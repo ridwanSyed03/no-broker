@@ -436,7 +436,8 @@
 
             <!-- Property Cards -->
             <div th:each="property : ${properties}">
-                <div class="property-card">
+                <a th:href="@{'/residential-plot-details/' + ${property.id}}" class="property-card-link">
+                    <div class="property-card">
                     <div class="position-relative">
                         <!-- Carousel for property photos -->
                         <div th:id="'carousel-' + ${property.id}" class="carousel slide" data-bs-ride="carousel">
@@ -560,6 +561,7 @@
                         </button>
                     </div>
                 </div>
+                </a>
             </div>
 
             <!-- No Results Message -->

@@ -120,9 +120,9 @@ public class PropertyController {
 
     @GetMapping("/property/pg")
     public String getPgList(@ModelAttribute PgRequestDto pgRequestDto, Model model){
-//        List<Property> properties =  propertyService.fetchRentList();
-//        model.addAttribute("properties",properties);
-//        model.addAttribute("selectedFilters", pgRequestDto);
+        List<Property> properties =  propertyService.fetchPgList();
+        model.addAttribute("properties",properties);
+        model.addAttribute("selectedFilters", pgRequestDto);
         return "residential-pg-list";
     }
 

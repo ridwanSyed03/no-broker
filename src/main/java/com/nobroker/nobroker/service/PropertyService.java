@@ -23,4 +23,6 @@ public interface PropertyService {
     Property getResidentialDetailsById(Long propertyId);
 
     List<Property> fetchLandPlotList(LandPlotRequestDto landPlotRequestDto);
+
+    List<Property> fetchPgList();
 }

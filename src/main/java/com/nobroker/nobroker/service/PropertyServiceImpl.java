@@ -131,4 +131,9 @@ public class PropertyServiceImpl implements PropertyService{
                 boundaryWall
         );
     }
+
+    @Override
+    public List<Property> fetchPgList() {
+        return propertyRepository.findByPropertyCategoryAndPropertyAd("Residential", "PG/Hostel");
+    }
 }
