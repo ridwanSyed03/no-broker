@@ -16,10 +16,16 @@ public class ResidentialController {
     }
 
     @GetMapping("/residential-rent-details/{propertyId}")
-    public String getCommercialDetails(@PathVariable Long propertyId, Model model){
+    public String getResidentialRentDetails(@PathVariable Long propertyId, Model model){
         Property property = propertyService.getResidentialDetailsById(propertyId);
-        System.out.println(property);
         model.addAttribute("property",property);
         return "residential-rent-details";
+    }
+
+    @GetMapping("/residential-sale-details/{propertyId}")
+    public String getResidentialSaleDetails(@PathVariable Long propertyId, Model model){
+        Property property = propertyService.getResidentialDetailsById(propertyId);
+        model.addAttribute("property",property);
+        return "residential-sale-details";
     }
 }

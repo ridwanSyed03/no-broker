@@ -620,22 +620,38 @@
 
             <!-- Schedule Section -->
             <div class="form-section" id="schedule">
-                <h4 class="form-title">Schedule & Contact</h4>
+                <h4 class="form-title">Schedule</h4>
 
-                <!-- Contact Information -->
-                <div class="mb-3">
-                    <label class="form-label">Contact Name*</label>
-                    <input type="text" class="form-control" placeholder="Enter your name" th:field="*{contactName}" required>
+                <div class="mb-4">
+                    <label class="form-label">Availability</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" th:field="*{availabilityType}" id="everyday" value="EVERYDAY">
+                            <label for="everyday">Everyday (Mon-Sun)</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" th:field="*{availabilityType}" id="weekday" value="WEEKDAY">
+                            <label for="weekday">Weekday (Mon-Fri)</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" th:field="*{availabilityType}" id="weekend" value="WEEKEND">
+                            <label for="weekend">Weekend (Sat, Sun)</label>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">Contact Email*</label>
-                    <input type="email" class="form-control" placeholder="Enter your email" th:field="*{contactEmail}" required>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Contact Phone*</label>
-                    <input type="tel" class="form-control" placeholder="Enter your phone number" th:field="*{contactPhone}" required>
+                    <label class="form-label">Select Time Schedule</label>
+                    <div class="time-schedule">
+                        <div class="time-input">
+                            <label>Start time</label>
+                            <input type="time" class="form-control" th:field="*{startTime}">
+                        </div>
+                        <div class="time-input">
+                            <label>End time</label>
+                            <input type="time" class="form-control" th:field="*{endTime}">
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Final section - Back and Finish Posting buttons -->

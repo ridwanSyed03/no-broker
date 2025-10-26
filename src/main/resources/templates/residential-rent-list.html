@@ -580,7 +580,7 @@
                 <!-- Property Cards -->
                 <div th:each="property : ${properties}">
                     <!-- Anchor tag wrapping the entire property card -->
-                    <a th:href="'/residential-rent-details/' + ${property.id}" class="property-card-link">
+                    <a th:href="@{'/residential-rent-details/' + ${property.id}}" class="property-card-link">
                         <div class="property-card">
                             <div class="position-relative">
                                 <div th:id="'carousel-' + ${property.id}" class="carousel slide" data-bs-ride="carousel">

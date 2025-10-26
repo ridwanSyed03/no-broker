@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${property.title} + ' - NoBroker'">Property Details - NoBroker</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #00b98d;
+            --secondary-color: #ff385c;
+            --text-dark: #1a1a1a;
+            --text-light: #757575;
+            --border-color: #e5e5e5;
+            --bg-light: #f7f7f7;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--text-dark);
+            background: var(--bg-light);
+        }
+
+        /* Header Styles */
+        .navbar {
+            background: white;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            padding: 14px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 22px;
+            font-weight: 500;
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+
+        .logo svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .logo strong {
+            font-weight: 700;
+        }
+
+        .btn-primary-custom {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary-custom:hover {
+            background: #009974;
+            color: white;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+
+        .user-info:hover {
+            background: var(--bg-light);
+        }
+
+        .favorites-icon {
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: color 0.3s;
+        }
+
+        .favorites-icon:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Property Header Card */
+        .property-header {
+            background: white;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .property-header-card {
+            background: white;
+            padding: 24px;
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+
+        .property-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .property-location {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .property-stat {
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .property-stat h2 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .property-stat p {
+            font-size: 13px;
+            color: var(--text-light);
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .property-stat small {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .negotiable-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            display: block;
+            margin-top: 4px;
+        }
+
+        /* Section Cards */
+        .section-card {
+            background: white;
+            border-radius: 10px;
+            padding: 28px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        /* Image Gallery */
+        .gallery-main {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 420px;
+        }
+
+        .gallery-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 205px;
+            margin-bottom: 10px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .more-photos-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .more-photos-overlay:hover {
+            background: rgba(0,0,0,0.75);
+        }
+
+        /* Overview Items */
+        .overview-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .overview-item i {
+            font-size: 22px;
+            color: var(--text-light);
+            margin-top: 2px;
+            width: 24px;
+        }
+
+        .overview-label {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .overview-value {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .badge-furnish {
+            background: var(--primary-color);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        /* Services */
+        .service-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 20px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            height: 100%;
+        }
+
+        .service-item:hover {
+            border-color: var(--primary-color);
+            background: #f0fdf9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,185,141,0.1);
+        }
+
+        .service-item i {
+            font-size: 32px;
+            color: var(--primary-color);
+        }
+
+        .service-item span {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Amenities */
+        .amenity-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: #fafafa;
+            transition: all 0.3s;
+            margin-bottom: 16px;
+        }
+
+        .amenity-item:hover {
+            background: white;
+            border-color: var(--primary-color);
+        }
+
+        .amenity-item i {
+            font-size: 26px;
+            color: var(--primary-color);
+        }
+
+        /* Map */
+        .map-container {
+            height: 450px;
+            background: #e5e5e5;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* Info Row */
+        .info-row {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 12px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-row i {
+            font-size: 22px;
+            color: var(--text-light);
+            width: 26px;
+            margin-top: 2px;
+        }
+
+        .info-label {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Property Cards */
+        .property-card {
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+            margin-bottom: 18px;
+        }
+
+        .property-card:hover {
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+            transform: translateY(-2px);
+        }
+
+        .property-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .card-location {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 6px;
+        }
+
+        .distance-badge {
+            background: #fff5f5;
+            color: var(--secondary-color);
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .card-stat-label {
+            font-size: 11px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .card-stat-value {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .btn-more-properties {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: background 0.3s;
+        }
+
+        .btn-more-properties:hover {
+            background: #009974;
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="logo" href="#">
+            <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" fill="#FF385C"/>
+                <path d="M8 12L11 15L16 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>NO<strong>BROKER</strong></span>
+        </a>
+
+        <div class="d-flex align-items-center gap-3">
+            <button class="btn btn-primary-custom">Post Your Property</button>
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <span>Ridwan</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <i class="far fa-heart favorites-icon"></i>
+        </div>
+    </div>
+</nav>
+
+<!-- Property Header -->
+<div class="property-header">
+    <div class="container">
+        <div class="property-header-card">
+            <div class="row align-items-center">
+                <div class="col-lg-4">
+                    <h1 class="property-title" th:text="${property.title}">3 BHK Apartment For Sale In HSR Layout</h1>
+                    <p class="property-location">
+                        <span th:text="${property.location?.locality}">HSR Layout</span>,
+                        <span th:text="${property.location?.city}">Bangalore</span>
+                    </p>
+                </div>
+                <div class="col-lg-8">
+                    <div class="row">
+                        <div class="col-4">
+                            <div class="property-stat">
+                                <h2 th:if="${property.price != null}">
+                                    ₹<span th:text="${#numbers.formatDecimal(property.price / 10000000, 1, 'COMMA', 2, 'POINT')}">1.20</span> Cr
+                                    <small class="negotiable-badge" th:if="${property.priceNegotiable}">Negotiable</small>
+                                </h2>
+                                <h2 th:unless="${property.price != null}">Contact</h2>
+                                <p>Sale Price</p>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="property-stat">
+                                <h2 th:text="${property.carpetArea != null ? property.carpetArea : (property.builtUpArea != null ? property.builtUpArea : 'N/A')}">1,500</h2>
+                                <p>Sq.Ft</p>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="property-stat">
+                                <h2 th:if="${property.price != null && (property.carpetArea != null || property.builtUpArea != null)}">
+                                    ₹ <span th:text="${#numbers.formatDecimal(property.price / (property.carpetArea != null ? property.carpetArea : property.builtUpArea), 0, 'COMMA', 0, 'POINT')}">8,000</span>
+                                </h2>
+                                <h2 th:unless="${property.price != null && (property.carpetArea != null || property.builtUpArea != null)}">-</h2>
+                                <p>Per Sq.Ft</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="container py-4">
+    <div class="row g-4">
+        <!-- Left Column -->
+        <div class="col-lg-8">
+            <!-- Image Gallery -->
+            <div class="section-card mb-4">
+                <div class="row g-2">
+                    <div class="col-md-8">
+                        <div class="gallery-main">
+                            <img th:src="${property.photos != null && !property.photos.isEmpty() ? property.photos[0].imageUrl : ''}"
+                                 src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop"
+                                 alt="Main Property Image">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="gallery-item" th:if="${property.photos != null && property.photos.size() > 1}">
+                            <img th:src="${property.photos[1].imageUrl}"
+                                 src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=400&h=300&fit=crop"
+                                 alt="Property Image">
+                        </div>
+                        <div class="gallery-item" th:if="${property.photos != null && property.photos.size() > 2}">
+                            <img th:src="${property.photos[2].imageUrl}"
+                                 src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=300&fit=crop"
+                                 alt="More Images">
+                            <div class="more-photos-overlay" th:if="${property.photos.size() > 3}">
+                                +<span th:text="${property.photos.size() - 2}">5</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Overview -->
+            <div class="section-card mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="section-title mb-0">Overview</h2>
+                    <span class="text-muted small" th:if="${property.location?.landmark}" th:text="${property.location.landmark}">Near Metro</span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="overview-item">
+                            <i class="fas fa-couch"></i>
+                            <div>
+                                <div class="overview-label">Furnishing Status</div>
+                                <div class="overview-value" th:text="${property.furnishing != null ? property.furnishing : 'Not Specified'}">Semi-Furnished</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="overview-item">
+                            <i class="fas fa-compass"></i>
+                            <div>
+                                <div class="overview-label">Facing</div>
+                                <div class="overview-value" th:text="${property.facing != null ? property.facing : 'Not Specified'}">East</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" th:if="${property.residentialAmenities != null && property.residentialAmenities.waterSupply != null}">
+                        <div class="overview-item">
+                            <i class="fas fa-tint"></i>
+                            <div>
+                                <div class="overview-label">Water Supply</div>
+                                <div class="overview-value" th:text="${property.residentialAmenities.waterSupply}">Corporation + Borewell</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" th:if="${property.floorNumber != null || property.totalFloors != null}">
+                        <div class="overview-item">
+                            <i class="fas fa-layer-group"></i>
+                            <div>
+                                <div class="overview-label">Floor</div>
+                                <div class="overview-value">
+                                    <span th:text="${property.floorNumber != null ? property.floorNumber : '-'}">5</span>/<span th:text="${property.totalFloors != null ? property.totalFloors : '-'}">10</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" th:if="${property.residentialAmenities != null && property.residentialAmenities.bathrooms != null}">
+                        <div class="overview-item">
+                            <i class="fas fa-bath"></i>
+                            <div>
+                                <div class="overview-label">Bathrooms</div>
+                                <div class="overview-value" th:text="${property.residentialAmenities.bathrooms}">2</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" th:if="${property.residentialAmenities != null && property.residentialAmenities.balcony != null}">
+                        <div class="overview-item">
+                            <i class="fas fa-door-open"></i>
+                            <div>
+                                <div class="overview-label">Balconies</div>
+                                <div class="overview-value" th:text="${property.residentialAmenities.balcony}">2</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" th:if="${property.residentialAmenities != null && property.residentialAmenities.isPetAllowed != null}">
+                        <div class="overview-item">
+                            <i class="fas fa-paw"></i>
+                            <div>
+                                <div class="overview-label">Pet Allowed</div>
+                                <div class="overview-value" th:text="${property.residentialAmenities.isPetAllowed ? 'Yes' : 'No'}">Yes</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" th:if="${property.residentialAmenities != null && property.residentialAmenities.isGatedSecurity != null}">
+                        <div class="overview-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <div class="overview-label">Gated Security</div>
+                                <div class="overview-value" th:text="${property.residentialAmenities.isGatedSecurity ? 'Yes' : 'No'}">Yes</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NoBroker Services -->
+            <div class="section-card mb-4">
+                <h2 class="section-title">NoBroker Services</h2>
+                <div class="row g-3">
+                    <div class="col-6 col-md-4 col-lg">
+                        <div class="service-item">
+                            <i class="fas fa-money-check-alt"></i>
+                            <span>Home Loan</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg">
+                        <div class="service-item">
+                            <i class="fas fa-file-contract"></i>
+                            <span>Legal Services</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg">
+                        <div class="service-item">
+                            <i class="fas fa-paint-roller"></i>
+                            <span>Painting</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg">
+                        <div class="service-item">
+                            <i class="fas fa-tools"></i>
+                            <span>Home Inspection</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg">
+                        <div class="service-item">
+                            <i class="fas fa-truck"></i>
+                            <span>Packers & Movers</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="section-card mb-4">
+                <h2 class="section-title">Description</h2>
+                <div class="description-text">
+                    <p th:utext="${property.description != null ? property.description : 'No description available.'}">
+                        This spacious 3 BHK apartment for sale is located in the prime locality of HSR Layout.
+                        The property features modern amenities and excellent connectivity. This home is perfect for families
+                        looking for a comfortable living space in one of Bangalore's most sought-after neighborhoods.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Amenities -->
+            <div class="section-card mb-4" th:if="${property.residentialAmenities != null}">
+                <h2 class="section-title">Amenities</h2>
+                <div class="row">
+                    <div class="col-md-4" th:if="${property.residentialAmenities.isPark != null && property.residentialAmenities.isPark}">
+                        <div class="amenity-item">
+                            <i class="fas fa-tree"></i>
+                            <span>Park</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4" th:if="${property.residentialAmenities.isRainWaterHarvesting != null && property.residentialAmenities.isRainWaterHarvesting}">
+                        <div class="amenity-item">
+                            <i class="fas fa-tint"></i>
+                            <span>Rain Water Harvesting</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4" th:if="${property.residentialAmenities.isGymAvailable != null && property.residentialAmenities.isGymAvailable}">
+                        <div class="amenity-item">
+                            <i class="fas fa-dumbbell"></i>
+                            <span>Gym</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4" th:if="${property.residentialAmenities.isSwimmingPool != null && property.residentialAmenities.isSwimmingPool}">
+                        <div class="amenity-item">
+                            <i class="fas fa-swimming-pool"></i>
+                            <span>Swimming Pool</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4" th:if="${property.residentialAmenities.isLift != null && property.residentialAmenities.isLift}">
+                        <div class="amenity-item">
+                            <i class="fas fa-elevator"></i>
+                            <span>Lift</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4" th:if="${property.residentialAmenities.isPowerBackup != null && property.residentialAmenities.isPowerBackup}">
+                        <div class="amenity-item">
+                            <i class="fas fa-bolt"></i>
+                            <span>Power Backup</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4" th:if="${property.residentialAmenities.isChildrenPlayArea != null && property.residentialAmenities.isChildrenPlayArea}">
+                        <div class="amenity-item">
+                            <i class="fas fa-child"></i>
+                            <span>Children's Play Area</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4" th:if="${property.residentialAmenities.isClubHouse != null && property.residentialAmenities.isClubHouse}">
+                        <div class="amenity-item">
+                            <i class="fas fa-building"></i>
+                            <span>Club House</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4" th:if="${property.residentialAmenities.isInterCom != null && property.residentialAmenities.isInterCom}">
+                        <div class="amenity-item">
+                            <i class="fas fa-phone"></i>
+                            <span>Intercom</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4" th:if="${property.residentialAmenities.isVisitorParking != null && property.residentialAmenities.isVisitorParking}">
+                        <div class="amenity-item">
+                            <i class="fas fa-parking"></i>
+                            <span>Visitor Parking</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4" th:if="${property.residentialAmenities.isServentRoom != null && property.residentialAmenities.isServentRoom}">
+                        <div class="amenity-item">
+                            <i class="fas fa-door-closed"></i>
+                            <span>Servant Room</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4" th:if="${property.residentialAmenities.isFireSafety != null && property.residentialAmenities.isFireSafety}">
+                        <div class="amenity-item">
+                            <i class="fas fa-fire-extinguisher"></i>
+                            <span>Fire Safety</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4" th:if="${property.residentialAmenities.isSewageTreatmentPlant != null && property.residentialAmenities.isSewageTreatmentPlant}">
+                        <div class="amenity-item">
+                            <i class="fas fa-recycle"></i>
+                            <span>Sewage Treatment</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4" th:if="${property.residentialAmenities.isGasPipeLine != null && property.residentialAmenities.isGasPipeLine}">
+                        <div class="amenity-item">
+                            <i class="fas fa-fire"></i>
+                            <span>Gas Pipeline</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4" th:if="${property.residentialAmenities.isShoppingCentre != null && property.residentialAmenities.isShoppingCentre}">
+                        <div class="amenity-item">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Shopping Centre</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4" th:if="${property.residentialAmenities.isInternetService != null && property.residentialAmenities.isInternetService}">
+                        <div class="amenity-item">
+                            <i class="fas fa-wifi"></i>
+                            <span>Internet Service</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4" th:if="${property.residentialAmenities.isHouseKeeping != null && property.residentialAmenities.isHouseKeeping}">
+                        <div class="amenity-item">
+                            <i class="fas fa-broom"></i>
+                            <span>House Keeping</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Neighbourhood Map -->
+            <div class="section-card mb-4">
+                <h2 class="section-title">Neighbourhood</h2>
+                <div class="map-container">
+                    <div id="map" style="height: 100%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="col-lg-4">
+            <!-- Property Quick Info -->
+            <div class="section-card mb-4">
+                <div class="info-row">
+                    <i class="fas fa-bed"></i>
+                    <div>
+                        <div class="info-value" th:text="${property.bhkType != null ? property.bhkType : 'N/A'}">3 BHK</div>
+                        <div class="info-label">Configuration</div>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <i class="fas fa-home"></i>
+                    <div>
+                        <div class="info-value" th:text="${property.apartmentType != null ? property.apartmentType : 'N/A'}">Apartment</div>
+                        <div class="info-label">Property Type</div>
+                    </div>
+                </div>
+                <div class="info-row" th:if="${property.ownershipType != null}">
+                    <i class="fas fa-user-tie"></i>
+                    <div>
+                        <div class="info-value" th:text="${property.ownershipType}">Freehold</div>
+                        <div class="info-label">Ownership Type</div>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <i class="fas fa-building"></i>
+                    <div>
+                        <div class="info-value" th:text="${property.propertyAge != null ? property.propertyAge : 'Not Specified'}">5-10 Years</div>
+                        <div class="info-label">Age of Building</div>
+                    </div>
+                </div>
+                <div class="info-row" th:if="${property.residentialAmenities != null && property.residentialAmenities.balcony != null}">
+                    <i class="fas fa-door-open"></i>
+                    <div>
+                        <div class="info-value" th:text="${property.residentialAmenities.balcony}">2</div>
+                        <div class="info-label">Balcony</div>
+                    </div>
+                </div>
+                <div class="info-row" th:unless="${property.residentialAmenities != null && property.residentialAmenities.balcony != null}">
+                    <i class="fas fa-door-open"></i>
+                    <div>
+                        <div class="info-value" th:text="${property.balconies != null ? property.balconies : 'NA'}">NA</div>
+                        <div class="info-label">Balcony</div>
+                    </div>
+                </div>
+                <div class="info-row" th:if="${property.availableFrom != null}">
+                    <i class="fas fa-key"></i>
+                    <div>
+                        <div class="info-value" th:text="${#temporals.format(property.availableFrom, 'MMM dd, yyyy')}">Ready to Move</div>
+                        <div class="info-label">Available From</div>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <i class="fas fa-calendar"></i>
+                    <div>
+                        <div class="info-value" th:text="${property.createdAt != null ? #temporals.format(property.createdAt, 'MMM dd, yyyy') : 'N/A'}">Oct 15, 2025</div>
+                        <div class="info-label">Posted On</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Similar Properties -->
+            <div class="section-card">
+                <h3 class="section-title">Similar Properties</h3>
+
+                <div class="property-card" th:each="similar : ${similarProperties}">
+                    <img th:src="${similar.photos != null && !similar.photos.isEmpty() ? similar.photos[0].imageUrl : ''}"
+                         src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=300&fit=crop"
+                         alt="Property">
+                    <div class="p-3">
+                        <h4 class="card-title" th:text="${similar.title != null ? similar.title : 'Property for Sale'}">3 BHK Apartment For Sale</h4>
+                        <p class="card-location">
+                            <span th:text="${similar.location?.locality != null ? similar.location.locality : ''}">HSR Layout</span><span th:if="${similar.location?.locality != null && similar.location?.city != null}">, </span>
+                            <span th:text="${similar.location?.city != null ? similar.location.city : ''}">Bangalore</span>
+                        </p>
+                        <span class="distance-badge">Within 2 km</span>
+                        <div class="d-flex justify-content-between pt-2 border-top">
+                            <div>
+                                <div class="card-stat-label">Price</div>
+                                <div class="card-stat-value" th:if="${similar.price != null}">₹<span th:text="${#numbers.formatDecimal(similar.price / 10000000, 1, 'COMMA', 2, 'POINT')}">1.50</span> Cr</div>
+                                <div class="card-stat-value" th:unless="${similar.price != null}">Contact</div>
+                            </div>
+                            <div>
+                                <div class="card-stat-label">Area</div>
+                                <div class="card-stat-value"><span th:text="${similar.carpetArea != null ? similar.carpetArea : (similar.builtUpArea != null ? similar.builtUpArea : 'N/A')}">1,600</span> <span th:if="${similar.carpetArea != null || similar.builtUpArea != null}">Sqft</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-more-properties mt-3">
+                    More <span th:text="${property.bhkType != null ? property.bhkType : ''}">3 BHK</span> Properties for sale in <span th:text="${property.location?.locality != null ? property.location.locality : 'this area'}">HSR Layout</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY"></script>
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    // Initialize map
+    function initMap() {
+        var lat = /*[[${property.location?.latitude}]]*/ 12.9116;
+        var lng = /*[[${property.location?.longitude}]]*/ 77.6446;
+
+        var location = { lat: lat, lng: lng };
+
+        var map = new google.maps.Map(document.getElementById('map'), {
+            zoom: 15,
+            center: location,
+            styles: [
+                {
+                    featureType: 'poi',
+                    elementType: 'labels',
+                    stylers: [{ visibility: 'off' }]
+                }
+            ]
+        });
+
+        var marker = new google.maps.Marker({
+            position: location,
+            map: map,
+            title: 'Property Location',
+            animation: google.maps.Animation.DROP
+        });
+
+        var locality = /*[[${property.location?.locality}]]*/ 'Property Location';
+        var infoWindow = new google.maps.InfoWindow({
+            content: '<div style="padding: 10px;"><h3>Property Location</h3><p>' + locality + '</p></div>'
+        });
+
+        marker.addListener('click', function() {
+            infoWindow.open(map, marker);
+        });
+    }
+
+    // Initialize when page loads
+    if (typeof google !== 'undefined') {
+        initMap();
+    }
+
+    // Favorite functionality
+    document.querySelector('.favorites-icon')?.addEventListener('click', function() {
+        this.classList.toggle('fas');
+        this.classList.toggle('far');
+        if (this.classList.contains('fas')) {
+            this.style.color = 'var(--secondary-color)';
+        } else {
+            this.style.color = 'var(--text-light)';
+        }
+    });
+
+    // Property card click handlers
+    document.querySelectorAll('.property-card').forEach(card => {
+        card.addEventListener('click', function() {
+            // Navigate to property details
+            console.log('Property card clicked');
+        });
+    });
+    /*]]>*/
+</script>
+</body>
+</html>

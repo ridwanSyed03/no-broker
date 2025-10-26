@@ -545,7 +545,6 @@
                             <div>
                                 <div class="overview-label">Furnishing Status</div>
                                 <div class="overview-value" th:text="${property.furnishing}">Semi-Furnished</div>
-                                <span class="badge-furnish">Furnish Now</span>
                             </div>
                         </div>
                     </div>
@@ -657,15 +656,6 @@
             <!-- Description -->
             <div class="section-card mb-4">
                 <h2 class="section-title">Description</h2>
-                <div class="d-flex gap-3 mb-3">
-                        <span class="score-badge score-walkability">
-                            <i class="fas fa-walking"></i> 6.2
-                        </span>
-                    <span class="score-badge score-transit">
-                            <i class="fas fa-car"></i> 7.3
-                        </span>
-                </div>
-                <p class="text-muted small mb-3">Powered By: Smart Recommendation</p>
                 <div class="description-text">
                     <p th:utext="${property.description}">
                         This semi furnished apartment for rent is very close to Jakkasandra, HSR Layout 5th Sector.
@@ -750,20 +740,6 @@
                     <div>
                         <div class="info-value" th:text="${property.preferredTenant}">Anyone</div>
                         <div class="info-label">Preferred Tenant</div>
-                    </div>
-                </div>
-                <div class="info-row">
-                    <i class="fas fa-key"></i>
-                    <div>
-                        <div class="info-value" th:text="${property.availabilityStatus}">Immediately</div>
-                        <div class="info-label">Possession</div>
-                    </div>
-                </div>
-                <div class="info-row">
-                    <i class="fas fa-motorcycle"></i>
-                    <div>
-                        <div class="info-value" th:text="${property.parkingType}">Bike</div>
-                        <div class="info-label">Parking</div>
                     </div>
                 </div>
                 <div class="info-row">
