@@ -64,7 +64,7 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
       AND (:maxRent IS NULL OR p.price <= :maxRent)
       AND (:minArea IS NULL OR p.plotArea >= :minArea)
       AND (:maxArea IS NULL OR p.plotArea <= :maxArea)
-      AND (:checkPhoto = '0' OR p.photos IS EMPTY)
+      AND (:checkPhoto = '0' OR p.photos IS NOT EMPTY)
       AND (:boundary = '0' OR p.boundaryWall = 'Yes')
 """)
     List<Property> fetchLandPlotList(
