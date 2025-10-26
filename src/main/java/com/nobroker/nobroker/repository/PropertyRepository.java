@@ -10,7 +10,7 @@ import java.util.List;
 public interface PropertyRepository extends JpaRepository<Property, Long> {
 
 //    AND (:locations IS NULL OR l.locality IN :locations)
-    @Query("SELECT p FROM Property p join p.location l where p.propertyAd = 'Rent'" +
+    @Query("SELECT p FROM Property p join p.location l where p.propertyAd = :type " +
             "AND p.propertyCategory = 'Residential' " +
             "AND p.expectedRent >= :minRent AND p.expectedRent <= :maxRent " +
             "AND (:bhkTypes IS NULL OR p.bhkType IN :bhkTypes) " +
@@ -20,7 +20,7 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
             "AND (:parking IS NULL OR (:parking = FALSE OR (p.parkingType IS NOT NULL AND p.parkingType != ''))) " +
             "AND (:leaseTypes IS NULL or p.preferredTenant IN :leaseTypes) " +
             "AND (:locations IS NULL OR LOWER(l.locality) IN :locations)")
-    List<Property> fetchRentList(
+    List<Property> fetchResidentialList(
             @Param("city") String city,
             @Param("locations") List<String> locations,
             @Param("bhkTypes") List<String> bhkTypes,
@@ -29,7 +29,8 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
             @Param("leaseTypes") List<String> leaseTypes,
             @Param("buildingTypes") List<String> buildingTypes,
             @Param("furnishings") List<String> furnishings,
-            @Param("parking") Boolean parking
+            @Param("parking") Boolean parking,
+            @Param("type") String type
     );
 
     List<Property> findByPropertyCategoryAndPropertyAd(String propertyCategory, String propertyAd);

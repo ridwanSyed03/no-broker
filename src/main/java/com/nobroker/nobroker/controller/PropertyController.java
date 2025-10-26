@@ -102,16 +102,18 @@ public class PropertyController {
 
     @GetMapping("/property/rent")
     public String getRentList(@ModelAttribute ResidentialRequestDto residentialRequestDto, Model model){
-        List<Property> properties =  propertyService.fetchRentList(residentialRequestDto);
+        List<Property> properties =  propertyService.fetchResidentialList(residentialRequestDto, "Rent");
         model.addAttribute("properties",properties);
         model.addAttribute("filters",residentialRequestDto);
         return "residential-rent-list";
     }
 
     @GetMapping("/property/sale")
-    public String getSaleList(Model model){
-//        List<Property> properties =  propertyService.fetchRentList(residentialRequestDto);
-//        model.addAttribute("properties",properties);
+    public String getSaleList(@ModelAttribute ResidentialRequestDto residentialRequestDto, Model model){
+        List<Property> properties =  propertyService.fetchResidentialList(residentialRequestDto,"Resale");
+        model.addAttribute("properties",properties);
+        model.addAttribute("filters",residentialRequestDto);
+
         return "residential-sale-list";
     }
 
