@@ -1,6 +1,7 @@
 package com.nobroker.nobroker.service;
 
 import com.nobroker.nobroker.dto.CommercialRequestDto;
+import com.nobroker.nobroker.dto.LandPlotRequestDto;
 import com.nobroker.nobroker.dto.ResidentialRequestDto;
 import com.nobroker.nobroker.entity.Property;
 import com.nobroker.nobroker.repository.PropertyRepository;
@@ -24,14 +25,23 @@ public class PropertyServiceImpl implements PropertyService{
 
     @Override
     public List<Property> fetchCommercialList(CommercialRequestDto commercialRequestDto, String propertyAd) {
+        List<String> locations = commercialRequestDto.getLocation();
+
         if (commercialRequestDto.getFurnishing() != null && commercialRequestDto.getFurnishing().isEmpty()) {
             commercialRequestDto.setFurnishing(null);
         }
         if (commercialRequestDto.getParking() != null && commercialRequestDto.getParking().isEmpty()) {
             commercialRequestDto.setParking(null);
         }
-        if (commercialRequestDto.getLocation() != null && commercialRequestDto.getLocation().isEmpty()) {
+        if (locations != null && locations.isEmpty()) {
             commercialRequestDto.setLocation(null);
+        } else if (locations != null) {
+            commercialRequestDto.setLocation(
+                    locations.stream()
+                            .filter(loc -> loc != null)
+                            .map(String::toLowerCase)
+                            .collect(Collectors.toList())
+            );
         }
         return propertyRepository.fetchCommercialRentList(
                 commercialRequestDto.getCity(),
@@ -76,5 +86,39 @@ public class PropertyServiceImpl implements PropertyService{
     @Override
     public List<Property> fetchSaleList() {
         return propertyRepository.findAll();
+    }
+
+    @Override
+    public List<Property> fetchLandPlotList(LandPlotRequestDto landPlotRequestDto) {
+        List<String> locations = landPlotRequestDto.getLocation();
+        if (locations != null && locations.isEmpty()) {
+            landPlotRequestDto.setLocation(null);
+        } else if (locations != null) {
+            landPlotRequestDto.setLocation(
+                    locations.stream()
+                            .filter(loc -> loc != null)
+                            .map(String::toLowerCase)
+                            .collect(Collectors.toList())
+            );
+        }
+
+        String checkPhoto = "0";
+        String boundaryWall = "0";
+        if (landPlotRequestDto.getShownOnly() != null && landPlotRequestDto.getShownOnly().contains("With Photos")) {
+            checkPhoto = "1";
+        }
+        if (landPlotRequestDto.getShownOnly() != null && landPlotRequestDto.getShownOnly().contains("Having Boundary Wall")) {
+            boundaryWall = "1";
+        }
+
+        return propertyRepository.fetchLandPlotList(
+                landPlotRequestDto.getLocation(),
+                landPlotRequestDto.getMinRent(),
+                landPlotRequestDto.getMaxRent(),
+                landPlotRequestDto.getMinArea(),
+                landPlotRequestDto.getMaxArea(),
+                checkPhoto,
+                boundaryWall
+        );
     }
 }

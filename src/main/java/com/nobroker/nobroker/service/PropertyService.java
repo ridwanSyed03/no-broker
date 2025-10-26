@@ -1,6 +1,7 @@
 package com.nobroker.nobroker.service;
 
 import com.nobroker.nobroker.dto.CommercialRequestDto;
+import com.nobroker.nobroker.dto.LandPlotRequestDto;
 import com.nobroker.nobroker.dto.ResidentialRequestDto;
 import com.nobroker.nobroker.entity.Property;
 
@@ -16,4 +17,6 @@ public interface PropertyService {
     List<Property> fetchResidentialList(ResidentialRequestDto residentialRequestDto, String rent);
 
     List<Property> fetchSaleList();
+
+    List<Property> fetchLandPlotList(LandPlotRequestDto landPlotRequestDto);
 }

@@ -53,4 +53,26 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
             @Param("parking") List<String> parking,
             @Param("locations") List<String> location,
             @Param("property") String propertyAd);
+
+    @Query("""
+    SELECT p
+    FROM Property p
+    JOIN p.location l
+    WHERE p.propertyCategory = 'Land/Plot'
+      AND (:locations IS NULL OR LOWER(l.locality) IN :locations)
+      AND (:minRent IS NULL OR p.price >= :minRent)
+      AND (:maxRent IS NULL OR p.price <= :maxRent)
+      AND (:minArea IS NULL OR p.plotArea >= :minArea)
+      AND (:maxArea IS NULL OR p.plotArea <= :maxArea)
+      AND (:checkPhoto = '0' OR p.photos IS EMPTY)
+      AND (:boundary = '0' OR p.boundaryWall = 'Yes')
+""")
+    List<Property> fetchLandPlotList(
+            @Param("locations") List<String> location,
+            @Param("minRent") Integer minRent,
+            @Param("maxRent") Integer maxRent,
+            @Param("minArea") Integer minArea,
+            @Param("maxArea") Integer maxArea,
+            @Param("checkPhoto") String checkPhoto,
+            @Param("boundary") String shownOnly);
 }

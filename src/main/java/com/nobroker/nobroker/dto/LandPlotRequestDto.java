@@ -19,6 +19,6 @@ public class LandPlotRequestDto {
     private List<String> shownOnly = new ArrayList<>();
     private List<String> amenities = new ArrayList<>();
 
-    private String location;
+    private List<String> location;
     private String city;
 }
