@@ -133,7 +133,7 @@ public class PropertyController {
 
     @GetMapping("/property/commercial/rent")
     public String getCommercialRentList(@ModelAttribute CommercialRequestDto commercialRequestDto, Model model){
-        List<Property> properties =  propertyService.fetchCommercialList("Commercial", "Rent");
+        List<Property> properties =  propertyService.fetchCommercialRentList(commercialRequestDto, "Rent");
         model.addAttribute("properties",properties);
         model.addAttribute("selectedFilters", commercialRequestDto);
         return "commercial-rent-list";

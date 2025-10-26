@@ -1,9 +1,6 @@
 package com.nobroker.nobroker.repository;
 
 import com.nobroker.nobroker.entity.Property;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -22,7 +19,7 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
             "AND (:city IS NULL OR LOWER(l.city) = LOWER(:city)) " +
             "AND (:parking IS NULL OR (:parking = FALSE OR (p.parkingType IS NOT NULL AND p.parkingType != ''))) " +
             "AND (:leaseTypes IS NULL or p.preferredTenant IN :leaseTypes) " +
-            "AND (:locations IS NULL OR l.locality IN :locations)")
+            "AND (:locations IS NULL OR LOWER(l.locality) IN :locations)")
     List<Property> fetchRentList(
             @Param("city") String city,
             @Param("locations") List<String> locations,
@@ -35,5 +32,23 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
             @Param("parking") Boolean parking
     );
 
- List<Property> findByPropertyCategoryAndPropertyAd(String propertyCategory, String propertyAd);
+    List<Property> findByPropertyCategoryAndPropertyAd(String propertyCategory, String propertyAd);
+
+    @Query("SELECT p FROM Property p join p.location l join p.commercialAmenities a where p.propertyAd = 'Rent'" +
+            "AND p.propertyCategory = 'Commercial' " +
+            "AND (:city IS NULL OR LOWER(l.city) = LOWER(:city)) " +
+            "AND p.expectedRent >= :minRent AND p.expectedRent <= :maxRent " +
+            "AND p.builtUpArea >= :minArea AND p.builtUpArea <= :maxArea " +
+            "AND (:furnishings IS NULL OR p.furnishing IN :furnishings) " +
+            "AND (:parking IS NULL OR a.parking IN :parking) " +
+            "AND (:locations IS NULL OR LOWER(l.locality) IN :locations)")
+    List<Property> fetchCommercialRentList(
+            @Param("city") String city,
+            @Param("minRent") Integer minRent,
+            @Param("maxRent") Integer maxRent,
+            @Param("minArea") Integer minArea,
+            @Param("maxArea") Integer maxArea,
+            @Param("furnishings") List<String> furnishing,
+            @Param("parking") List<String> parking,
+            @Param("locations") List<String> location);
 }

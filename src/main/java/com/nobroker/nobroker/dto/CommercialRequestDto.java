@@ -18,6 +18,6 @@ public class CommercialRequestDto {
     private Integer maxArea;
     private List<String> furnishing = new ArrayList<>();
     private List<String> parking = new ArrayList<>();
-    private String location;
-    private String city;
+    private List<String> location;
+    private String city = "Bangalore";
 }
