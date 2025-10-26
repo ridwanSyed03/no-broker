@@ -47,16 +47,19 @@ public class PropertyServiceImpl implements PropertyService{
     }
 
     @Override
-    public List<Property> fetchRentList(ResidentialRequestDto residentialRequestDto) {
-        if (residentialRequestDto.getLocation() != null && residentialRequestDto.getLocation().isEmpty()) {
+    public List<Property> fetchResidentialList(ResidentialRequestDto residentialRequestDto, String type) {
+        List<String> locations = residentialRequestDto.getLocation();
+        if (locations != null && locations.isEmpty()) {
             residentialRequestDto.setLocation(null);
-        }else {
-            residentialRequestDto.getLocation().stream().map(String::toLowerCase).collect(Collectors.toList());
+        } else if (locations != null) {
+            residentialRequestDto.setLocation(
+                    locations.stream()
+                            .filter(loc -> loc != null)
+                            .map(String::toLowerCase)
+                            .collect(Collectors.toList())
+            );
         }
-        if (residentialRequestDto.getFurnishing() != null && residentialRequestDto.getFurnishing().isEmpty()) {
-            residentialRequestDto.setFurnishing(null);
-        }
-        return propertyRepository.fetchRentList(
+        return propertyRepository.fetchResidentialList(
                 residentialRequestDto.getCity(),
                 residentialRequestDto.getLocation(),
                 residentialRequestDto.getBhkTypes(),
@@ -65,7 +68,13 @@ public class PropertyServiceImpl implements PropertyService{
                 residentialRequestDto.getLeaseType(),
                 residentialRequestDto.getBuildingType(),
                 residentialRequestDto.getFurnishing(),
-                residentialRequestDto.getParking()
+                residentialRequestDto.getParking(),
+                type
         );
+    }
+
+    @Override
+    public List<Property> fetchSaleList() {
+        return propertyRepository.findAll();
     }
 }
