@@ -77,4 +77,14 @@ public class PropertyServiceImpl implements PropertyService{
     public List<Property> fetchSaleList() {
         return propertyRepository.findAll();
     }
+
+    @Override
+    public Property getCommercialDetailsById(Long propertyId) {
+        return propertyRepository.findById(propertyId).orElse(null);
+    }
+
+    @Override
+    public Property getResidentialDetailsById(Long propertyId) {
+        return propertyRepository.findById(propertyId).orElse(null);
+    }
 }

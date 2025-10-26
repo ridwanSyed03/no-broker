@@ -1020,25 +1020,16 @@
             </div>
 
             <nav class="header-nav">
-                <button class="btn-secondary">
-                    <i class="fas fa-file-invoice"></i> Pay Rent
-                </button>
                 <button class="btn-primary">
-                    <span class="new-badge">New</span>
                     Post Your Property
                 </button>
                 <div class="user-menu">
-                    <span class="notification-badge">N</span>
                     <div class="user-info">
                         <i class="fas fa-user-circle"></i>
                         <span>Ridwan</span>
                         <i class="fas fa-chevron-down"></i>
                     </div>
                     <i class="far fa-heart favorites"></i>
-                    <i class="far fa-bell notifications"></i>
-                    <button class="menu-toggle">
-                        <i class="fas fa-bars"></i> Menu
-                    </button>
                 </div>
             </nav>
         </div>
@@ -1049,10 +1040,6 @@
 <div class="property-header">
     <div class="container">
         <div class="property-header-card">
-            <div class="property-icon">
-                <i class="fas fa-home"></i>
-                <span>Rent</span>
-            </div>
             <div class="property-info">
                 <h1 th:text="${property.title}">1 BHK Flat In Utsav For Rent In Jakkasandra</h1>
                 <p class="location" th:text="${property.area}">jaksandra</p>
@@ -1071,21 +1058,7 @@
                 <h2>₹ <span th:text="${#numbers.formatInteger(property.deposit, 0, 'COMMA')}">50,000</span></h2>
                 <p>Deposit</p>
             </div>
-            <div class="apply-loan">
-                <button class="btn-apply-loan">Apply Loan</button>
-            </div>
         </div>
-    </div>
-</div>
-
-<!-- Breadcrumb -->
-<div class="breadcrumb">
-    <div class="container">
-        <a href="#">Home</a> /
-        <a href="#">Flats for Rent in Bangalore</a> /
-        <a href="#">Flats for Rent in Koramangala</a> /
-        <a href="#">1 bhk Flat for Rent in Koramangala</a> /
-        <span>Property Details</span>
     </div>
 </div>
 
@@ -1097,22 +1070,9 @@
             <div class="left-column">
                 <!-- Image Gallery -->
                 <div class="image-gallery">
-                    <div class="gallery-controls">
-                        <button class="btn-gallery">
-                            <i class="fas fa-camera"></i> Photos
-                        </button>
-                        <button class="btn-gallery">
-                            <i class="fas fa-map-marker-alt"></i> Location
-                        </button>
-                        <button class="btn-shortlist">
-                            <i class="far fa-heart"></i> Shortlist
-                        </button>
-                    </div>
-
                     <div class="gallery-grid">
                         <div class="gallery-main">
                             <img th:src="${property.imageUrls[0]}" src="/api/placeholder/576/400" alt="Kitchen">
-                            <span class="live-badge">LIVE</span>
                         </div>
                         <div class="gallery-item">
                             <img th:src="${property.imageUrls[1]}" src="/api/placeholder/280/195" alt="Room">
@@ -1269,50 +1229,9 @@
                 <!-- Neighbourhood -->
                 <div class="section-card neighbourhood">
                     <h2>Neighbourhood</h2>
-                    <div class="location-input">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>Your Location -</span>
-                        <input type="text" placeholder="Type in place to get direction">
-                        <button class="btn-directions">Get Directions</button>
-                    </div>
-
-                    <div class="neighbourhood-tabs">
-                        <button class="tab active">Transit</button>
-                        <button class="tab">Essentials</button>
-                        <button class="tab">Utility</button>
-                    </div>
 
                     <div class="map-container">
                         <div id="map"></div>
-                    </div>
-
-                    <div class="transit-list">
-                        <div class="transit-header">
-                            <h3><i class="fas fa-bus"></i> Bus Stations</h3>
-                            <i class="fas fa-chevron-up"></i>
-                        </div>
-                        <div class="transit-items">
-                            <div class="transit-item">
-                                <span>Silk Board</span>
-                                <span>2.6 km | 9 mins</span>
-                            </div>
-                            <div class="transit-item">
-                                <span>Rupena Agrahara</span>
-                                <span>5.7 km | 17 mins</span>
-                            </div>
-                            <div class="transit-item">
-                                <span>BDA Complex Koramangala</span>
-                                <span>2.4 km | 8 mins</span>
-                            </div>
-                            <div class="transit-item">
-                                <span>Madiwala Police Station</span>
-                                <span>2.8 km | 9 mins</span>
-                            </div>
-                            <div class="transit-item">
-                                <span>Mangammanapalya</span>
-                                <span>2.4 km | 9 mins</span>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -1375,72 +1294,6 @@
                         <div>
                             <span class="value" th:text="${#temporals.format(property.postedOn, 'MMM dd, yyyy')}">Sep 19, 2025</span>
                             <span class="label">Posted On</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Showing Info -->
-                <div class="showing-info">
-                    <i class="fas fa-clock"></i>
-                    <span>The owner will be showing this property at 03:00 PM Today!</span>
-                    <button class="btn-join-visit">Join Visit <i class="fas fa-arrow-right"></i></button>
-                </div>
-
-                <!-- Action Buttons -->
-                <div class="action-buttons">
-                    <button class="btn-contact">Contact</button>
-                    <button class="btn-schedule">
-                        <i class="fas fa-check-circle"></i> Verified Availability
-                        Schedule Visit
-                    </button>
-                </div>
-
-                <!-- Report -->
-                <div class="report-section">
-                    <i class="fas fa-exclamation-circle"></i>
-                    <span>Report what was not correct in this property</span>
-                    <div class="report-buttons">
-                        <button>Listed by Broker</button>
-                        <button>Rented Out</button>
-                        <button>Wrong Info</button>
-                    </div>
-                </div>
-
-                <!-- Activity Stats -->
-                <div class="activity-stats">
-                    <h3>Activity On This Property</h3>
-                    <div class="stats-grid">
-                        <div class="stat-item">
-                            <i class="fas fa-eye"></i>
-                            <span class="number" th:text="${property.uniqueViews}">1853</span>
-                            <span class="label">Unique Views</span>
-                        </div>
-                        <div class="stat-item">
-                            <i class="fas fa-heart"></i>
-                            <span class="number" th:text="${property.shortlists}">136</span>
-                            <span class="label">Shortlists</span>
-                        </div>
-                        <div class="stat-item">
-                            <i class="fas fa-phone"></i>
-                            <span class="number" th:text="${property.contacted}">97</span>
-                            <span class="label">Contacted</span>
-                        </div>
-                    </div>
-                    <p class="powered-by">Powered By : NBEstimate</p>
-                </div>
-
-                <!-- Rent Trend -->
-                <div class="rent-trend">
-                    <h3>Rent Trend in Bangalore</h3>
-                    <div class="trend-chart">
-                        <div class="chart-label">Average rent</div>
-                        <input type="range" min="10000" max="18000" value="13000" class="slider">
-                        <div class="chart-markers">
-                            <span>10k</span>
-                            <span>12k</span>
-                            <span class="active">13k</span>
-                            <span>16k</span>
-                            <span>18k</span>
                         </div>
                     </div>
                 </div>

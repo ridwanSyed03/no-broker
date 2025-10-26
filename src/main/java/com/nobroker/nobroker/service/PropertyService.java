@@ -16,4 +16,8 @@ public interface PropertyService {
     List<Property> fetchResidentialList(ResidentialRequestDto residentialRequestDto, String rent);
 
     List<Property> fetchSaleList();
+
+    Property getCommercialDetailsById(Long propertyId);
+
+    Property getResidentialDetailsById(Long propertyId);
 }
