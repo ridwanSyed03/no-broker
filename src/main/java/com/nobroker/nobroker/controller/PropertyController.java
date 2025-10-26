@@ -1,9 +1,6 @@
 package com.nobroker.nobroker.controller;
 
-import com.nobroker.nobroker.dto.CommercialRequestDto;
-import com.nobroker.nobroker.dto.LandPlotRequestDto;
-import com.nobroker.nobroker.dto.PgRequestDto;
-import com.nobroker.nobroker.dto.ResidentialRequestDto;
+import com.nobroker.nobroker.dto.*;
 import com.nobroker.nobroker.entity.*;
 import com.nobroker.nobroker.service.PhotoService;
 import com.nobroker.nobroker.service.PropertyService;
@@ -28,7 +25,8 @@ public class PropertyController {
     }
 
     @GetMapping("/")
-    public String indexPage(){
+    public String showHomePage(Model model) {
+        model.addAttribute("searchRequestDto", new SearchRequestDto());
         return "index";
     }
 
@@ -44,44 +42,38 @@ public class PropertyController {
             @RequestParam("category") String category,
             Model model) {
 
-        Property property=new Property();
-        Location location=new Location();
+        Property property = new Property();
+        Location location = new Location();
         location.setCity(city);
         property.setLocation(location);
         property.setPgAmenities(new PGAmenities());
         property.setLandAmenities(new LandAmenities());
         property.setFlatMateAmenities(new FlatMateAmenities());
         property.setPropertyCategory(propertyType);
-        if(property.getPropertyAd()==null) property.setPropertyAd(category);
+        if (property.getPropertyAd() == null) property.setPropertyAd(category);
 
         model.addAttribute("city", city);
         model.addAttribute("propertyType", propertyType);
         model.addAttribute("category", category);
         model.addAttribute("property", property);
         model.addAttribute("photos", new Photo());
-        model.addAttribute("location",location);
+        model.addAttribute("location", location);
 
-        System.out.println(propertyType+" "+category);
-        
-        if(propertyType.equals("Residential") && category.equals("Rent")){
+        System.out.println(propertyType + " " + category);
+
+        if (propertyType.equals("Residential") && category.equals("Rent")) {
             return "residential-rent";
-        }
-        else if(propertyType.equals("Residential") && category.equals("Resale")){
+        } else if (propertyType.equals("Residential") && category.equals("Resale")) {
             return "residential-sale";
-        }
-        else if(propertyType.equals("Residential")&&category.equals("PG/Hostel")){
+        } else if (propertyType.equals("Residential") && category.equals("PG/Hostel")) {
             return "pg-rent";
-        }
-        else if(propertyType.equals("Residential")&&category.equals("Flatmates")){
+        } else if (propertyType.equals("Residential") && category.equals("Flatmates")) {
             return "residential-flatmates";
-        }
-        else if(propertyType.equals("Commercial")&&category.equals("Rent")){
+        } else if (propertyType.equals("Commercial") && category.equals("Rent")) {
             return "commercial-rent";
-        }
-        else if(propertyType.equals("Commercial")&&category.equals("Resale")){
+        } else if (propertyType.equals("Commercial") && category.equals("Resale")) {
             return "commercial-sale";
-        }
-        else{
+        } else {
             return "land-plot";
         }
     }
@@ -91,7 +83,7 @@ public class PropertyController {
             @ModelAttribute Property property,
             @RequestParam("propertyImages") List<MultipartFile> propertyImages) {
 
-        Property savedProperty=propertyService.saveProperty(property);
+        Property savedProperty = propertyService.saveProperty(property);
 
         if (propertyImages != null && !propertyImages.isEmpty()) {
             photoService.uploadPhotos(propertyImages, savedProperty);
@@ -101,60 +93,59 @@ public class PropertyController {
     }
 
     @GetMapping("/property/rent")
-    public String getRentList(@ModelAttribute ResidentialRequestDto residentialRequestDto, Model model){
-        List<Property> properties =  propertyService.fetchResidentialList(residentialRequestDto, "Rent");
+    public String getRentList(@ModelAttribute ResidentialRequestDto residentialRequestDto, Model model) {
+        List<Property> properties = propertyService.fetchResidentialList(residentialRequestDto, "Rent");
         System.out.println(properties);
-        model.addAttribute("properties",properties);
-        model.addAttribute("filters",residentialRequestDto);
+        model.addAttribute("properties", properties);
+        model.addAttribute("filters", residentialRequestDto);
         return "residential-rent-list";
     }
 
     @GetMapping("/property/sale")
-    public String getSaleList(@ModelAttribute ResidentialRequestDto residentialRequestDto, Model model){
-        List<Property> properties =  propertyService.fetchResidentialList(residentialRequestDto,"Resale");
-        model.addAttribute("properties",properties);
-        model.addAttribute("filters",residentialRequestDto);
-
+    public String getSaleList(@ModelAttribute ResidentialRequestDto residentialRequestDto, Model model) {
+        List<Property> properties = propertyService.fetchResidentialList(residentialRequestDto, "Resale");
+        model.addAttribute("properties", properties);
+        model.addAttribute("filters", residentialRequestDto);
         return "residential-sale-list";
     }
 
     @GetMapping("/property/pg")
-    public String getPgList(@ModelAttribute PgRequestDto pgRequestDto, Model model){
-//        List<Property> properties =  propertyService.fetchRentList();
-//        model.addAttribute("properties",properties);
-//        model.addAttribute("selectedFilters", pgRequestDto);
+    public String getPgList(@ModelAttribute PgRequestDto pgRequestDto, Model model) {
+        List<Property> properties = propertyService.fetchPgList();
+        model.addAttribute("properties", properties);
+        model.addAttribute("selectedFilters", pgRequestDto);
         return "residential-pg-list";
     }
 
     @GetMapping("/property/plot")
-    public String getPlotList(@ModelAttribute LandPlotRequestDto landPlotRequestDto, Model model){
-        List<Property> properties =  propertyService.fetchLandPlotList(landPlotRequestDto);
-        model.addAttribute("properties",properties);
+    public String getPlotList(@ModelAttribute LandPlotRequestDto landPlotRequestDto, Model model) {
+        List<Property> properties = propertyService.fetchLandPlotList(landPlotRequestDto);
+        model.addAttribute("properties", properties);
         model.addAttribute("selectedFilters", landPlotRequestDto);
         return "residential-plot-list";
     }
 
     @GetMapping("/property/commercial/rent")
-    public String getCommercialRentList(@ModelAttribute CommercialRequestDto commercialRequestDto, Model model){
-        List<Property> properties =  propertyService.fetchCommercialList(commercialRequestDto, "Rent");
-        model.addAttribute("properties",properties);
+    public String getCommercialRentList(@ModelAttribute CommercialRequestDto commercialRequestDto, Model model) {
+        List<Property> properties = propertyService.fetchCommercialList(commercialRequestDto, "Rent");
+        model.addAttribute("properties", properties);
         model.addAttribute("selectedFilters", commercialRequestDto);
         return "commercial-rent-list";
     }
 
     @GetMapping("/property/commercial/buy")
-    public String getCommercialBuyList(@ModelAttribute CommercialRequestDto commercialRequestDto, Model model){
-        List<Property> properties =  propertyService.fetchCommercialList(commercialRequestDto, "Resale");
+    public String getCommercialBuyList(@ModelAttribute CommercialRequestDto commercialRequestDto, Model model) {
+        List<Property> properties = propertyService.fetchCommercialList(commercialRequestDto, "Resale");
         System.out.println(properties);
-        model.addAttribute("properties",properties);
-        model.addAttribute("selectedFilters",commercialRequestDto);
+        model.addAttribute("properties", properties);
+        model.addAttribute("selectedFilters", commercialRequestDto);
         return "commercial-buy-list";
     }
 
-//    @GetMapping("/property/flatmates")
-//    public String getResidentialFlatmateList(Model model){
-//        List<Property> properties =  propertyService.fetchRentList();
-//        model.addAttribute("properties",properties);
-//        return "residential-flatmates-list";
-//    }
+    @GetMapping("/search")
+    public String searchRecord(@ModelAttribute SearchRequestDto searchRequestDto, Model model) {
+        String screen = propertyService.fetchSearchScreen(searchRequestDto, model);
+        // Redirect to the appropriate list page with prefilled DTO in the model
+        return "redirect:/" + screen;
+    }
 }

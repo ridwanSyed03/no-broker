@@ -19,6 +19,6 @@ public class CommercialController {
     public String getCommercialDetails(@PathVariable Long propertyId, Model model){
         Property property = propertyService.getCommercialDetailsById(propertyId);
         model.addAttribute("property",property);
-        return "commercial-rent-details";
+        return "commercial-details";
     }
 }

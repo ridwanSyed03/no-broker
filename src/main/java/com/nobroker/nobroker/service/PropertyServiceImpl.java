@@ -1,17 +1,17 @@
 package com.nobroker.nobroker.service;
 
-import com.nobroker.nobroker.dto.CommercialRequestDto;
-import com.nobroker.nobroker.dto.LandPlotRequestDto;
-import com.nobroker.nobroker.dto.ResidentialRequestDto;
+import com.nobroker.nobroker.dto.*;
 import com.nobroker.nobroker.entity.Property;
 import com.nobroker.nobroker.repository.PropertyRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.ui.Model;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
-public class PropertyServiceImpl implements PropertyService{
+public class PropertyServiceImpl implements PropertyService {
     private final PropertyRepository propertyRepository;
 
     public PropertyServiceImpl(PropertyRepository propertyRepository) {
@@ -26,7 +26,6 @@ public class PropertyServiceImpl implements PropertyService{
     @Override
     public List<Property> fetchCommercialList(CommercialRequestDto commercialRequestDto, String propertyAd) {
         List<String> locations = commercialRequestDto.getLocation();
-
         if (commercialRequestDto.getFurnishing() != null && commercialRequestDto.getFurnishing().isEmpty()) {
             commercialRequestDto.setFurnishing(null);
         }
@@ -130,5 +129,109 @@ public class PropertyServiceImpl implements PropertyService{
                 checkPhoto,
                 boundaryWall
         );
+    }
+
+    @Override
+    public List<Property> fetchPgList() {
+        return propertyRepository.findByPropertyCategoryAndPropertyAd("Residential", "PG/Hostel");
+    }
+
+    @Override
+    public String fetchSearchScreen(SearchRequestDto searchRequestDto, Model model) {
+        String screen = "error";
+        // Initialize the appropriate DTO based on searchType and subSearch
+        if (searchRequestDto.getSearchType().equalsIgnoreCase("commercial")) {
+            CommercialRequestDto commercialRequestDto = new CommercialRequestDto();
+            commercialRequestDto.setCity(searchRequestDto.getCity());
+            if (searchRequestDto.getSearchQuery() != null && !searchRequestDto.getSearchQuery().isEmpty()) {
+                List<String> locations = new ArrayList<>();
+                locations.add(searchRequestDto.getSearchQuery());
+                commercialRequestDto.setLocation(locations);
+            }
+            if (searchRequestDto.getPropertyType() != null && !searchRequestDto.getPropertyType().isEmpty()) {
+                List<String> propertyTypes = new ArrayList<>();
+                propertyTypes.add(searchRequestDto.getPropertyType());
+                commercialRequestDto.setPropertyTypes(propertyTypes);
+            }
+            model.addAttribute("selectedFilters", commercialRequestDto);
+            if (searchRequestDto.getSubSearch().equalsIgnoreCase("Buy")) {
+                screen = "property/commercial/buy";
+            } else if (searchRequestDto.getSubSearch().equalsIgnoreCase("Rent")) {
+                screen = "property/commercial/rent";
+            }
+        } else if (searchRequestDto.getSearchType().equalsIgnoreCase("buy")) {
+            if (searchRequestDto.getSubSearch().equalsIgnoreCase("full")) {
+                ResidentialRequestDto residentialRequestDto = new ResidentialRequestDto();
+                residentialRequestDto.setCity(searchRequestDto.getCity());
+                if (searchRequestDto.getSearchQuery() != null && !searchRequestDto.getSearchQuery().isEmpty()) {
+                    List<String> locations = new ArrayList<>();
+                    locations.add(searchRequestDto.getSearchQuery());
+                    residentialRequestDto.setLocation(locations);
+                }
+                if (searchRequestDto.getBhkType() != null && !searchRequestDto.getBhkType().isEmpty()) {
+                    List<String> bhkTypes = new ArrayList<>();
+                    bhkTypes.add(searchRequestDto.getBhkType());
+                    residentialRequestDto.setBhkTypes(bhkTypes);
+                }
+                if (searchRequestDto.getPropertyStatus() != null && !searchRequestDto.getPropertyStatus().isEmpty()) {
+                    List<String> leaseTypes = new ArrayList<>();
+                    leaseTypes.add(searchRequestDto.getPropertyStatus());
+                    residentialRequestDto.setLeaseType(leaseTypes);
+                }
+                model.addAttribute("filters", residentialRequestDto);
+                screen = "property/sale";
+            } else if (searchRequestDto.getSubSearch().equalsIgnoreCase("land")) {
+                LandPlotRequestDto landPlotRequestDto = new LandPlotRequestDto();
+                landPlotRequestDto.setCity(searchRequestDto.getCity());
+                if (searchRequestDto.getSearchQuery() != null && !searchRequestDto.getSearchQuery().isEmpty()) {
+                    List<String> locations = new ArrayList<>();
+                    locations.add(searchRequestDto.getSearchQuery());
+                    landPlotRequestDto.setLocation(locations);
+                }
+                model.addAttribute("selectedFilters", landPlotRequestDto);
+                screen = "property/plot";
+            }
+        } else if (searchRequestDto.getSearchType().equalsIgnoreCase("rent")) {
+            if (searchRequestDto.getSubSearch().equalsIgnoreCase("full")) {
+                ResidentialRequestDto residentialRequestDto = new ResidentialRequestDto();
+                residentialRequestDto.setCity(searchRequestDto.getCity());
+                if (searchRequestDto.getSearchQuery() != null && !searchRequestDto.getSearchQuery().isEmpty()) {
+                    List<String> locations = new ArrayList<>();
+                    locations.add(searchRequestDto.getSearchQuery());
+                    residentialRequestDto.setLocation(locations);
+                }
+                if (searchRequestDto.getBhkType() != null && !searchRequestDto.getBhkType().isEmpty()) {
+                    List<String> bhkTypes = new ArrayList<>();
+                    bhkTypes.add(searchRequestDto.getBhkType());
+                    residentialRequestDto.setBhkTypes(bhkTypes);
+                }
+                if (searchRequestDto.getTenantType() != null && !searchRequestDto.getTenantType().isEmpty()) {
+                    List<String> leaseTypes = new ArrayList<>();
+                    leaseTypes.add(searchRequestDto.getTenantType());
+                    residentialRequestDto.setLeaseType(leaseTypes);
+                }
+                model.addAttribute("filters", residentialRequestDto);
+                screen = "property/rent";
+            } else if (searchRequestDto.getSubSearch().equalsIgnoreCase("pg") || searchRequestDto.getSubSearch().equalsIgnoreCase("flatmates")) {
+                PgRequestDto pgRequestDto = new PgRequestDto();
+                pgRequestDto.setCity(searchRequestDto.getCity());
+                if (searchRequestDto.getSearchQuery() != null && !searchRequestDto.getSearchQuery().isEmpty()) {
+                    List<String> locations = new ArrayList<>();
+                    locations.add(searchRequestDto.getSearchQuery());
+                    pgRequestDto.setLocation(locations);
+                }
+                if (searchRequestDto.getTenantType() != null && !searchRequestDto.getTenantType().isEmpty()) {
+                    pgRequestDto.setPgFor(searchRequestDto.getTenantType());
+                }
+                if (searchRequestDto.getRoomType() != null && !searchRequestDto.getRoomType().isEmpty()) {
+                    List<String> roomTypes = new ArrayList<>();
+                    roomTypes.add(searchRequestDto.getRoomType());
+                    pgRequestDto.setRoomType(roomTypes);
+                }
+                model.addAttribute("selectedFilters", pgRequestDto);
+                screen = "property/pg";
+            }
+        }
+        return screen;
     }
 }

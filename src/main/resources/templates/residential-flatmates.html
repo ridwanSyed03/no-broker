@@ -149,28 +149,6 @@
         .form-navigation.single-button {
             justify-content: flex-end;
         }
-         .search-results {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            max-width: 100%;
-            background: #fff;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-            position: absolute;
-            z-index: 1000;
-        }
-
-        .search-results li {
-            padding: 10px 15px;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .search-results li:hover {
-            background-color: #f1f1f1;
-        }
         .map-placeholder {
             width: 100%;
             height: 400px;
@@ -180,6 +158,43 @@
             border: 1px solid #ccc;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
             overflow: hidden;
+        }
+        .search-results {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            max-width: 100%;
+            max-height: 200px;
+            overflow-y: auto;
+            background: #fff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            position: absolute;
+            z-index: 1000;
+            width: calc(100% - 30px);
+            top: 100%;
+            left: 15px;
+        }
+        .search-results.show {
+            display: block;
+        }
+        .search-results li {
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .search-results li:last-child {
+            border-bottom: none;
+        }
+        .search-results li:hover {
+            background-color: #f1f1f1;
+        }
+        .input-group-text#loadingIndicator {
+            background-color: #f5f5f5;
+            font-size: 0.9rem;
+            padding: 0.5rem;
         }
     </style>
 </head>
@@ -200,6 +215,8 @@
         <form th:action="@{/property/save}" th:object="${property}" method="post" enctype="multipart/form-data">
             <input type="hidden" th:field="*{propertyCategory}" id="propertyCategory">
             <input type="hidden" th:field="*{propertyAd}" id="propertyAd">
+            <input type="hidden" th:field="*{location.latitude}" id="latitude">
+            <input type="hidden" th:field="*{location.longitude}" id="longitude">
 
             <!-- Property Details Section -->
             <div class="form-section active" id="property-details">
@@ -298,7 +315,6 @@
                     </div>
                 </div>
 
-                <!-- First section - only Save & Continue button -->
                 <div class="form-navigation single-button">
                     <button type="button" class="btn-save" id="save-property-details">Save & Continue</button>
                 </div>
@@ -307,13 +323,13 @@
             <!-- Locality Details Section -->
             <div class="form-section" id="locality-details">
                 <h4 class="form-title">Locality Details</h4>
-                <input type="hidden" th:field="*{location.longitude}" id="longitude">
                 <input type="hidden" th:field="*{location.latitude}" id="latitude">
+                <input type="hidden" th:field="*{location.longitude}" id="longitude">
 
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label">City*</label>
-                        <select class="form-select" th:field="*{location.city}" id = "citySelect" onchange="selectCity()" required>
+                        <select class="form-select" th:field="*{location.city}" id="citySelect" onchange="selectCity()" required>
                             <option value="">Select</option>
                             <option value="Bangalore">Bangalore</option>
                             <option value="Pune">Pune</option>
@@ -328,29 +344,29 @@
                             <option value="Greater Noida">Greater Noida</option>
                         </select>
                     </div>
-                    <div class="col-md-6 mb-3">
+                    <div class="col-md-6 mb-3 position-relative">
                         <label class="form-label">Locality*</label>
-                        <input type="text" class="form-control" th:field="*{location.locality}" placeholder="Enter location / society name" required>
+                        <input type="text" class="form-control" th:field="*{location.locality}" id="locality" placeholder="Enter location / society name" readonly>
                     </div>
                 </div>
 
                 <div class="row">
+                    <div class="col-md-6 mb-3 position-relative">
+                        <label class="form-label">Search Location*</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="searchInput" placeholder="Enter location (e.g., Koramangala)" oninput="searchLocations()">
+                            <span class="input-group-text" id="loadingIndicator" style="display: none;">Loading...</span>
+                        </div>
+                        <ul id="searchResults" class="search-results"></ul>
+                    </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Landmark / Street*</label>
                         <input type="text" class="form-control" th:field="*{location.landmark}" placeholder="e.g. Evergreen street" required>
                     </div>
                 </div>
 
-                <div class="mb-3">
-                    <h2>Search Location</h2>
-                    <input type="text" id="searchInput" placeholder="Enter location" oninput="searchLocations()">
-                    <ul id="searchResults"></ul>
+                <div class="map-placeholder" id="map"></div>
 
-                    <div class="map-placeholder" id="map">
-                    </div>
-                </div>
-
-                <!-- Navigation with Back button -->
                 <div class="form-navigation">
                     <button type="button" class="btn-back" id="back-locality-details">Back</button>
                     <button type="button" class="btn-save" id="save-locality-details">Save & Continue</button>
@@ -389,7 +405,6 @@
                             <span class="input-group-text">/ Month</span>
                         </div>
                     </div>
-                    <!-- Available From -->
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Available From *</label>
                         <input type="date" class="form-control" th:field="*{availableFrom}" style="max-width: 200px;" required>
@@ -422,13 +437,11 @@
 
                 <div class="divider"></div>
 
-                <!-- Description -->
                 <div class="mb-4">
                     <label class="form-label">Description</label>
                     <textarea class="form-control" th:field="*{description}" rows="4" placeholder="Write a few lines about your property something which is special and makes your property stand out. Please do not mention your contact details in any format."></textarea>
                 </div>
 
-                <!-- Navigation with Back button -->
                 <div class="form-navigation">
                     <button type="button" class="btn-back" id="back-rental-details">Back</button>
                     <button type="button" class="btn-save" id="save-rental-details">Save & Continue</button>
@@ -438,162 +451,80 @@
             <!-- Amenities Section -->
             <div class="form-section" id="amenities">
                 <h4 class="form-title">Amenities</h4>
-<!--                                <div class="row">-->
-<!--                                    <div class="col-md-4 mb-3">-->
-<!--                                        <label class="form-label">Attached Bathroom *</label>-->
-<!--                                        <select class="form-select" th:field="*{flatMateAmenities.isAttachedBathroom}" required>-->
-<!--                                            <option value="">Select</option>-->
-<!--                                            <option value="true">Yes</option>-->
-<!--                                            <option value="false">No</option>-->
-<!--                                        </select>-->
-<!--                                    </div>-->
-<!--                                    <div class="col-md-4 mb-3">-->
-<!--                                        <label class="form-label">AC Room *</label>-->
-<!--                                        <select class="form-select" th:field="*{flatMateAmenities.isAcRoom}" required>-->
-<!--                                            <option value="">Select</option>-->
-<!--                                            <option value="true">Yes</option>-->
-<!--                                            <option value="false">No</option>-->
-<!--                                        </select>-->
-<!--                                    </div>-->
-<!--                                    <div class="col-md-4 mb-3">-->
-<!--                                        <label class="form-label">Balcony</label>-->
-<!--                                        <select class="form-select" th:field="*{flatMateAmenities.isBalcony}">-->
-<!--                                            <option value="">Select</option>-->
-<!--                                            <option value="true">Yes</option>-->
-<!--                                            <option value="false">No</option>-->
-<!--                                        </select>-->
-<!--                                    </div>-->
-<!--                                </div>-->
+                <div class="mb-4">
+                    <label class="form-label">Water Supply</label>
+                    <select class="form-select" th:field="*{flatMateAmenities.waterSupply}">
+                        <option value="">Select</option>
+                        <option value="Corporation">Corporation</option>
+                        <option value="Borewell">Borewell</option>
+                        <option value="Both">Both</option>
+                    </select>
+                </div>
 
-<!--                                <div class="divider"></div>-->
+                <div class="divider"></div>
 
-<!--                                <div class="row">-->
-<!--                                    <div class="col-md-4 mb-3">-->
-<!--                                        <label class="form-label">Non-Veg Allowed *</label>-->
-<!--                                        <select class="form-select" th:field="*{flatMateAmenities.isNonVeg}" required>-->
-<!--                                            <option value="">Select</option>-->
-<!--                                            <option value="true">Yes</option>-->
-<!--                                            <option value="false">No</option>-->
-<!--                                        </select>-->
-<!--                                    </div>-->
-<!--                                    <div class="col-md-4 mb-3">-->
-<!--                                        <label class="form-label">Smoking Allowed</label>-->
-<!--                                        <select class="form-select" th:field="*{flatMateAmenities.isSmoking}">-->
-<!--                                            <option value="">Select</option>-->
-<!--                                            <option value="true">Yes</option>-->
-<!--                                            <option value="false">No</option>-->
-<!--                                        </select>-->
-<!--                                    </div>-->
-<!--                                    <div class="col-md-4 mb-3">-->
-<!--                                        <label class="form-label">Drinking Allowed</label>-->
-<!--                                        <select class="form-select" th:field="*{flatMateAmenities.isDrinking}">-->
-<!--                                            <option value="">Select</option>-->
-<!--                                            <option value="true">Yes</option>-->
-<!--                                            <option value="false">No</option>-->
-<!--                                        </select>-->
-<!--                                    </div>-->
-<!--                                </div>-->
+                <div class="mt-4">
+                    <label class="availability-label d-block mb-2">Select Available Amenities</label>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isLift}" id="lift">
+                                <label class="form-check-label" for="lift">Lift</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isSwimmingPool}" id="swimmingPool">
+                                <label class="form-check-label" for="swimmingPool">Swimming Pool</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isClubHouse}" id="clubHouse">
+                                <label class="form-check-label" for="clubHouse">Club House</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isPowerBackUp}" id="powerBackup">
+                                <label class="form-check-label" for="powerBackup">Power Backup</label>
+                            </div>
+                        </div>
 
+                        <div class="col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isPark}" id="park">
+                                <label class="form-check-label" for="park">Park</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isShoppingCentre}" id="shoppingCenter">
+                                <label class="form-check-label" for="shoppingCenter">Shopping Center</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isHouseKeeping}" id="houseKeeping">
+                                <label class="form-check-label" for="houseKeeping">House Keeping</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isInterCom}" id="intercom">
+                                <label class="form-check-label" for="intercom">Intercom</label>
+                            </div>
+                        </div>
 
-<!--                                <div class="divider"></div>-->
+                        <div class="col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isGasPipeLine}" id="gasPipeline">
+                                <label class="form-check-label" for="gasPipeline">Gas Pipeline</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isSewageTreatmentPlant}" id="sewagePlant">
+                                <label class="form-check-label" for="sewagePlant">Sewage Treatment Plant</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isVisitorParking}" id="visitorParking">
+                                <label class="form-check-label" for="visitorParking">Visitor Parking</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isFireSafety}" id="fireSafety">
+                                <label class="form-check-label" for="fireSafety">Fire Safety</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-<!--                                <div class="row">-->
-<!--                                    <div class="col-md-4 mb-3">-->
-<!--                                        <label class="form-label">Gym *</label>-->
-<!--                                        <select class="form-select" th:field="*{flatMateAmenities.isGym}" required>-->
-<!--                                            <option value="">Select</option>-->
-<!--                                            <option value="true">Yes</option>-->
-<!--                                            <option value="false">No</option>-->
-<!--                                        </select>-->
-<!--                                    </div>-->
-<!--                                    <div class="col-md-4 mb-3">-->
-<!--                                        <label class="form-label">Gated Security</label>-->
-<!--                                        <select class="form-select" th:field="*{flatMateAmenities.isGatedSecurity}">-->
-<!--                                            <option value="">Select</option>-->
-<!--                                            <option value="true">Yes</option>-->
-<!--                                            <option value="false">No</option>-->
-<!--                                        </select>-->
-<!--                                    </div>-->
-<!--                                </div>-->
-
-                                <div class="mb-4">
-                                    <label class="form-label">Water Supply</label>
-                                    <select class="form-select" th:field="*{flatMateAmenities.waterSupply}">
-                                        <option value="">Select</option>
-                                        <option value="Corporation">Corporation</option>
-                                        <option value="Borewell">Borewell</option>
-                                        <option value="Both">Both</option>
-                                    </select>
-                                </div>
-
-                                <div class="divider"></div>
-
-                                <div class="mt-4">
-                                    <label class="availability-label d-block mb-2">Select Available Amenities</label>
-                                    <div class="row">
-                                        <!-- Column 1 -->
-                                        <div class="col-md-4">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isLift}" id="lift">
-                                                <label class="form-check-label" for="lift">Lift</label>
-                                            </div>
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isSwimmingPool}" id="swimmingPool">
-                                                <label class="form-check-label" for="swimmingPool">Swimming Pool</label>
-                                            </div>
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isClubHouse}" id="clubHouse">
-                                                <label class="form-check-label" for="clubHouse">Club House</label>
-                                            </div>
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isPowerBackUp}" id="powerBackup">
-                                                <label class="form-check-label" for="powerBackup">Power Backup</label>
-                                            </div>
-                                        </div>
-
-                                        <!-- Column 2 -->
-                                        <div class="col-md-4">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isPark}" id="park">
-                                                <label class="form-check-label" for="park">Park</label>
-                                            </div>
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isShoppingCentre}" id="shoppingCenter">
-                                                <label class="form-check-label" for="shoppingCenter">Shopping Center</label>
-                                            </div>
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isHouseKeeping}" id="houseKeeping">
-                                                <label class="form-check-label" for="houseKeeping">House Keeping</label>
-                                            </div>
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isInterCom}" id="intercom">
-                                                <label class="form-check-label" for="intercom">Intercom</label>
-                                            </div>
-                                        </div>
-
-                                        <!-- Column 3 -->
-                                        <div class="col-md-4">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isGasPipeLine}" id="gasPipeline">
-                                                <label class="form-check-label" for="gasPipeline">Gas Pipeline</label>
-                                            </div>
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isSewageTreatmentPlant}" id="sewagePlant">
-                                                <label class="form-check-label" for="sewagePlant">Sewage Treatment Plant</label>
-                                            </div>
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isVisitorParking}" id="visitorParking">
-                                                <label class="form-check-label" for="visitorParking">Visitor Parking</label>
-                                            </div>
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" th:field="*{flatMateAmenities.isFireSafety}" id="fireSafety">
-                                                <label class="form-check-label" for="fireSafety">Fire Safety</label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                <!-- Navigation with Back button -->
                 <div class="form-navigation">
                     <button type="button" class="btn-back" id="back-amenities">Back</button>
                     <button type="button" class="btn-save" id="save-amenities">Save & Continue</button>
@@ -603,14 +534,12 @@
             <!-- Gallery Section -->
             <div class="form-section" id="gallery">
                 <h4 class="form-title">Gallery</h4>
-
                 <div class="mb-3">
                     <label class="form-label">Upload Property Images</label>
                     <input type="file" class="form-control" name="propertyImages" multiple accept="image/*">
                     <div class="form-text">You can upload multiple images of your property</div>
                 </div>
 
-                <!-- Navigation with Back button -->
                 <div class="form-navigation">
                     <button type="button" class="btn-back" id="back-gallery">Back</button>
                     <button type="button" class="btn-save" id="save-gallery">Save & Continue</button>
@@ -620,7 +549,6 @@
             <!-- Schedule Section -->
             <div class="form-section" id="schedule">
                 <h4 class="form-title">Make house visits hassle-free by providing us your availability</h4>
-
                 <div class="row mb-3">
                     <div class="col-md-6">
                         <label class="availability-label">Availability</label>
@@ -629,19 +557,16 @@
                             <label class="btn btn-outline-secondary" for="everyday">
                                 Everyday<br><small>Mon–Sun</small>
                             </label>
-
                             <input type="radio" class="btn-check" th:field="*{availabilityType}" value="Weekday" id="weekday">
                             <label class="btn btn-outline-secondary" for="weekday">
                                 Weekday<br><small>Mon–Fri</small>
                             </label>
-
                             <input type="radio" class="btn-check" th:field="*{availabilityType}" value="Weekend" id="weekend">
                             <label class="btn btn-outline-secondary" for="weekend">
                                 Weekend<br><small>Sat, Sun</small>
                             </label>
                         </div>
                     </div>
-
                     <div class="col-md-6">
                         <label class="availability-label">Select Time Schedule</label>
                         <div class="d-flex align-items-center gap-2">
@@ -651,7 +576,6 @@
                     </div>
                 </div>
 
-                <!-- Final section - Back and Finish Posting buttons -->
                 <div class="form-navigation">
                     <button type="button" class="btn-back" id="back-schedule">Back</button>
                     <button type="submit" class="btn-finish">Finish Posting</button>
@@ -663,24 +587,44 @@
 
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 <script>
+    let map = null;
+    let marker = null;
+    const cityCache = {};
+
+    function initMap() {
+        if (!map) {
+            map = L.map('map').setView([20, 0], 2);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+            console.log('Map initialized');
+        }
+    }
+
     document.addEventListener('DOMContentLoaded', function() {
-        // Navigation functionality
-        const navButtons = document.querySelectorAll('.nav-btn');
-        const formSections = document.querySelectorAll('.form-section');
-        const sectionIds = ['property-details','locality-details','rental-details', 'amenities', 'gallery', 'schedule'];
-
-        // Function to navigate to a specific section
-        function navigateToSection(sectionId) {
-            // Update active nav button
-            navButtons.forEach(btn => btn.classList.remove('active'));
-            document.querySelector(`[data-section="${sectionId}"]`).classList.add('active');
-
-            // Show target section
-            formSections.forEach(section => section.classList.remove('active'));
-            document.getElementById(sectionId).classList.add('active');
+        const localitySection = document.getElementById('locality-details');
+        if (localitySection.classList.contains('active')) {
+            initMap();
+            map.invalidateSize();
+            console.log('Map rendered on page load for locality-details');
         }
 
-        // Navigation buttons click event
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const formSections = document.querySelectorAll('.form-section');
+        const sectionIds = ['property-details', 'locality-details', 'rental-details', 'amenities', 'gallery', 'schedule'];
+
+        function navigateToSection(sectionId) {
+            navButtons.forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`[data-section="${sectionId}"]`).classList.add('active');
+            formSections.forEach(section => section.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            if (sectionId === 'locality-details') {
+                initMap();
+                map.invalidateSize();
+                console.log('Map rendered on navigation to locality-details');
+            }
+        }
+
         navButtons.forEach(button => {
             button.addEventListener('click', function() {
                 const targetSection = this.getAttribute('data-section');
@@ -688,35 +632,24 @@
             });
         });
 
-        // Save & Continue functionality
         const saveButtons = document.querySelectorAll('.btn-save');
         saveButtons.forEach(button => {
             button.addEventListener('click', function() {
-                // Get current active section
                 const currentSection = document.querySelector('.form-section.active');
                 const currentSectionId = currentSection.id;
-
-                // Find next section
                 const currentIndex = sectionIds.indexOf(currentSectionId);
                 const nextIndex = (currentIndex + 1) % sectionIds.length;
                 const nextSectionId = sectionIds[nextIndex];
-
-                // Navigate to next section
                 navigateToSection(nextSectionId);
-
                 console.log(`Moving from ${currentSectionId} to ${nextSectionId}`);
             });
         });
 
-        // Back button functionality
         const backButtons = document.querySelectorAll('.btn-back');
         backButtons.forEach(button => {
             button.addEventListener('click', function() {
-                // Get current active section
                 const currentSection = document.querySelector('.form-section.active');
                 const currentSectionId = currentSection.id;
-
-                // Find previous section
                 const currentIndex = sectionIds.indexOf(currentSectionId);
                 if (currentIndex > 0) {
                     const prevSectionId = sectionIds[currentIndex - 1];
@@ -724,111 +657,249 @@
                 }
             });
         });
-    });
-    const map = L.map('map').setView([20, 0], 2);
 
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '© OpenStreetMap contributors'
-}).addTo(map);
-
-let marker;
-
-// -------------------- SEARCH FUNCTION --------------------
-async function searchLocations() {
-    const query = document.getElementById('searchInput').value;
-    const resultsList = document.getElementById('searchResults');
-    resultsList.innerHTML = '';
-
-    if (!query) return;
-
-    // Call Nominatim directly from the frontend
-    const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&limit=5`;
-
-    const response = await fetch(url, {
-        headers: {
-            'User-Agent': 'LeafletDemo/1.0'
+        const citySelect = document.getElementById('citySelect');
+        if (citySelect.value) {
+            selectCity();
         }
     });
 
-    const locations = await response.json();
+    let searchTimeout;
+    async function searchLocations() {
+        console.log('searchLocations triggered');
+        clearTimeout(searchTimeout);
 
-    locations.forEach(loc => {
-        const li = document.createElement('li');
-        li.textContent = loc.display_name;
-        li.onclick = () => showOnMap(loc);
-        resultsList.appendChild(li);
-    });
-}
+        const query = document.getElementById('searchInput')?.value;
+        const selectedCity = document.getElementById('citySelect')?.value;
+        const resultsList = document.getElementById('searchResults');
+        const loadingIndicator = document.getElementById('loadingIndicator');
 
-// -------------------- SELECT CITY FUNCTION --------------------
-async function selectCity() {
-    const citySelect = document.getElementById('citySelect');
-    const city = citySelect.value;
-    console.log("Selected CITY: " + city);
-
-    if (!city) return;
-
-    const url = `https://nominatim.openstreetmap.org/search?city=${encodeURIComponent(city)}&format=json&limit=1`;
-
-    try {
-        const response = await fetch(url, {
-            headers: {
-                'User-Agent': 'LeafletDemo/1.0'
+        if (!query || !selectedCity || !resultsList) {
+            console.log('Missing inputs or elements', { query, selectedCity, resultsList });
+            if (resultsList) {
+                resultsList.innerHTML = '';
+                resultsList.classList.remove('show');
             }
-        });
-        const data = await response.json();
+            if (loadingIndicator) loadingIndicator.style.display = 'none';
+            return;
+        }
 
-        if (data.length > 0) {
-            const loc = data[0];
-            const lat = parseFloat(loc.lat);
-            const lon = parseFloat(loc.lon);
+        if (query.length < 3) {
+            console.log('Query too short', query);
+            resultsList.innerHTML = '';
+            resultsList.classList.remove('show');
+            if (loadingIndicator) loadingIndicator.style.display = 'none';
+            return;
+        }
 
-            if (marker) map.removeLayer(marker);
+        if (loadingIndicator) {
+            loadingIndicator.style.display = 'inline-block';
+            console.log('Showing loading indicator');
+        }
 
-            marker = L.marker([lat, lon]).addTo(map)
-                .bindPopup(loc.display_name)
-                .openPopup();
+        searchTimeout = setTimeout(async () => {
+            try {
+                let viewbox = '';
+                if (cityCache[selectedCity]) {
+                    const { lat, lon } = cityCache[selectedCity];
+                    viewbox = `&viewbox=${lon-0.5},${lat+0.5},${lon+0.5},${lat-0.5}&bounded=1`;
+                    console.log('Using cached city coords for viewbox:', { lat, lon });
+                }
 
-            map.setView([lat, lon], 11);
+                const searchQuery = `${encodeURIComponent(query)}, ${encodeURIComponent(selectedCity)}`;
+                const url = `https://nominatim.openstreetmap.org/search?q=${searchQuery}&format=json&limit=5&addressdetails=1${viewbox}`;
+                console.log('API URL:', url);
 
-            const latInput = document.getElementById('latitude');
-            const lonInput = document.getElementById('longitude');
-            if (latInput && lonInput) {
-                latInput.value = lat;
-                lonInput.value = lon;
+                const response = await fetch(url, {
+                    headers: {
+                        'User-Agent': 'PropertyListingApp/1.0'
+                    }
+                });
+                console.log('API Response Status:', response.status);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+
+                const locations = await response.json();
+                console.log('Locations:', locations);
+                resultsList.innerHTML = '';
+
+                const fragment = document.createDocumentFragment();
+                let resultsFound = false;
+
+                if (locations.length > 0) {
+                    locations.forEach(loc => {
+                        if (loc.address && (loc.address.city === selectedCity || loc.address.town === selectedCity || loc.address.village === selectedCity)) {
+                            const li = document.createElement('li');
+                            li.textContent = loc.display_name;
+                            li.onclick = () => showOnMap(loc);
+                            fragment.appendChild(li);
+                            resultsFound = true;
+                        }
+                    });
+
+                    if (resultsFound) {
+                        resultsList.appendChild(fragment);
+                        resultsList.classList.add('show');
+                        console.log('Results displayed', resultsList.children.length);
+                    } else {
+                        const li = document.createElement('li');
+                        li.style.pointerEvents = 'none';
+                        li.textContent = 'No results found in selected city';
+                        fragment.appendChild(li);
+                        resultsList.appendChild(fragment);
+                        resultsList.classList.add('show');
+                        console.log('No results in selected city');
+                    }
+                } else {
+                    const li = document.createElement('li');
+                    li.style.pointerEvents = 'none';
+                    li.textContent = 'No results found';
+                    fragment.appendChild(li);
+                    resultsList.appendChild(fragment);
+                    resultsList.classList.add('show');
+                    console.log('No results found');
+                }
+            } catch (error) {
+                console.error('Error searching locations:', error);
+                resultsList.innerHTML = '<li style="pointer-events: none;">Error searching locations</li>';
+                resultsList.classList.add('show');
+            } finally {
+                if (loadingIndicator) {
+                    loadingIndicator.style.display = 'none';
+                    console.log('Hiding loading indicator');
+                }
             }
+        }, 300);
+    }
+
+    async function selectCity() {
+        const citySelect = document.getElementById('citySelect');
+        const city = citySelect.value;
+        console.log('Selected CITY:', city);
+
+        if (!city) return;
+
+        if (cityCache[city]) {
+            const { lat, lon, display_name } = cityCache[city];
+            console.log('Using cached city data:', { lat, lon, display_name });
+            updateMapAndInputs(lat, lon, display_name || city);
+            return;
+        }
+
+        const url = `https://nominatim.openstreetmap.org/search?city=${encodeURIComponent(city)}&format=json&limit=1`;
+        try {
+            const response = await fetch(url, {
+                headers: {
+                    'User-Agent': 'PropertyListingApp/1.0'
+                }
+            });
+            console.log('City API Response Status:', response.status);
+            if (!response.ok) {
+                throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+
+            const data = await response.json();
+            console.log('City Data:', data);
+
+            if (data.length > 0) {
+                const loc = data[0];
+                const lat = parseFloat(loc.lat);
+                const lon = parseFloat(loc.lon);
+                cityCache[city] = { lat, lon, display_name: loc.display_name };
+                updateMapAndInputs(lat, lon, loc.display_name || city);
+            } else {
+                console.log('City not found');
+                alert('City not found on the map');
+            }
+        } catch (error) {
+            console.error('Error fetching city location:', error);
+            alert('Error fetching city location');
+        }
+    }
+
+    function updateMapAndInputs(lat, lon, displayName) {
+        initMap();
+        if (marker) map.removeLayer(marker);
+
+        marker = L.marker([lat, lon]).addTo(map)
+            .bindPopup(displayName)
+            .openPopup();
+
+        map.setView([lat, lon], 11);
+
+        const latInput = document.getElementById('latitude');
+        const lonInput = document.getElementById('longitude');
+        const localityInput = document.getElementById('locality');
+        if (latInput && lonInput) {
+            latInput.value = lat;
+            lonInput.value = lon;
+            console.log('Coordinates set:', { lat, lon });
+        }
+        if (localityInput) {
+            localityInput.value = displayName;
+            console.log('Locality set to:', displayName);
         } else {
-            alert("City not found on the map");
+            console.error('Locality input not found');
         }
-    } catch (error) {
-        console.error("Error fetching city location:", error);
     }
-}
 
-// -------------------- SHOW ON MAP FUNCTION --------------------
-function showOnMap(loc) {
-    if (marker) map.removeLayer(marker);
+    function showOnMap(loc) {
+        console.log('showOnMap called with:', loc);
+        initMap();
+        if (!loc || !loc.lat || !loc.lon) {
+            console.error('Invalid location data:', loc);
+            alert('Location not found on the map');
+            return;
+        }
 
-    const lat = parseFloat(loc.lat);
-    const lon = parseFloat(loc.lon);
+        if (marker) map.removeLayer(marker);
 
-    marker = L.marker([lat, lon]).addTo(map)
-        .bindPopup(loc.display_name)
-        .openPopup();
+        const lat = parseFloat(loc.lat);
+        const lon = parseFloat(loc.lon);
+        marker = L.marker([lat, lon]).addTo(map)
+            .bindPopup(loc.display_name)
+            .openPopup();
 
-    map.setView([lat, lon], 13);
+        map.setView([lat, lon], 13);
 
-    document.getElementById('searchResults').innerHTML = '';
-    document.getElementById('searchInput').value = loc.display_name;
+        const resultsList = document.getElementById('searchResults');
+        const searchInput = document.getElementById('searchInput');
+        const latInput = document.getElementById('latitude');
+        const lonInput = document.getElementById('longitude');
+        const localityInput = document.getElementById('locality');
 
-    const latInput = document.getElementById('latitude');
-    const lonInput = document.getElementById('longitude');
-    if (latInput && lonInput) {
-        latInput.value = lat;
-        lonInput.value = lon;
+        if (resultsList) {
+            resultsList.innerHTML = '';
+            resultsList.classList.remove('show');
+            console.log('Search results cleared');
+        }
+        if (searchInput) {
+            searchInput.value = loc.display_name;
+            console.log('searchInput set to:', loc.display_name);
+        }
+        if (latInput && lonInput) {
+            latInput.value = lat;
+            lonInput.value = lon;
+            console.log('Coordinates set:', { lat, lon });
+        }
+        if (localityInput) {
+            const localityValue = loc.address && loc.address.neighbourhood ? loc.address.neighbourhood : loc.display_name.split(',')[0].trim();
+            localityInput.value = localityValue;
+            console.log('Locality set to:', localityValue);
+        } else {
+            console.error('Locality input not found');
+        }
     }
-}
+
+    document.addEventListener('click', function(e) {
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        if (searchInput && searchResults && e.target !== searchInput && !searchResults.contains(e.target)) {
+            searchResults.classList.remove('show');
+            console.log('Search results closed due to click outside');
+        }
+    });
 </script>
-
 </body>
 </html>
