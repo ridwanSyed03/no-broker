@@ -522,7 +522,7 @@
                         <label class="form-label">City*</label>
                         <select class="form-select" th:field="*{location.city}" id="citySelect" required onchange="selectCity()">
                             <option value="">Select City</option>
-                            <option value="Bangalore">Bangalore</option>
+                            <option value="Bengaluru">Bangalore</option>
                             <option value="Mumbai">Mumbai</option>
                             <option value="Delhi">Delhi</option>
                             <option value="Chennai">Chennai</option>
@@ -537,7 +537,7 @@
 
                     <div class="mb-3">
                         <label class="form-label">Locality*</label>
-                        <input type="text" class="form-control" th:field="*{location.locality}" placeholder="Enter location / society name" required>
+                        <input type="text" class="form-control" th:field="*{location.locality}" placeholder="Enter location / society name" id="locality" required>
                     </div>
 
                     <div class="mb-3">
@@ -995,19 +995,33 @@
     // Search locations function
     let searchTimeout;
     async function searchLocations() {
+        console.log('searchLocations triggered');
         clearTimeout(searchTimeout);
 
-        const query = document.getElementById('searchInput').value;
+        const query = document.getElementById('searchInput')?.value;
+        const selectedCity = document.getElementById('citySelect')?.value;
         const resultsList = document.getElementById('searchResults');
 
-        if (!query || query.length < 3) {
+        if (!query || !selectedCity || !resultsList) {
+            console.log('Missing inputs or elements', { query, selectedCity, resultsList });
+            if (resultsList) {
+                resultsList.innerHTML = '';
+                resultsList.classList.remove('show');
+            }
+            return;
+        }
+
+        if (query.length < 3) {
+            console.log('Query too short', query);
             resultsList.innerHTML = '';
             resultsList.classList.remove('show');
             return;
         }
 
         searchTimeout = setTimeout(async () => {
-            const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&limit=5`;
+            const searchQuery = `${encodeURIComponent(query)}, ${encodeURIComponent(selectedCity)}`;
+            const url = `https://nominatim.openstreetmap.org/search?q=${searchQuery}&format=json&limit=5&addressdetails=1`;
+            console.log('API URL:', url);
 
             try {
                 const response = await fetch(url, {
@@ -1015,24 +1029,39 @@
                         'User-Agent': 'PropertyListingApp/1.0'
                     }
                 });
+                console.log('API Response Status:', response.status);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
 
                 const locations = await response.json();
+                console.log('Locations:', locations);
                 resultsList.innerHTML = '';
 
                 if (locations.length > 0) {
                     locations.forEach(loc => {
-                        const li = document.createElement('li');
-                        li.textContent = loc.display_name;
-                        li.onclick = () => showOnMap(loc);
-                        resultsList.appendChild(li);
+                        if (loc.address && loc.address.city === selectedCity || loc.address.town === selectedCity || loc.address.village === selectedCity) {
+                            const li = document.createElement('li');
+                            li.textContent = loc.display_name;
+                            li.onclick = () => showOnMap(loc);
+                            resultsList.appendChild(li);
+                        }
                     });
-                    resultsList.classList.add('show');
+                    if (resultsList.children.length > 0) {
+                        resultsList.classList.add('show');
+                        console.log('Results displayed', resultsList.children.length);
+                    } else {
+                        resultsList.innerHTML = '<li style="pointer-events: none;">No results found in selected city</li>';
+                        resultsList.classList.add('show');
+                        console.log('No results in selected city');
+                    }
                 } else {
                     resultsList.innerHTML = '<li style="pointer-events: none;">No results found</li>';
                     resultsList.classList.add('show');
+                    console.log('No results found');
                 }
             } catch (error) {
-                console.error("Error searching locations:", error);
+                console.error('Error searching locations:', error);
                 resultsList.innerHTML = '<li style="pointer-events: none;">Error searching locations</li>';
                 resultsList.classList.add('show');
             }
@@ -1043,10 +1072,9 @@
     async function selectCity() {
         const citySelect = document.getElementById('citySelect');
         const city = citySelect.value;
+        console.log('Selected CITY:', city);
 
         if (!city) return;
-
-        initMap();
 
         const url = `https://nominatim.openstreetmap.org/search?city=${encodeURIComponent(city)}&format=json&limit=1`;
 
@@ -1056,7 +1084,13 @@
                     'User-Agent': 'PropertyListingApp/1.0'
                 }
             });
+            console.log('City API Response Status:', response.status);
+            if (!response.ok) {
+                throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+
             const data = await response.json();
+            console.log('City Data:', data);
 
             if (data.length > 0) {
                 const loc = data[0];
@@ -1071,14 +1105,23 @@
 
                 map.setView([lat, lon], 11);
 
-                document.getElementById('latitude').value = lat;
-                document.getElementById('longitude').value = lon;
+                const latInput = document.getElementById('latitude');
+                const lonInput = document.getElementById('longitude');
+                const localityInput = document.getElementById('locality');
+                if (latInput && lonInput) {
+                    latInput.value = lat;
+                    lonInput.value = lon;
+                }
+                if (localityInput) {
+                    localityInput.value = loc.display_name || city;
+                }
             } else {
-                alert("City not found on the map");
+                console.log('City not found');
+                alert('City not found on the map');
             }
         } catch (error) {
-            console.error("Error fetching city location:", error);
-            alert("Error loading city location");
+            console.error('Error fetching city location:', error);
+            alert('Error fetching city location');
         }
     }
 
@@ -1103,6 +1146,10 @@
 
         document.getElementById('latitude').value = lat;
         document.getElementById('longitude').value = lon;
+        const localityInput = document.getElementById('locality');
+        if (localityInput && loc.address && loc.address.neighbourhood) {
+            localityInput.value = loc.address.neighbourhood || loc.display_name;
+        }
     }
 
     // Close search results when clicking outside
@@ -1112,6 +1159,14 @@
 
         if (e.target !== searchInput && !searchResults.contains(e.target)) {
             searchResults.classList.remove('show');
+        }
+    });
+
+    // Initialize map on page load if locality-details is visible
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!document.getElementById('locality-details').classList.contains('d-none')) {
+            initMap();
+            map.invalidateSize();
         }
     });
 </script>
