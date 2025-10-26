@@ -127,9 +127,9 @@ public class PropertyController {
 
     @GetMapping("/property/plot")
     public String getPlotList(@ModelAttribute LandPlotRequestDto landPlotRequestDto, Model model){
-//        List<Property> properties =  propertyService.fetchRentList();
-//        model.addAttribute("properties",properties);
-//        model.addAttribute("selectedFilters", landPlotRequestDto);
+        List<Property> properties =  propertyService.fetchLandPlotList(landPlotRequestDto);
+        model.addAttribute("properties",properties);
+        model.addAttribute("selectedFilters", landPlotRequestDto);
         return "residential-plot-list";
     }
 
