@@ -374,20 +374,7 @@
     <nav class="navbar">
         <div class="container">
             <div class="d-flex justify-content-between align-items-center w-100">
-                <div class="d-flex align-items-center">
-                    <h3 class="mb-0" style="color: var(--primary-color);">
-                        <i class="fas fa-home"></i> NOBROKER
-                    </h3>
-                    <select class="form-select ms-3" style="width: auto;">
-                        <option>Rent</option>
-                        <option>Buy</option>
-                        <option>PG/Hostel</option>
-                        <option>Flatmates</option>
-                        <option>Land/Plot</option>
-                        <option>Commercial Rent</option>
-                        <option>Commercial Buy</option>
-                    </select>
-                </div>
+                <div th:replace="~{menu-switch-dropdown :: navbar(currentPage='rent')}"></div>
                 <div class="d-flex gap-3 align-items-center">
                     <button class="btn" style="background: var(--secondary-color); color: white;">
                         Post Your Property
@@ -849,73 +836,103 @@
     }
 
     // Fetch location suggestions
-    const fetchSuggestions = debounce(async () => {
-        let query = locationInput.value.trim();
-        if (!query) {
+    const searchLocations = debounce(async () => {
+        console.log('searchLocations triggered');
+        const query = locationInput.value.trim();
+        const selectedCity = citySelect.value;
+        if (!query || !selectedCity) {
+            console.log('Missing query or city', { query, selectedCity });
             suggestionsList.innerHTML = '';
             return;
         }
 
-        const city = citySelect.value;
-        if (city) {
-            query = `${query}, ${city}`;
+        if (query.length < 2) {
+            console.log('Query too short', query);
+            suggestionsList.innerHTML = '';
+            return;
         }
 
+        const searchQuery = `${encodeURIComponent(query)}, ${encodeURIComponent(selectedCity)}`;
+        const url = `https://nominatim.openstreetmap.org/search?q=${searchQuery}&format=json&limit=5&addressdetails=1`;
+        console.log('API URL:', url);
+
         try {
-            const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&limit=5`;
             const response = await fetch(url, {
                 headers: {
-                    'User-Agent': 'LeafletDemo/1.0'
+                    'User-Agent': 'PropertyListingApp/1.0'
                 }
             });
-            if (!response.ok) throw new Error('Network response was not ok');
-            const locations = await response.json();
+            console.log('API Response Status:', response.status);
+            if (!response.ok) {
+                throw new Error(`HTTP error! Status: ${response.status}`);
+            }
 
+            const locations = await response.json();
+            console.log('Locations:', locations);
             suggestionsList.innerHTML = '';
-            locations.forEach(loc => {
-                const li = document.createElement('li');
-                li.classList.add('list-group-item', 'list-group-item-action');
-                li.textContent = loc.display_name;
-                li.addEventListener('click', () => selectLocation(loc));
-                suggestionsList.appendChild(li);
-            });
+
+            if (locations.length > 0) {
+                locations.forEach(loc => {
+                    if (loc.address && (loc.address.city === selectedCity || loc.address.town === selectedCity || loc.address.village === selectedCity)) {
+                        const li = document.createElement('li');
+                        li.classList.add('list-group-item', 'list-group-item-action');
+                        li.textContent = loc.display_name;
+                        li.addEventListener('click', () => selectLocation(loc));
+                        suggestionsList.appendChild(li);
+                    }
+                });
+                if (suggestionsList.children.length > 0) {
+                    suggestionsList.classList.add('show');
+                    console.log('Results displayed', suggestionsList.children.length);
+                } else {
+                    suggestionsList.innerHTML = '<li class="list-group-item" style="pointer-events: none;">No results found in selected city</li>';
+                    suggestionsList.classList.add('show');
+                    console.log('No results in selected city');
+                }
+            } else {
+                suggestionsList.innerHTML = '<li class="list-group-item" style="pointer-events: none;">No results found</li>';
+                suggestionsList.classList.add('show');
+                console.log('No results found');
+            }
         } catch (error) {
-            console.error('Error fetching location suggestions:', error);
-            suggestionsList.innerHTML = '<li class="list-group-item">Error loading suggestions</li>';
+            console.error('Error searching locations:', error);
+            suggestionsList.innerHTML = '<li class="list-group-item" style="pointer-events: none;">Error searching locations</li>';
+            suggestionsList.classList.add('show');
         }
     }, 300);
 
-    locationInput.addEventListener('input', fetchSuggestions);
+    locationInput.addEventListener('input', searchLocations);
 
     function selectLocation(loc) {
-        // Extract subgroup from structured address if available
-        let subgroup = '';
+        // Extract locality from structured address if available
+        let locality = '';
         if (loc.address) {
-            subgroup = loc.address.suburb || loc.address.neighbourhood || loc.address.village || loc.address.town || loc.address.city || '';
+            locality = loc.address.suburb || loc.address.neighbourhood || loc.address.quarter || loc.address.village || '';
         }
 
         // Fallback: first part of display_name
-        if (!subgroup && loc.display_name) {
-            subgroup = loc.display_name.split(',')[0].trim();
+        if (!locality && loc.display_name) {
+            locality = loc.display_name.split(',')[0].trim();
         }
 
         // Avoid duplicates and limit to 5 locations
-        if (subgroup && !selectedLocations.includes(subgroup)) {
+        if (locality && !selectedLocations.includes(locality)) {
             if (selectedLocations.length >= 5) {
                 alert('Maximum 5 locations allowed');
                 return;
             }
-            selectedLocations.push(subgroup);
-            addLocationTag(subgroup);
+            selectedLocations.push(locality);
+            addLocationTag(locality);
             updateHiddenInput();
             updateClearButtonVisibility();
-            console.log('Added location:', subgroup, 'New selectedLocations:', selectedLocations); // Debug log
+            console.log('Added location:', locality, 'New selectedLocations:', selectedLocations); // Debug log
             submitFormWithDelay(); // Submit form with delay
         }
 
         // Clear input and suggestions
         locationInput.value = '';
         suggestionsList.innerHTML = '';
+        suggestionsList.classList.remove('show');
     }
 
     // Clear all selected locations
@@ -924,6 +941,7 @@
         selectedLocationsContainer.innerHTML = '';
         locationInput.value = '';
         suggestionsList.innerHTML = '';
+        suggestionsList.classList.remove('show');
         locationHiddenInput.value = '';
         updateClearButtonVisibility();
         console.log('Cleared all locations'); // Debug log

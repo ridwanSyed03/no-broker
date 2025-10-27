@@ -292,7 +292,7 @@
                         <label class="form-label">City*</label>
                         <select class="form-select" th:field="*{location.city}" id="citySelect" required onchange="selectCity()">
                             <option value="">Select</option>
-                            <option value="Bangalore">Bangalore</option>
+                            <option value="Bengaluru">Bangalore</option>
                             <option value="Pune">Pune</option>
                             <option value="Gurgaon">Gurgaon</option>
                             <option value="Delhi">Delhi</option>
@@ -518,6 +518,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 <script>
     let map = null;
     let marker = null;
@@ -624,7 +625,7 @@
             return;
         }
 
-        if (query.length < 3) {
+        if (query.length < 2) {
             console.log('Query too short', query);
             resultsList.innerHTML = '';
             resultsList.classList.remove('show');
@@ -638,18 +639,11 @@
         }
 
         searchTimeout = setTimeout(async () => {
+            const searchQuery = `${encodeURIComponent(query)}, ${encodeURIComponent(selectedCity)}`;
+            const url = `https://nominatim.openstreetmap.org/search?q=${searchQuery}&format=json&limit=5&addressdetails=1`;
+            console.log('API URL:', url);
+
             try {
-                let viewbox = '';
-                if (cityCache[selectedCity]) {
-                    const { lat, lon } = cityCache[selectedCity];
-                    viewbox = `&viewbox=${lon-0.5},${lat+0.5},${lon+0.5},${lat-0.5}&bounded=1`;
-                    console.log('Using cached city coords for viewbox:', { lat, lon });
-                }
-
-                const searchQuery = `${encodeURIComponent(query)}, ${encodeURIComponent(selectedCity)}`;
-                const url = `https://nominatim.openstreetmap.org/search?q=${searchQuery}&format=json&limit=5&addressdetails=1${viewbox}`;
-                console.log('API URL:', url);
-
                 const response = await fetch(url, {
                     headers: {
                         'User-Agent': 'PropertyListingApp/1.0'
@@ -664,39 +658,25 @@
                 console.log('Locations:', locations);
                 resultsList.innerHTML = '';
 
-                const fragment = document.createDocumentFragment();
-                let resultsFound = false;
-
                 if (locations.length > 0) {
                     locations.forEach(loc => {
                         if (loc.address && (loc.address.city === selectedCity || loc.address.town === selectedCity || loc.address.village === selectedCity)) {
                             const li = document.createElement('li');
                             li.textContent = loc.display_name;
                             li.onclick = () => showOnMap(loc);
-                            fragment.appendChild(li);
-                            resultsFound = true;
+                            resultsList.appendChild(li);
                         }
                     });
-
-                    if (resultsFound) {
-                        resultsList.appendChild(fragment);
+                    if (resultsList.children.length > 0) {
                         resultsList.classList.add('show');
                         console.log('Results displayed', resultsList.children.length);
                     } else {
-                        const li = document.createElement('li');
-                        li.style.pointerEvents = 'none';
-                        li.textContent = 'No results found in selected city';
-                        fragment.appendChild(li);
-                        resultsList.appendChild(fragment);
+                        resultsList.innerHTML = '<li style="pointer-events: none;">No results found in selected city</li>';
                         resultsList.classList.add('show');
                         console.log('No results in selected city');
                     }
                 } else {
-                    const li = document.createElement('li');
-                    li.style.pointerEvents = 'none';
-                    li.textContent = 'No results found';
-                    fragment.appendChild(li);
-                    resultsList.appendChild(fragment);
+                    resultsList.innerHTML = '<li style="pointer-events: none;">No results found</li>';
                     resultsList.classList.add('show');
                     console.log('No results found');
                 }
@@ -723,7 +703,7 @@
         if (cityCache[city]) {
             const { lat, lon, display_name } = cityCache[city];
             console.log('Using cached city data:', { lat, lon, display_name });
-            updateMapAndInputs(lat, lon, display_name || city);
+            updateMapAndInputs(lat, lon, city); // Use city name instead of display_name
             return;
         }
 
@@ -747,7 +727,7 @@
                 const lat = parseFloat(loc.lat);
                 const lon = parseFloat(loc.lon);
                 cityCache[city] = { lat, lon, display_name: loc.display_name };
-                updateMapAndInputs(lat, lon, loc.display_name || city);
+                updateMapAndInputs(lat, lon, city); // Use city name instead of display_name
             } else {
                 console.log('City not found');
                 alert('City not found on the map');
@@ -758,12 +738,12 @@
         }
     }
 
-    function updateMapAndInputs(lat, lon, displayName) {
+    function updateMapAndInputs(lat, lon, localityValue) {
         initMap();
         if (marker) map.removeLayer(marker);
 
         marker = L.marker([lat, lon]).addTo(map)
-            .bindPopup(displayName)
+            .bindPopup(localityValue)
             .openPopup();
 
         map.setView([lat, lon], 11);
@@ -777,8 +757,8 @@
             console.log('Coordinates set:', { lat, lon });
         }
         if (localityInput) {
-            localityInput.value = displayName;
-            console.log('Locality set to:', displayName);
+            localityInput.value = localityValue;
+            console.log('Locality set to:', localityValue);
         } else {
             console.error('Locality input not found');
         }
@@ -823,10 +803,15 @@
             lonInput.value = lon;
             console.log('Coordinates set:', { lat, lon });
         }
-        if (localityInput) {
-            const localityValue = loc.address && loc.address.neighbourhood ? loc.address.neighbourhood : loc.display_name.split(',')[0].trim();
+        if (localityInput && loc.address) {
+            // Prioritize locality fields: suburb, neighbourhood, quarter, village
+            const localityValue = loc.address.suburb || loc.address.neighbourhood || loc.address.quarter || loc.address.village || loc.display_name.split(',')[0].trim();
             localityInput.value = localityValue;
             console.log('Locality set to:', localityValue);
+        } else if (localityInput) {
+            // Fallback to first part of display_name
+            localityInput.value = loc.display_name.split(',')[0].trim();
+            console.log('Locality set to fallback:', loc.display_name.split(',')[0].trim());
         } else {
             console.error('Locality input not found');
         }

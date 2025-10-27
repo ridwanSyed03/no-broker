@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 
@@ -93,58 +94,99 @@ public class PropertyController {
     }
 
     @GetMapping("/property/rent")
-    public String getRentList(@ModelAttribute ResidentialRequestDto residentialRequestDto, Model model) {
+    public String getRentList(@ModelAttribute("filters") ResidentialRequestDto residentialRequestDto, Model model) {
         List<Property> properties = propertyService.fetchResidentialList(residentialRequestDto, "Rent");
-        System.out.println(properties);
         model.addAttribute("properties", properties);
         model.addAttribute("filters", residentialRequestDto);
+        model.addAttribute("currentPage", "rent");
         return "residential-rent-list";
     }
 
     @GetMapping("/property/sale")
-    public String getSaleList(@ModelAttribute ResidentialRequestDto residentialRequestDto, Model model) {
+    public String getSaleList(@ModelAttribute("filters") ResidentialRequestDto residentialRequestDto, Model model) {
         List<Property> properties = propertyService.fetchResidentialList(residentialRequestDto, "Resale");
         model.addAttribute("properties", properties);
         model.addAttribute("filters", residentialRequestDto);
+        model.addAttribute("currentPage", "buy");
         return "residential-sale-list";
     }
 
     @GetMapping("/property/pg")
-    public String getPgList(@ModelAttribute PgRequestDto pgRequestDto, Model model) {
+    public String getPgList(@ModelAttribute("selectedFilters") PgRequestDto pgRequestDto, Model model) {
         List<Property> properties = propertyService.fetchPgList();
         model.addAttribute("properties", properties);
         model.addAttribute("selectedFilters", pgRequestDto);
+        model.addAttribute("currentPage", "pg");
         return "residential-pg-list";
     }
 
     @GetMapping("/property/plot")
-    public String getPlotList(@ModelAttribute LandPlotRequestDto landPlotRequestDto, Model model) {
+    public String getPlotList(@ModelAttribute("selectedFilters") LandPlotRequestDto landPlotRequestDto, Model model) {
         List<Property> properties = propertyService.fetchLandPlotList(landPlotRequestDto);
         model.addAttribute("properties", properties);
         model.addAttribute("selectedFilters", landPlotRequestDto);
+        model.addAttribute("currentPage", "plot");
         return "residential-plot-list";
     }
 
     @GetMapping("/property/commercial/rent")
-    public String getCommercialRentList(@ModelAttribute CommercialRequestDto commercialRequestDto, Model model) {
+    public String getCommercialRentList(@ModelAttribute("selectedFilters") CommercialRequestDto commercialRequestDto, Model model) {
         List<Property> properties = propertyService.fetchCommercialList(commercialRequestDto, "Rent");
         model.addAttribute("properties", properties);
         model.addAttribute("selectedFilters", commercialRequestDto);
+        model.addAttribute("currentPage", "commercial-rent");
         return "commercial-rent-list";
     }
 
     @GetMapping("/property/commercial/buy")
-    public String getCommercialBuyList(@ModelAttribute CommercialRequestDto commercialRequestDto, Model model) {
+    public String getCommercialBuyList(@ModelAttribute("selectedFilters") CommercialRequestDto commercialRequestDto, Model model) {
         List<Property> properties = propertyService.fetchCommercialList(commercialRequestDto, "Resale");
         model.addAttribute("properties", properties);
         model.addAttribute("selectedFilters", commercialRequestDto);
+        model.addAttribute("currentPage", "commercial-buy");
         return "commercial-buy-list";
     }
 
     @GetMapping("/search")
-    public String searchRecord(@ModelAttribute SearchRequestDto searchRequestDto, Model model) {
+    public String searchRecord(@ModelAttribute SearchRequestDto searchRequestDto, Model model, RedirectAttributes redirectAttributes) {
         String screen = propertyService.fetchSearchScreen(searchRequestDto, model);
-        // Redirect to the appropriate list page with prefilled DTO in the model
+        Object filters = model.getAttribute("filters");
+        if (filters != null) {
+            redirectAttributes.addFlashAttribute("filters", filters);
+        }
+        Object selectedFilters = model.getAttribute("selectedFilters");
+        if (selectedFilters != null) {
+            redirectAttributes.addFlashAttribute("selectedFilters", selectedFilters);
+        }
         return "redirect:/" + screen;
+    }
+
+    @GetMapping("/navigate")
+    public String navigate(@RequestParam("navType") String navType) {
+        System.out.println("navigate: Received navType=" + navType);
+        switch (navType.toLowerCase()) {
+            case "rent":
+                System.out.println("navigate: Redirecting to /property/rent");
+                return "redirect:/property/rent";
+            case "buy":
+                System.out.println("navigate: Redirecting to /property/sale");
+                return "redirect:/property/sale";
+            case "pg":
+            case "flatmates":
+                System.out.println("navigate: Redirecting to /property/pg");
+                return "redirect:/property/pg";
+            case "plot":
+                System.out.println("navigate: Redirecting to /property/plot");
+                return "redirect:/property/plot";
+            case "commercial-rent":
+                System.out.println("navigate: Redirecting to /property/commercial/rent");
+                return "redirect:/property/commercial/rent";
+            case "commercial-buy":
+                System.out.println("navigate: Redirecting to /property/commercial/buy");
+                return "redirect:/property/commercial/buy";
+            default:
+                System.out.println("navigate: Invalid navType, redirecting to /property/rent");
+                return "redirect:/property/rent";
+        }
     }
 }

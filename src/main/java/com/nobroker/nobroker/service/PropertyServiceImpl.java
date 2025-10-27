@@ -133,13 +133,12 @@ public class PropertyServiceImpl implements PropertyService {
 
     @Override
     public List<Property> fetchPgList() {
-        return propertyRepository.findByPropertyCategoryAndPropertyAd("Residential", "PG/Hostel");
+        return propertyRepository.findAll();
     }
 
     @Override
     public String fetchSearchScreen(SearchRequestDto searchRequestDto, Model model) {
         String screen = "error";
-        // Initialize the appropriate DTO based on searchType and subSearch
         if (searchRequestDto.getSearchType().equalsIgnoreCase("commercial")) {
             CommercialRequestDto commercialRequestDto = new CommercialRequestDto();
             commercialRequestDto.setCity(searchRequestDto.getCity());
@@ -189,7 +188,7 @@ public class PropertyServiceImpl implements PropertyService {
                     landPlotRequestDto.setLocation(locations);
                 }
                 model.addAttribute("selectedFilters", landPlotRequestDto);
-                screen = "property/plot";
+//                screen = "property/plot";
             }
         } else if (searchRequestDto.getSearchType().equalsIgnoreCase("rent")) {
             if (searchRequestDto.getSubSearch().equalsIgnoreCase("full")) {
@@ -229,7 +228,7 @@ public class PropertyServiceImpl implements PropertyService {
                     pgRequestDto.setRoomType(roomTypes);
                 }
                 model.addAttribute("selectedFilters", pgRequestDto);
-                screen = "property/pg";
+//                screen = "property/pg";
             }
         }
         return screen;

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<!-- Navbar Fragment -->
+<div th:fragment="navbar(currentPage)">
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center w-100">
+                <div class="d-flex align-items-center">
+                    <h3 class="mb-0" style="color: #ff385c;">
+                        <i class="fas fa-home"></i> NOBROKER
+                    </h3>
+
+                    <select class="form-select ms-3" name="navType" onchange="window.location.href='/navigate?navType=' + this.value">
+                        <option value="rent" th:selected="${currentPage == 'rent'}">Rent</option>
+                        <option value="buy" th:selected="${currentPage == 'buy'}">Buy</option>
+                        <option value="pg" th:selected="${currentPage == 'pg'}">PG/Hostel</option>
+                        <option value="flatmates" th:selected="${currentPage == 'flatmates'}">Flatmates</option>
+                        <option value="plot" th:selected="${currentPage == 'plot'}">Land/Plot</option>
+                        <option value="commercial-rent" th:selected="${currentPage == 'commercial-rent'}">Commercial Rent</option>
+                        <option value="commercial-buy" th:selected="${currentPage == 'commercial-buy'}">Commercial Buy</option>
+                    </select>
+                </div>
+
+                <div class="d-flex gap-3 align-items-center">
+                    <a th:href="@{/post-property}" class="btn btn-outline-secondary text-dark">Post Your Property</a>
+                    <a href="#" class="btn btn-outline-secondary text-dark">Sign up</a>
+                    <a href="#" class="btn btn-outline-secondary text-dark">Log in</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</div>
+</body>
+</html>

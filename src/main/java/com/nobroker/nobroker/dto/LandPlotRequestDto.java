@@ -20,5 +20,4 @@ public class LandPlotRequestDto {
     private List<String> amenities = new ArrayList<>();
 
     private List<String> location;
-    private String city = "Bangalore";
-}
+    private String city = "Bengaluru";}
