@@ -113,11 +113,20 @@ public class PropertyController {
 
     @GetMapping("/property/pg")
     public String getPgList(@ModelAttribute("selectedFilters") PgRequestDto pgRequestDto, Model model) {
-        List<Property> properties = propertyService.fetchPgList();
+        List<Property> properties = propertyService.fetchPgList(pgRequestDto);
         model.addAttribute("properties", properties);
         model.addAttribute("selectedFilters", pgRequestDto);
         model.addAttribute("currentPage", "pg");
         return "residential-pg-list";
+    }
+
+    @GetMapping("/property/flatmate")
+    public String getFlatmateList(@ModelAttribute FlatmateRequestDto flatmateRequestDto, Model model) {
+        List<Property> properties = propertyService.fetchFlatmateList(flatmateRequestDto);
+        model.addAttribute("properties", properties);
+        model.addAttribute("selectedFilters", flatmateRequestDto);
+        model.addAttribute("currentPage", "flatmates");
+        return "residential-flatmates-list";
     }
 
     @GetMapping("/property/plot")
@@ -172,9 +181,11 @@ public class PropertyController {
                 System.out.println("navigate: Redirecting to /property/sale");
                 return "redirect:/property/sale";
             case "pg":
-            case "flatmates":
                 System.out.println("navigate: Redirecting to /property/pg");
                 return "redirect:/property/pg";
+            case "flatmates":
+                System.out.println("navigate: Redirecting to /property/pg");
+                return "redirect:/property/flatmate";
             case "plot":
                 System.out.println("navigate: Redirecting to /property/plot");
                 return "redirect:/property/plot";

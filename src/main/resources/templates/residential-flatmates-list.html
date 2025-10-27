@@ -3,9 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Property Listings - NoBroker</title>
+    <title>Flatmates Listings - NoBroker</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.7.0/nouislider.min.css" rel="stylesheet"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.7.0/nouislider.min.js"></script>
     <style>
         :root {
             --primary-color: #ff385c;
@@ -270,310 +272,295 @@
             border-radius: 4px;
         }
 
-
-        .chat-available {
-            background: #e8f5e9;
-            color: #2e7d32;
-            padding: 8px;
+        .location-container {
+            background: white;
+            border: 1px solid #ced4da;
             border-radius: 4px;
-            font-size: 0.85rem;
+            padding: 5px;
             display: flex;
             align-items: center;
-            gap: 8px;
-            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 5px;
         }
 
-        .chat-available .dot {
-            width: 8px;
-            height: 8px;
-            background: #4caf50;
-            border-radius: 50%;
+        .location-tag {
+            background: var(--secondary-color);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+
+        .location-tag .remove-tag {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 0.8rem;
+            line-height: 1;
+        }
+
+        .location-tag .remove-tag:hover {
+            color: #ddd;
+        }
+
+        .clear-location-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0;
+        }
+
+        .clear-location-btn:hover {
+            color: var(--primary-color);
         }
     </style>
 </head>
 <body>
-<!-- Navbar -->
-<div th:replace="~{menu-switch-dropdown :: navbar(currentPage='flatmates')}"></div>
+<form id="filterForm" action="/property/flatmate" method="get">
+    <!-- Navbar -->
+    <div th:replace="~{menu-switch-dropdown :: navbar(currentPage='flatmates')}"></div>
 
-
-<!-- Search Bar -->
-<div class="container">
-    <div class="search-bar">
-        <form th:action="@{/properties/search}" method="get" class="row g-3">
-            <div class="col-md-4">
-                <input type="text" class="form-control" name="location"
-                       th:value="${selectedLocation}" placeholder="Enter Location (e.g., Koramangala)">
-            </div>
-            <div class="col-md-2">
-                <button type="submit" class="search-btn w-100">
-                    <i class="fas fa-search"></i> Search
-                </button>
-            </div>
-        </form>
-    </div>
-</div>
-
-<!-- Main Content -->
-<div class="container">
-    <div class="row">
-        <!-- Filters Sidebar -->
-        <div class="col-md-3">
-            <div class="filters-section">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="filter-title mb-0">Filters</h5>
-                </div>
-
-                <div class="filter-group">
-                    <h6>Room Type</h6>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="sharedRoom">
-                        <label class="form-check-label" for="sharedRoom">Shared Room</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="singleRoom">
-                        <label class="form-check-label" for="singleRoom">Single Room</label>
-                    </div>
-                </div>
-
-                <div class="filter-group">
-                    <h6>Tenate Type</h6>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="male">
-                        <label class="form-check-label" for="sharedRoom">Male</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="female">
-                        <label class="form-check-label" for="singleRoom">Female</label>
-                    </div>
-                </div>
-
-                <div class="filter-group">
-                    <h6>Rent Range: ₹ 0 to ₹ 5 Lacs</h6>
-                    <input type="range" class="form-range" min="0" max="100000" step="5000" id="rentRange">
-                    <div class="d-flex justify-content-between">
-                        <small>₹ 0</small>
-                        <small>₹ 1,00,000</small>
-                    </div>
-                </div>
-
-                <div class="filter-group">
-                    <h6>Furnishing</h6>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="full">
-                        <label class="form-check-label" for="full">Full</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="semi">
-                        <label class="form-check-label" for="semi">Semi</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="None">
-                        <label class="form-check-label" for="None">None</label>
-                    </div>
-                </div>
-
-                <div class="filter-group">
-                    <h6>Shown Only</h6>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="withPhotos">
-                        <label class="form-check-label" for="withPhotos">With Photos</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="nonVegAllowed">
-                        <label class="form-check-label" for="nonVegAllowed">Non Veg Allowed</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="gym">
-                        <label class="form-check-label" for="gym">Gym</label>
-                    </div>
-                </div>
-
-                <div class="filter-group">
-                    <h6>Parking</h6>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="twoWheeler">
-                        <label class="form-check-label" for="twoWheeler">2 Wheeler</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="fourWheeler">
-                        <label class="form-check-label" for="fourWheeler">4 Wheeler</label>
-                    </div>
-                </div>
-
-
-            </div>
-        </div>
-
-        <!-- Property Listings -->
-        <div class="col-md-9">
-            <div class="listing-header d-flex justify-content-between align-items-center">
-                <div>
-                    <h5 class="mb-0">
-                        <span th:text="${totalItems}">346</span> - Apartments, Flats for Rent in
-                        <span th:text="${selectedLocation != null && !selectedLocation.isEmpty() ? selectedLocation : 'Koramangala'}">Koramangala</span>, Bangalore Karnataka Without Brokerage
-                    </h5>
-                </div>
-                <div class="d-flex align-items-center gap-2">
-                    <label class="mb-0">Sort By:</label>
-                    <select class="sort-dropdown" onchange="location.href=this.value">
-                        <option value="?sortBy=createdAt">NoBroker Rank</option>
-                        <option value="?sortBy=expectedRent">Price: Low to High</option>
-                        <option value="?sortBy=expectedRent,desc">Price: High to Low</option>
-                        <option value="?sortBy=createdAt,desc">Newest First</option>
-                    </select>
-                </div>
-            </div>
-
-
-            <!-- Property Cards -->
-            <div th:each="property : ${properties}">
-                <div class="property-card">
-                    <div class="position-relative">
-
-                        <!-- Carousel for property photos -->
-                        <div th:id="'carousel-' + ${property.id}" class="carousel slide" data-bs-ride="carousel">
-                            <div class="carousel-inner">
-                                <div th:each="photo, iterStat : ${property.photos}"
-                                     th:classappend="${iterStat.index == 0} ? ' active' : ''"
-                                     class="carousel-item">
-                                    <img th:src="${photo.imageUrl}" alt="Property Image" class="d-block w-100 property-image">
-                                </div>
-
-                                <!-- Fallback image if no photos -->
-                                <div th:if="${property.photos == null or property.photos.isEmpty()}" class="carousel-item active">
-                                    <img src="https://res.cloudinary.com/dtcphjv80/image/upload/v1735725191/travelnest_DEV/obngotcr3v23yopfo6pt.jpg"
-                                         alt="Default Property Image" class="d-block w-100 property-image">
-                                </div>
-                            </div>
-
-                            <!-- Carousel controls -->
-                            <button class="carousel-control-prev" type="button" th:attr="data-bs-target='#carousel-' + ${property.id}" data-bs-slide="prev">
-                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Previous</span>
-                            </button>
-                            <button class="carousel-control-next" type="button" th:attr="data-bs-target='#carousel-' + ${property.id}" data-bs-slide="next">
-                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Next</span>
-                            </button>
-                        </div>
-                        <span class="image-count"
-                              th:text="${property.photos != null ? property.photos.size() : 0}"></span>
-                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
-                            <i class="far fa-heart"></i>
+    <!-- Search Bar -->
+    <div class="container">
+        <input type="hidden" th:field="*{selectedFilters.city}" id="city">
+        <div class="search-bar">
+            <div class="row align-items-center">
+                <div class="col-md-4 position-relative">
+                    <div class="location-container form-control" style="min-height: 38px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 5px;">
+                        <div id="selectedLocations" style="display: flex; flex-wrap: wrap; gap: 5px;" aria-live="polite"></div>
+                        <input type="text" id="locationInput" placeholder="Enter Location (e.g., Koramangala)" style="border: none; outline: none; flex-grow: 1;">
+                        <button type="button" class="clear-location-btn" style="display: none;" aria-label="Clear all locations">
+                            <i class="fas fa-times"></i>
                         </button>
                     </div>
+                    <input type="hidden" name="location" id="locationHiddenInput" th:value="${selectedFilters.location != null and not #lists.isEmpty(selectedFilters.location) ? #strings.listJoin(selectedFilters.location, ',') : ''}">
+                    <ul id="locationSuggestions" class="list-group position-absolute w-100" style="z-index: 1000;"></ul>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="search-btn">Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <!-- Filters Sidebar -->
+            <div class="col-md-3">
+                <div class="filters-section">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="filter-title mb-0">Filters</h5>
+                    </div>
 
-                    <div class="property-details">
-                        <h5 class="property-title" th:text="${property.title}">
-                            1 BHK Flat In Utsav For Rent In Jakkasandra
+                    <!-- Property Type -->
+                    <div class="filter-group">
+                        <h6>Property Type</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="propertyTypes" id="sharedRoom" value="Shared Room"
+                                   th:checked="${selectedFilters?.propertyTypes != null && selectedFilters.propertyTypes.contains('Shared Room')}">
+                            <label class="form-check-label" for="sharedRoom">Shared Room</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="propertyTypes" id="singleRoom" value="Single Room"
+                                   th:checked="${selectedFilters?.propertyTypes != null && selectedFilters.propertyTypes.contains('Single Room')}">
+                            <label class="form-check-label" for="singleRoom">Single Room</label>
+                        </div>
+                    </div>
+
+                    <!-- Rent Range -->
+                    <div class="filter-group">
+                        <h6>Rent Range: ₹ <span id="minRentLabel" th:text="${selectedFilters?.minRent != null ? #numbers.formatInteger(selectedFilters.minRent, 0) : '0'}">0</span> to ₹ <span id="maxRentLabel" th:text="${selectedFilters?.maxRent != null ? #numbers.formatInteger(selectedFilters.maxRent, 0) : '100000'}">100000</span></h6>
+                        <div id="rentRangeSlider" style="margin: 20px 0;"></div>
+                        <div class="d-flex justify-content-between mt-2">
+                            <small>₹ 0</small>
+                            <small>₹ 100,000</small>
+                        </div>
+                        <input type="hidden" name="minRent" id="minRentInput" th:value="${selectedFilters?.minRent != null ? selectedFilters.minRent : 0}">
+                        <input type="hidden" name="maxRent" id="maxRentInput" th:value="${selectedFilters?.maxRent != null ? selectedFilters.maxRent : 100000}">
+                    </div>
+
+                    <!-- Furnishing -->
+                    <div class="filter-group">
+                        <h6>Furnishing</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="furnishing" id="full" value="Fully Furnished"
+                                   th:checked="${selectedFilters?.furnishing != null && selectedFilters.furnishing.contains('Fully Furnished')}">
+                            <label class="form-check-label" for="full">Fully Furnished</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="furnishing" id="semi" value="Semi Furnished"
+                                   th:checked="${selectedFilters?.furnishing != null && selectedFilters.furnishing.contains('Semi Furnished')}">
+                            <label class="form-check-label" for="semi">Semi Furnished</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="furnishing" id="none" value="Unfurnished"
+                                   th:checked="${selectedFilters?.furnishing != null && selectedFilters.furnishing.contains('Unfurnished')}">
+                            <label class="form-check-label" for="none">Unfurnished</label>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Property Listings -->
+            <div class="col-md-9">
+                <div class="listing-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-0">
+                            <span th:text="${totalItems}">346</span> - Flatmates in
+                            <span th:text="${selectedFilters?.location != null && !selectedFilters.location.isEmpty() ? selectedFilters.location : 'Koramangala'}">Koramangala</span>,
+                            <span th:text="${selectedFilters?.city != null && !selectedFilters.city.isEmpty() ? selectedFilters.city : 'Bangalore'}">Bangalore</span> Without Brokerage
                         </h5>
-                        <p class="property-location">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span th:text="${property.location != null ? (property.location.locality != null ? property.location.locality : '') + (property.location.city != null ? ', ' + property.location.city : '') : 'Location not specified'}">
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <label class="mb-0">Sort By:</label>
+                        <select class="sort-dropdown" onchange="location.href=this.value">
+                            <option value="?sortBy=createdAt">NoBroker Rank</option>
+                            <option value="?sortBy=expectedRent">Price: Low to High</option>
+                            <option value="?sortBy=expectedRent,desc">Price: High to Low</option>
+                            <option value="?sortBy=createdAt,desc">Newest First</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Property Cards -->
+                <div th:each="property : ${properties}">
+                    <div class="property-card">
+                        <div class="position-relative">
+                            <!-- Carousel for property photos -->
+                            <div th:id="'carousel-' + ${property.id}" class="carousel slide" data-bs-ride="carousel">
+                                <div class="carousel-inner">
+                                    <div th:each="photo, iterStat : ${property.photos}"
+                                         th:classappend="${iterStat.index == 0} ? ' active' : ''"
+                                         class="carousel-item">
+                                        <img th:src="${photo.imageUrl}" alt="Property Image" class="d-block w-100 property-image">
+                                    </div>
+                                    <div th:if="${property.photos == null or property.photos.isEmpty()}" class="carousel-item active">
+                                        <img src="https://res.cloudinary.com/dtcphjv80/image/upload/v1735725191/travelnest_DEV/obngotcr3v23yopfo6pt.jpg"
+                                             alt="Default Property Image" class="d-block w-100 property-image">
+                                    </div>
+                                </div>
+                                <button class="carousel-control-prev" type="button" th:attr="data-bs-target='#carousel-' + ${property.id}" data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Previous</span>
+                                </button>
+                                <button class="carousel-control-next" type="button" th:attr="data-bs-target='#carousel-' + ${property.id}" data-bs-slide="next">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Next</span>
+                                </button>
+                            </div>
+                            <span class="image-count"
+                                  th:text="${property.photos != null ? property.photos.size() : 0}"></span>
+                            <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+
+                        <div class="property-details">
+                            <h5 class="property-title" th:text="${property.title}">
+                                Flatmate Room In Utsav For Rent In Jakkasandra
+                            </h5>
+                            <p class="property-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span th:text="${property.location != null ? (property.location.locality != null ? property.location.locality : '') + (property.location.city != null ? ', ' + property.location.city : '') : 'Location not specified'}">
                                     Jakkasandra, Bangalore
                                 </span>
-                            <a href="#" class="text-decoration-none ms-2">Explore Nearby</a>
-                        </p>
+                            </p>
 
-                        <div class="property-price">
-                            <div class="price-item">
-                                <div class="price-value">
-                                    ₹ <span th:text="${property.price != null ? #numbers.formatDecimal(property.price, 0, 0) : '0'}">12,50,000</span>
+                            <div class="property-price">
+                                <div class="price-item">
+                                    <div class="price-value">
+                                        ₹ <span th:text="${property.expectedRent != null ? #numbers.formatDecimal(property.expectedRent, 0, 0) : '0'}">12,500</span>
+                                        <span th:if="${property.maintenanceCost != null && property.maintenanceCost > 0}"
+                                              style="font-size: 0.75rem; color: #666;">
+                                            + ₹ <span th:text="${#numbers.formatDecimal(property.maintenanceCost, 0, 0)}"></span>
+                                        </span>
+                                    </div>
+                                    <div class="price-label">Rent</div>
                                 </div>
-                                <div class="price-label">Rent</div>
-                            </div>
-
-                            <div class="price-item">
-                                <div class="price-value">
-                                    <span th:text="${property.plotArea != null ? property.plotArea + ' sq.ft' : '0 sq.ft'}">1200 sq.ft</span>
+                                <div class="price-item">
+                                    <div class="price-value">
+                                        ₹ <span th:text="${property.securityDeposit != null ? #numbers.formatDecimal(property.securityDeposit, 0, 0) : '0'}">50,000</span>
+                                    </div>
+                                    <div class="price-label">Deposit</div>
                                 </div>
-                                <div class="price-label">Plot Area</div>
-                            </div>
-
-                            <div class="price-item">
-                                <div class="price-value">
-                                    <span th:text="${property.totalFloors != null ? property.totalFloors : 'Not Specified'}">2</span>
-                                </div>
-                                <div class="price-label">Floors Allowed</div>
-                            </div>
-                        </div>
-
-                        <div class="property-features">
-                            <div class="col-6">
-                                <div class="feature-item">
-                                    <i class="fas fa-border-all"></i>
-                                    <span class="feature-badge" th:text="${property.boundaryWall != null ? property.boundaryWall : 'Not Specified'}">Yes</span>
+                                <div class="price-item">
+                                    <div class="price-value">
+                                        <span th:text="${property.builtUpArea != null ? property.builtUpArea : property.carpetArea != null ? property.carpetArea : '0'}">500</span> sqft
+                                    </div>
+                                    <div class="price-label">Built-up</div>
                                 </div>
                             </div>
 
-                            <div class="col-6">
-                                <div class="feature-item">
-                                    <i class="fas fa-ruler-vertical"></i>
-                                    <span class="feature-badge" th:text="${property.plotLength != null ? property.plotLength + ' ft' : 'Not Specified'}">50 ft</span>
+                            <div class="property-features">
+                                <div class="col-6">
+                                    <div class="feature-item">
+                                        <i class="fas fa-briefcase"></i>
+                                        <span class="feature-badge" th:text="${property.flatRoomType != null ? property.flatRoomType : 'Not Specified'}">Single Room</span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="feature-item">
+                                        <i class="fas fa-couch"></i>
+                                        <span class="feature-badge" th:text="${property.furnishing != null ? property.furnishing : 'Not Specified'}">Semi Furnished</span>
+                                    </div>
+                                </div>
+                                <div class="col-6 mt-2">
+                                    <div class="feature-item">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        <span class="feature-badge" th:text="${property.availableFrom != null ? property.availableFrom : 'Ready to Move'}">Ready to Move</span>
+                                    </div>
                                 </div>
                             </div>
 
-                            <div class="col-6 mt-2">
-                                <div class="feature-item">
-                                    <i class="fas fa-ruler-horizontal"></i>
-                                    <span class="feature-badge" th:text="${property.plotWidth != null ? property.plotWidth + ' ft' : 'Not Specified'}">30 ft</span>
-                                </div>
-                            </div>
-
-                            <div class="col-6 mt-2">
-                                <div class="feature-item">
-                                    <i class="fas fa-lock"></i>
-                                    <span class="feature-badge" th:text="${property.gatedProject != null ? (property.gatedProject ? 'Yes' : 'No') : 'Not Specified'}">Yes</span>
-                                </div>
-                            </div>
-                        </div>
-
-
-                        <!-- Property Tour Info -->
-                        <div class="property-tour" th:if="${property.startTime != null}">
-                            <div>
-                                <i class="fas fa-calendar-alt text-primary"></i>
-                                <span th:text="'Property tour at ' + ${#temporals.format(property.startTime, 'hh:mm a')} + ' Today'">
+                            <div class="property-tour" th:if="${property.startTime != null}">
+                                <div>
+                                    <i class="fas fa-calendar-alt text-primary"></i>
+                                    <span th:text="'Property tour at ' + ${#temporals.format(property.startTime, 'hh:mm a')} + ' Today'">
                                         Property tour at 04:00 PM Today
                                     </span>
+                                </div>
+                                <a href="#" class="tour-link">Join Visit</a>
                             </div>
-                            <a href="#" class="tour-link">Join Visit</a>
-                        </div>
 
-                        <!-- Chat Available -->
-                        <div class="chat-available" th:if="${property.contactPhone != null}">
-                            <span class="dot"></span>
-                            <span>Owner is available to chat now</span>
-                            <a href="#" class="ms-auto tour-link">Start Chat</a>
+                            <button class="owner-details-btn"
+                                    th:onclick="'location.href=\'/properties/' + ${property.id} + '\''">
+                                Get Owner Details
+                            </button>
                         </div>
-
-                        <button class="owner-details-btn"
-                                th:onclick="'location.href=\'/properties/' + ${property.id} + '\''">
-                            Get Owner Details
-                        </button>
                     </div>
                 </div>
-            </div>
 
-            <!-- No Results Message -->
-            <div th:if="${properties.isEmpty()}" class="text-center py-5">
-                <i class="fas fa-home fa-3x text-muted mb-3"></i>
-                <h5>No properties found</h5>
-                <p class="text-muted">Try adjusting your search filters</p>
+                <!-- No Results Message -->
+                <div th:if="${properties.isEmpty()}" class="text-center py-5">
+                    <i class="fas fa-home fa-3x text-muted mb-3"></i>
+                    <h5>No flatmates found</h5>
+                    <p class="text-muted">Try adjusting your search filters</p>
+                </div>
             </div>
         </div>
     </div>
-</div>
+</form>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    function filterByBHK(bhkType) {
-        const url = new URL(window.location.href);
-        url.searchParams.set('bhkType', bhkType);
-        url.searchParams.set('page', '0');
-        window.location.href = url.toString();
-    }
+    document.querySelectorAll('#filterForm input[type="checkbox"], #filterForm input[type="radio"]').forEach(el => {
+        el.addEventListener('change', () => {
+            console.log('Filter changed, submitting form');
+            document.getElementById('filterForm').submit();
+        });
+    });
 
     function toggleWishlist(button) {
         const icon = button.querySelector('i');
@@ -588,14 +575,278 @@
         }
     }
 
-    // Range slider value display
-    const rentRange = document.getElementById('rentRange');
-    if (rentRange) {
-        rentRange.addEventListener('input', function() {
-            const value = this.value;
-            console.log('Rent range:', value);
+    // --- NOUISLIDER RENT RANGE ---
+    var rentSlider = document.getElementById('rentRangeSlider');
+    var minRentLabel = document.getElementById('minRentLabel');
+    var maxRentLabel = document.getElementById('maxRentLabel');
+    var minRentInput = document.getElementById('minRentInput');
+    var maxRentInput = document.getElementById('maxRentInput');
+
+    if (rentSlider) {
+        var currentMinRent = parseInt(minRentInput.value) || 0;
+        var currentMaxRent = parseInt(maxRentInput.value) || 100000;
+
+        noUiSlider.create(rentSlider, {
+            start: [currentMinRent, currentMaxRent],
+            connect: true,
+            step: 5000,
+            range: {
+                'min': 0,
+                'max': 100000
+            },
+            format: {
+                to: function(value) { return Math.round(value); },
+                from: function(value) { return Number(value); }
+            }
+        });
+
+        rentSlider.noUiSlider.on('update', function(values, handle) {
+            minRentLabel.innerText = Number(values[0]).toLocaleString('en-IN');
+            maxRentLabel.innerText = Number(values[1]).toLocaleString('en-IN');
+            minRentInput.value = values[0];
+            maxRentInput.value = values[1];
+        });
+
+        rentSlider.noUiSlider.on('change', function() {
+            console.log('Rent range changed, submitting form');
+            document.getElementById('filterForm').submit();
         });
     }
+
+    // --- NOUISLIDER BUILT UP AREA ---
+    var areaSlider = document.getElementById('areaRangeSlider');
+    var minAreaLabel = document.getElementById('minAreaLabel');
+    var maxAreaLabel = document.getElementById('maxAreaLabel');
+    var minAreaInput = document.getElementById('minAreaInput');
+    var maxAreaInput = document.getElementById('maxAreaInput');
+
+    if (areaSlider) {
+        var currentMinArea = parseInt(minAreaInput.value) || 0;
+        var currentMaxArea = parseInt(maxAreaInput.value) || 100000;
+
+        noUiSlider.create(areaSlider, {
+            start: [currentMinArea, currentMaxArea],
+            connect: true,
+            step: 1000,
+            range: {
+                'min': 0,
+                'max': 100000
+            },
+            format: {
+                to: function(value) { return Math.round(value); },
+                from: function(value) { return Number(value); }
+            }
+        });
+
+        areaSlider.noUiSlider.on('update', function(values, handle) {
+            minAreaLabel.innerText = Number(values[0]).toLocaleString('en-IN');
+            maxAreaLabel.innerText = Number(values[1]).toLocaleString('en-IN');
+            minAreaInput.value = values[0];
+            maxAreaInput.value = values[1];
+        });
+
+        areaSlider.noUiSlider.on('change', function() {
+            console.log('Area range changed, submitting form');
+            document.getElementById('filterForm').submit();
+        });
+    }
+
+    const locationInput = document.getElementById('locationInput');
+    const selectedLocationsContainer = document.getElementById('selectedLocations');
+    const suggestionsList = document.getElementById('locationSuggestions');
+    const locationHiddenInput = document.getElementById('locationHiddenInput');
+    const clearLocationBtn = document.querySelector('.clear-location-btn');
+    const citySelect = document.getElementById('city');
+    const filterForm = document.getElementById('filterForm');
+
+    // Store selected locations
+    let selectedLocations = locationHiddenInput.value && locationHiddenInput.value !== '[]' ? locationHiddenInput.value.split(',').map(loc => loc.trim()).filter(loc => loc) : [];
+
+    // Initialize selected locations from hidden input (if any)
+    function initializeSelectedLocations() {
+        selectedLocationsContainer.innerHTML = '';
+        if (selectedLocations.length > 0) {
+            selectedLocations.forEach(location => addLocationTag(location));
+        }
+        updateClearButtonVisibility();
+        updateHiddenInput();
+        console.log('Initialized selectedLocations:', selectedLocations);
+    }
+
+    // Add a location tag to the UI
+    function addLocationTag(location) {
+        if (!location) return;
+        const tag = document.createElement('span');
+        tag.classList.add('location-tag');
+        tag.innerHTML = `
+            ${location}
+            <button type="button" class="remove-tag" aria-label="Remove ${location}">
+                <i class="fas fa-times"></i>
+            </button>
+        `;
+        selectedLocationsContainer.appendChild(tag);
+
+        tag.querySelector('.remove-tag').addEventListener('click', () => {
+            selectedLocations = selectedLocations.filter(loc => loc !== location);
+            tag.remove();
+            updateHiddenInput();
+            updateClearButtonVisibility();
+            console.log('Removed location:', location, 'New selectedLocations:', selectedLocations);
+            submitFormWithDelay();
+        });
+    }
+
+    // Update the hidden input with selected locations
+    function updateHiddenInput() {
+        locationHiddenInput.value = selectedLocations.length > 0 ? selectedLocations.join(',') : '';
+        console.log('Updated locationHiddenInput:', locationHiddenInput.value);
+    }
+
+    // Show/hide clear button based on selected locations
+    function updateClearButtonVisibility() {
+        clearLocationBtn.style.display = selectedLocations.length > 0 ? 'block' : 'none';
+    }
+
+    // Debounce function to limit API calls
+    function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+
+    // Submit form with a slight delay to ensure input updates
+    function submitFormWithDelay() {
+        setTimeout(() => {
+            console.log('Submitting form with location:', locationHiddenInput.value);
+            filterForm.submit();
+        }, 100);
+    }
+
+    // Fetch location suggestions
+    const searchLocations = debounce(async () => {
+        console.log('searchLocations triggered');
+        const query = locationInput.value.trim();
+        const selectedCity = citySelect.value;
+        if (!query || !selectedCity) {
+            console.log('Missing query or city', { query, selectedCity });
+            suggestionsList.innerHTML = '';
+            suggestionsList.classList.remove('show');
+            return;
+        }
+
+        if (query.length < 2) {
+            console.log('Query too short', query);
+            suggestionsList.innerHTML = '';
+            suggestionsList.classList.remove('show');
+            return;
+        }
+
+        const searchQuery = `${encodeURIComponent(query)}, ${encodeURIComponent(selectedCity)}`;
+        const url = `https://nominatim.openstreetmap.org/search?q=${searchQuery}&format=json&limit=5&addressdetails=1`;
+        console.log('API URL:', url);
+
+        try {
+            const response = await fetch(url, {
+                headers: {
+                    'User-Agent': 'PropertyListingApp/1.0'
+                }
+            });
+            console.log('API Response Status:', response.status);
+            if (!response.ok) {
+                throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+
+            const locations = await response.json();
+            console.log('Locations:', locations);
+            suggestionsList.innerHTML = '';
+
+            if (locations.length > 0) {
+                locations.forEach(loc => {
+                    if (loc.address && (loc.address.city === selectedCity || loc.address.town === selectedCity || loc.address.village === selectedCity)) {
+                        const li = document.createElement('li');
+                        li.classList.add('list-group-item', 'list-group-item-action');
+                        li.textContent = loc.display_name;
+                        li.addEventListener('click', () => selectLocation(loc));
+                        suggestionsList.appendChild(li);
+                    }
+                });
+                if (suggestionsList.children.length > 0) {
+                    suggestionsList.classList.add('show');
+                    console.log('Results displayed', suggestionsList.children.length);
+                } else {
+                    suggestionsList.innerHTML = '<li class="list-group-item" style="pointer-events: none;">No results found in selected city</li>';
+                    suggestionsList.classList.add('show');
+                    console.log('No results in selected city');
+                }
+            } else {
+                suggestionsList.innerHTML = '<li class="list-group-item" style="pointer-events: none;">No results found</li>';
+                suggestionsList.classList.add('show');
+                console.log('No results found');
+            }
+        } catch (error) {
+            console.error('Error searching locations:', error);
+            suggestionsList.innerHTML = '<li class="list-group-item" style="pointer-events: none;">Error searching locations</li>';
+            suggestionsList.classList.add('show');
+        }
+    }, 300);
+
+    locationInput.addEventListener('input', searchLocations);
+
+    function selectLocation(loc) {
+        let locality = '';
+        if (loc.address) {
+            locality = loc.address.suburb || loc.address.neighbourhood || loc.address.quarter || loc.address.village || '';
+        }
+
+        if (!locality && loc.display_name) {
+            locality = loc.display_name.split(',')[0].trim();
+        }
+
+        if (locality && !selectedLocations.includes(locality)) {
+            if (selectedLocations.length >= 5) {
+                alert('Maximum 5 locations allowed');
+                return;
+            }
+            selectedLocations.push(locality);
+            addLocationTag(locality);
+            updateHiddenInput();
+            updateClearButtonVisibility();
+            console.log('Added location:', locality, 'New selectedLocations:', selectedLocations);
+            submitFormWithDelay();
+        }
+
+        locationInput.value = '';
+        suggestionsList.innerHTML = '';
+        suggestionsList.classList.remove('show');
+    }
+
+    clearLocationBtn.addEventListener('click', () => {
+        selectedLocations = [];
+        selectedLocationsContainer.innerHTML = '';
+        locationInput.value = '';
+        suggestionsList.innerHTML = '';
+        suggestionsList.classList.remove('show');
+        locationHiddenInput.value = '';
+        updateClearButtonVisibility();
+        console.log('Cleared all locations');
+        submitFormWithDelay();
+    });
+
+    locationInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            console.log('Enter key pressed, submitting form with location:', locationHiddenInput.value);
+            filterForm.submit();
+        }
+    });
+
+    initializeSelectedLocations();
 </script>
 </body>
 </html>

@@ -4,11 +4,14 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class SearchRequestDto {
-    private String city = "Bengaluru";
+    private String city;
+    private List<String> location;
     private String searchType;
     private String subSearch;
     private String bhkType;

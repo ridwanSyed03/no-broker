@@ -1,9 +1,6 @@
 package com.nobroker.nobroker.service;
 
-import com.nobroker.nobroker.dto.CommercialRequestDto;
-import com.nobroker.nobroker.dto.LandPlotRequestDto;
-import com.nobroker.nobroker.dto.ResidentialRequestDto;
-import com.nobroker.nobroker.dto.SearchRequestDto;
+import com.nobroker.nobroker.dto.*;
 import com.nobroker.nobroker.entity.Property;
 import org.springframework.ui.Model;
 
@@ -26,7 +23,9 @@ public interface PropertyService {
 
     List<Property> fetchLandPlotList(LandPlotRequestDto landPlotRequestDto);
 
-    List<Property> fetchPgList();
+    List<Property> fetchPgList(PgRequestDto pgRequestDto);
 
     String fetchSearchScreen(SearchRequestDto searchRequestDto, Model model);
+
+    List<Property> fetchFlatmateList(FlatmateRequestDto flatmateRequestDto);
 }

@@ -256,24 +256,6 @@
             border-radius: 4px;
         }
 
-        .chat-available {
-            background: #e8f5e9;
-            color: #2e7d32;
-            padding: 8px;
-            border-radius: 4px;
-            font-size: 0.85rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 1rem;
-        }
-
-        .chat-available .dot {
-            width: 8px;
-            height: 8px;
-            background: #4caf50;
-            border-radius: 50%;
-        }
         .location-container {
             background: white;
             border: 1px solid #ced4da;
@@ -360,10 +342,6 @@
         <div class="row">
             <!-- Filters Sidebar -->
             <div class="col-md-3">
-                <!-- Hidden inputs to preserve search parameters -->
-                <input type="hidden" name="location" th:value="${selectedFilters?.location}">
-                <input type="hidden" name="city" th:value="${selectedFilters?.city}">
-
                 <div class="filters-section">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h5 class="filter-title mb-0">Filters</h5>
@@ -371,7 +349,7 @@
 
                     <!-- Price Range -->
                     <div class="filter-group">
-                        <h6>Price Range: ₹ <span id="minRentLabel" th:text="${selectedFilters?.minRent != null ? #numbers.formatInteger(selectedFilters.minRent, 0) : '0'}">0</span> to ₹ <span id="maxRentLabel" th:text="${selectedFilters?.maxRent != null ? #numbers.formatInteger(selectedFilters.maxRent, 0) : '5,00,000'}">5,00,000</span></h6>
+                        <h6>Price Range: ₹ <span id="minRentLabel" th:text="${selectedFilters?.minRent != null ? #numbers.formatInteger(selectedFilters.minRent, 0) : '0'}">0</span> to ₹ <span id="maxRentLabel" th:text="${selectedFilters?.maxRent != null ? #numbers.formatInteger(selectedFilters.maxRent, 0) : '500000'}">5,00,000</span></h6>
                         <div id="rentRangeSlider" style="margin: 20px 0;"></div>
                         <div class="d-flex justify-content-between mt-2">
                             <small>₹ 0</small>
@@ -383,7 +361,7 @@
 
                     <!-- Area Range -->
                     <div class="filter-group">
-                        <h6>Plot Area(sq. ft.): <span id="minAreaLabel" th:text="${selectedFilters?.minArea != null ? #numbers.formatInteger(selectedFilters.minArea, 0) : '0'}">0</span> sq. ft. to <span id="maxAreaLabel" th:text="${selectedFilters?.maxArea != null ? #numbers.formatInteger(selectedFilters.maxArea, 0) : '1,00,000'}">1,00,000</span> sq. ft.</h6>
+                        <h6>Plot Area(sq. ft.): <span id="minAreaLabel" th:text="${selectedFilters?.minArea != null ? #numbers.formatInteger(selectedFilters.minArea, 0) : '0'}">0</span> sq. ft. to <span id="maxAreaLabel" th:text="${selectedFilters?.maxArea != null ? #numbers.formatInteger(selectedFilters.maxArea, 0) : '100000'}">1,00,000</span> sq. ft.</h6>
                         <div id="areaRangeSlider" style="margin: 20px 0;"></div>
                         <div class="d-flex justify-content-between mt-2">
                             <small>0 sq. ft.</small>
@@ -410,49 +388,6 @@
                 </div>
             </div>
 
-<<<<<<< HEAD
-            <!-- Property Cards -->
-            <div th:each="property : ${properties}">
-                <a th:href="@{'/residential-plot-details/' + ${property.id}}" class="property-card-link">
-                    <div class="property-card">
-                    <div class="position-relative">
-                        <!-- Carousel for property photos -->
-                        <div th:id="'carousel-' + ${property.id}" class="carousel slide" data-bs-ride="carousel">
-                            <div class="carousel-inner">
-                                <div th:each="photo, iterStat : ${property.photos}"
-                                     th:classappend="${iterStat.index == 0} ? ' active' : ''"
-                                     class="carousel-item">
-                                    <img th:src="${photo.imageUrl}" alt="Property Image" class="d-block w-100 property-image">
-                                </div>
-
-                                <!-- Fallback image if no photos -->
-                                <div th:if="${property.photos == null or property.photos.isEmpty()}" class="carousel-item active">
-                                    <img src="https://res.cloudinary.com/dtcphjv80/image/upload/v1735725191/travelnest_DEV/obngotcr3v23yopfo6pt.jpg"
-                                         alt="Default Property Image" class="d-block w-100 property-image">
-                                </div>
-                            </div>
-
-                            <!-- Carousel controls -->
-                            <button class="carousel-control-prev" type="button" th:attr="data-bs-target='#carousel-' + ${property.id}" data-bs-slide="prev">
-                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Previous</span>
-                            </button>
-                            <button class="carousel-control-next" type="button" th:attr="data-bs-target='#carousel-' + ${property.id}" data-bs-slide="next">
-                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Next</span>
-                            </button>
-                        </div>
-                        <span class="image-count"
-                              th:text="${property.photos != null ? property.photos.size() : 0}"></span>
-                        <button class="wishlist-btn" onclick="toggleWishlist(this)">
-                            <i class="far fa-heart"></i>
-                        </button>
-                    </div>
-
-                    <div class="property-details">
-                        <h5 class="property-title" th:text="${property.title}">
-                            Plot For Sale In Jakkasandra
-=======
             <!-- Property Listings -->
             <div class="col-md-9">
                 <div class="listing-header d-flex justify-content-between align-items-center">
@@ -461,7 +396,6 @@
                             <span th:text="${totalItems}">346</span> - Land & Plots in
                             <span th:text="${selectedFilters?.location != null && !selectedFilters.location.isEmpty() ? selectedFilters.location : 'Koramangala'}">Koramangala</span>,
                             <span th:text="${selectedFilters?.city != null && !selectedFilters.city.isEmpty() ? selectedFilters.city : 'Bangalore'}">Bangalore</span> Without Brokerage
->>>>>>> eca05d7687a72c27b5e43a6c4d0b23652fa64ebc
                         </h5>
                     </div>
                     <div class="d-flex align-items-center gap-2">
@@ -474,138 +408,118 @@
                         </select>
                     </div>
                 </div>
-<<<<<<< HEAD
-                </a>
-            </div>
-=======
->>>>>>> eca05d7687a72c27b5e43a6c4d0b23652fa64ebc
 
                 <!-- Property Cards -->
                 <div th:each="property : ${properties}">
-                    <div class="property-card">
-                        <div class="position-relative">
-                            <!-- Carousel for property photos -->
-                            <div th:id="'carousel-' + ${property.id}" class="carousel slide" data-bs-ride="carousel">
-                                <div class="carousel-inner">
-                                    <div th:each="photo, iterStat : ${property.photos}"
-                                         th:classappend="${iterStat.index == 0} ? ' active' : ''"
-                                         class="carousel-item">
-                                        <img th:src="${photo.imageUrl}" alt="Property Image" class="d-block w-100 property-image">
+                    <a th:href="@{'/residential-plot-details/' + ${property.id}}" class="property-card-link">
+                        <div class="property-card">
+                            <div class="position-relative">
+                                <!-- Carousel for property photos -->
+                                <div th:id="'carousel-' + ${property.id}" class="carousel slide" data-bs-ride="carousel">
+                                    <div class="carousel-inner">
+                                        <div th:each="photo, iterStat : ${property.photos}"
+                                             th:classappend="${iterStat.index == 0} ? ' active' : ''"
+                                             class="carousel-item">
+                                            <img th:src="${photo.imageUrl}" alt="Property Image" class="d-block w-100 property-image">
+                                        </div>
+                                        <div th:if="${property.photos == null or property.photos.isEmpty()}" class="carousel-item active">
+                                            <img src="https://res.cloudinary.com/dtcphjv80/image/upload/v1735725191/travelnest_DEV/obngotcr3v23yopfo6pt.jpg"
+                                                 alt="Default Property Image" class="d-block w-100 property-image">
+                                        </div>
                                     </div>
-
-                                    <!-- Fallback image if no photos -->
-                                    <div th:if="${property.photos == null or property.photos.isEmpty()}" class="carousel-item active">
-                                        <img src="https://res.cloudinary.com/dtcphjv80/image/upload/v1735725191/travelnest_DEV/obngotcr3v23yopfo6pt.jpg"
-                                             alt="Default Property Image" class="d-block w-100 property-image">
-                                    </div>
+                                    <button class="carousel-control-prev" type="button" th:attr="data-bs-target='#carousel-' + ${property.id}" data-bs-slide="prev">
+                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                        <span class="visually-hidden">Previous</span>
+                                    </button>
+                                    <button class="carousel-control-next" type="button" th:attr="data-bs-target='#carousel-' + ${property.id}" data-bs-slide="next">
+                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                        <span class="visually-hidden">Next</span>
+                                    </button>
                                 </div>
-
-                                <!-- Carousel controls -->
-                                <button class="carousel-control-prev" type="button" th:attr="data-bs-target='#carousel-' + ${property.id}" data-bs-slide="prev">
-                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                    <span class="visually-hidden">Previous</span>
+                                <span class="image-count"
+                                      th:text="${property.photos != null ? property.photos.size() : 0}"></span>
+                                <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                                    <i class="far fa-heart"></i>
                                 </button>
-                                <button class="carousel-control-next" type="button" th:attr="data-bs-target='#carousel-' + ${property.id}" data-bs-slide="next">
-                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                    <span class="visually-hidden">Next</span>
-                                </button>
-                            </div>
-                            <span class="image-count"
-                                  th:text="${property.photos != null ? property.photos.size() : 0}"></span>
-                            <button class="wishlist-btn" onclick="toggleWishlist(this)">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-
-                        <div class="property-details">
-                            <h5 class="property-title" th:text="${property.title}">
-                                Plot For Sale In Jakkasandra
-                            </h5>
-                            <p class="property-location">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span th:text="${property.location != null ? (property.location.locality != null ? property.location.locality : '') + (property.location.city != null ? ', ' + property.location.city : '') : 'Location not specified'}">
-                                    Jakkasandra, Bangalore
-                                </span>
-                                <a href="#" class="text-decoration-none ms-2">Explore Nearby</a>
-                            </p>
-
-                            <div class="property-price">
-                                <div class="price-item">
-                                    <div class="price-value">
-                                        ₹ <span th:text="${property.price != null ? #numbers.formatDecimal(property.price, 0, 0) : '0'}">12,50,000</span>
-                                    </div>
-                                    <div class="price-label">Price</div>
-                                </div>
-
-                                <div class="price-item">
-                                    <div class="price-value">
-                                        <span th:text="${property.plotArea != null ? property.plotArea + ' sq.ft' : '0 sq.ft'}">1200 sq.ft</span>
-                                    </div>
-                                    <div class="price-label">Plot Area</div>
-                                </div>
-
-                                <div class="price-item">
-                                    <div class="price-value">
-                                        <span th:text="${property.totalFloors != null ? property.totalFloors : 'Not Specified'}">2</span>
-                                    </div>
-                                    <div class="price-label">Floors Allowed</div>
-                                </div>
                             </div>
 
-                            <div class="property-features">
-                                <div class="col-6">
-                                    <div class="feature-item">
-                                        <i class="fas fa-border-all"></i>
-                                        <span class="feature-badge" th:text="${property.boundaryWall != null ? property.boundaryWall : 'Not Specified'}">Yes</span>
-                                    </div>
-                                </div>
-
-                                <div class="col-6">
-                                    <div class="feature-item">
-                                        <i class="fas fa-ruler-vertical"></i>
-                                        <span class="feature-badge" th:text="${property.plotLength != null ? property.plotLength + ' ft' : 'Not Specified'}">50 ft</span>
-                                    </div>
-                                </div>
-
-                                <div class="col-6 mt-2">
-                                    <div class="feature-item">
-                                        <i class="fas fa-ruler-horizontal"></i>
-                                        <span class="feature-badge" th:text="${property.plotWidth != null ? property.plotWidth + ' ft' : 'Not Specified'}">30 ft</span>
-                                    </div>
-                                </div>
-
-                                <div class="col-6 mt-2">
-                                    <div class="feature-item">
-                                        <i class="fas fa-lock"></i>
-                                        <span class="feature-badge" th:text="${property.gatedProject != null ? (property.gatedProject ? 'Yes' : 'No') : 'Not Specified'}">Yes</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Property Tour Info -->
-                            <div class="property-tour" th:if="${property.startTime != null}">
-                                <div>
-                                    <i class="fas fa-calendar-alt text-primary"></i>
-                                    <span th:text="'Property tour available'">
-                                        Property tour available
+                            <div class="property-details">
+                                <h5 class="property-title" th:text="${property.title}">
+                                    Plot For Sale In Jakkasandra
+                                </h5>
+                                <p class="property-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span th:text="${property.location != null ? (property.location.locality != null ? property.location.locality : '') + (property.location.city != null ? ', ' + property.location.city : '') : 'Location not specified'}">
+                                        Jakkasandra, Bangalore
                                     </span>
+                                    <a href="#" class="text-decoration-none ms-2">Explore Nearby</a>
+                                </p>
+
+                                <div class="property-price">
+                                    <div class="price-item">
+                                        <div class="price-value">
+                                            ₹ <span th:text="${property.price != null ? #numbers.formatDecimal(property.price, 0, 0) : '0'}">12,50,000</span>
+                                        </div>
+                                        <div class="price-label">Price</div>
+                                    </div>
+                                    <div class="price-item">
+                                        <div class="price-value">
+                                            <span th:text="${property.plotArea != null ? property.plotArea + ' sq.ft' : '0 sq.ft'}">1200 sq.ft</span>
+                                        </div>
+                                        <div class="price-label">Plot Area</div>
+                                    </div>
+                                    <div class="price-item">
+                                        <div class="price-value">
+                                            <span th:text="${property.totalFloors != null ? property.totalFloors : 'Not Specified'}">2</span>
+                                        </div>
+                                        <div class="price-label">Floors Allowed</div>
+                                    </div>
                                 </div>
-                                <a href="#" class="tour-link">Join Visit</a>
-                            </div>
 
-                            <!-- Chat Available -->
-                            <div class="chat-available" th:if="${property.contactPhone != null}">
-                                <span class="dot"></span>
-                                <span>Owner is available to chat now</span>
-                                <a href="#" class="ms-auto tour-link">Start Chat</a>
-                            </div>
+                                <div class="property-features">
+                                    <div class="col-6">
+                                        <div class="feature-item">
+                                            <i class="fas fa-border-all"></i>
+                                            <span class="feature-badge" th:text="${property.boundaryWall != null ? (property.boundaryWall ? 'Yes' : 'No') : 'Not Specified'}">Yes</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="feature-item">
+                                            <i class="fas fa-ruler-vertical"></i>
+                                            <span class="feature-badge" th:text="${property.plotLength != null ? property.plotLength + ' ft' : 'Not Specified'}">50 ft</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 mt-2">
+                                        <div class="feature-item">
+                                            <i class="fas fa-ruler-horizontal"></i>
+                                            <span class="feature-badge" th:text="${property.plotWidth != null ? property.plotWidth + ' ft' : 'Not Specified'}">30 ft</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 mt-2">
+                                        <div class="feature-item">
+                                            <i class="fas fa-lock"></i>
+                                            <span class="feature-badge" th:text="${property.gatedProject != null ? (property.gatedProject ? 'Yes' : 'No') : 'Not Specified'}">Yes</span>
+                                        </div>
+                                    </div>
+                                </div>
 
-                            <button class="owner-details-btn"
-                                    th:onclick="'location.href=\'/properties/' + ${property.id} + '\''">
-                                Get Owner Details
-                            </button>
+                                <div class="property-tour" th:if="${property.startTime != null}">
+                                    <div>
+                                        <i class="fas fa-calendar-alt text-primary"></i>
+                                        <span th:text="'Property tour at ' + ${#temporals.format(property.startTime, 'hh:mm a')} + ' Today'">
+                                            Property tour at 04:00 PM Today
+                                        </span>
+                                    </div>
+                                    <a href="#" class="tour-link">Join Visit</a>
+                                </div>
+
+                                <button class="owner-details-btn"
+                                        th:onclick="'location.href=\'/properties/' + ${property.id} + '\''">
+                                    Get Owner Details
+                                </button>
+                            </div>
                         </div>
-                    </div>
+                    </a>
                 </div>
 
                 <!-- No Results Message -->
@@ -624,6 +538,7 @@
     // Auto-submit form when filters change
     document.querySelectorAll('#filterForm input[type="checkbox"]').forEach(el => {
         el.addEventListener('change', () => {
+            console.log('Filter changed, submitting form'); // Debug log
             document.getElementById('filterForm').submit();
         });
     });
@@ -674,6 +589,7 @@
         });
 
         rentSlider.noUiSlider.on('change', function() {
+            console.log('Price range changed, submitting form'); // Debug log
             document.getElementById('filterForm').submit();
         });
     }
@@ -711,11 +627,12 @@
         });
 
         areaSlider.noUiSlider.on('change', function() {
+            console.log('Area range changed, submitting form'); // Debug log
             document.getElementById('filterForm').submit();
         });
     }
 
-   const locationInput = document.getElementById('locationInput');
+    const locationInput = document.getElementById('locationInput');
     const selectedLocationsContainer = document.getElementById('selectedLocations');
     const suggestionsList = document.getElementById('locationSuggestions');
     const locationHiddenInput = document.getElementById('locationHiddenInput');
@@ -794,73 +711,105 @@
     }
 
     // Fetch location suggestions
-    const fetchSuggestions = debounce(async () => {
-        let query = locationInput.value.trim();
-        if (!query) {
+    const searchLocations = debounce(async () => {
+        console.log('searchLocations triggered');
+        const query = locationInput.value.trim();
+        const selectedCity = citySelect.value;
+        if (!query || !selectedCity) {
+            console.log('Missing query or city', { query, selectedCity });
             suggestionsList.innerHTML = '';
+            suggestionsList.classList.remove('show');
             return;
         }
 
-        const city = citySelect.value;
-        if (city) {
-            query = `${query}, ${city}`;
+        if (query.length < 2) {
+            console.log('Query too short', query);
+            suggestionsList.innerHTML = '';
+            suggestionsList.classList.remove('show');
+            return;
         }
 
+        const searchQuery = `${encodeURIComponent(query)}, ${encodeURIComponent(selectedCity)}`;
+        const url = `https://nominatim.openstreetmap.org/search?q=${searchQuery}&format=json&limit=5&addressdetails=1`;
+        console.log('API URL:', url);
+
         try {
-            const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&limit=5`;
             const response = await fetch(url, {
                 headers: {
-                    'User-Agent': 'LeafletDemo/1.0'
+                    'User-Agent': 'PropertyListingApp/1.0'
                 }
             });
-            if (!response.ok) throw new Error('Network response was not ok');
-            const locations = await response.json();
+            console.log('API Response Status:', response.status);
+            if (!response.ok) {
+                throw new Error(`HTTP error! Status: ${response.status}`);
+            }
 
+            const locations = await response.json();
+            console.log('Locations:', locations);
             suggestionsList.innerHTML = '';
-            locations.forEach(loc => {
-                const li = document.createElement('li');
-                li.classList.add('list-group-item', 'list-group-item-action');
-                li.textContent = loc.display_name;
-                li.addEventListener('click', () => selectLocation(loc));
-                suggestionsList.appendChild(li);
-            });
+
+            if (locations.length > 0) {
+                locations.forEach(loc => {
+                    if (loc.address && (loc.address.city === selectedCity || loc.address.town === selectedCity || loc.address.village === selectedCity)) {
+                        const li = document.createElement('li');
+                        li.classList.add('list-group-item', 'list-group-item-action');
+                        li.textContent = loc.display_name;
+                        li.addEventListener('click', () => selectLocation(loc));
+                        suggestionsList.appendChild(li);
+                    }
+                });
+                if (suggestionsList.children.length > 0) {
+                    suggestionsList.classList.add('show');
+                    console.log('Results displayed', suggestionsList.children.length);
+                } else {
+                    suggestionsList.innerHTML = '<li class="list-group-item" style="pointer-events: none;">No results found in selected city</li>';
+                    suggestionsList.classList.add('show');
+                    console.log('No results in selected city');
+                }
+            } else {
+                suggestionsList.innerHTML = '<li class="list-group-item" style="pointer-events: none;">No results found</li>';
+                suggestionsList.classList.add('show');
+                console.log('No results found');
+            }
         } catch (error) {
-            console.error('Error fetching location suggestions:', error);
-            suggestionsList.innerHTML = '<li class="list-group-item">Error loading suggestions</li>';
+            console.error('Error searching locations:', error);
+            suggestionsList.innerHTML = '<li class="list-group-item" style="pointer-events: none;">Error searching locations</li>';
+            suggestionsList.classList.add('show');
         }
     }, 300);
 
-    locationInput.addEventListener('input', fetchSuggestions);
+    locationInput.addEventListener('input', searchLocations);
 
     function selectLocation(loc) {
-        // Extract subgroup from structured address if available
-        let subgroup = '';
+        // Extract locality from structured address if available
+        let locality = '';
         if (loc.address) {
-            subgroup = loc.address.suburb || loc.address.neighbourhood || loc.address.village || loc.address.town || loc.address.city || '';
+            locality = loc.address.suburb || loc.address.neighbourhood || loc.address.quarter || loc.address.village || '';
         }
 
         // Fallback: first part of display_name
-        if (!subgroup && loc.display_name) {
-            subgroup = loc.display_name.split(',')[0].trim();
+        if (!locality && loc.display_name) {
+            locality = loc.display_name.split(',')[0].trim();
         }
 
         // Avoid duplicates and limit to 5 locations
-        if (subgroup && !selectedLocations.includes(subgroup)) {
+        if (locality && !selectedLocations.includes(locality)) {
             if (selectedLocations.length >= 5) {
                 alert('Maximum 5 locations allowed');
                 return;
             }
-            selectedLocations.push(subgroup);
-            addLocationTag(subgroup);
+            selectedLocations.push(locality);
+            addLocationTag(locality);
             updateHiddenInput();
             updateClearButtonVisibility();
-            console.log('Added location:', subgroup, 'New selectedLocations:', selectedLocations); // Debug log
+            console.log('Added location:', locality, 'New selectedLocations:', selectedLocations); // Debug log
             submitFormWithDelay(); // Submit form with delay
         }
 
         // Clear input and suggestions
         locationInput.value = '';
         suggestionsList.innerHTML = '';
+        suggestionsList.classList.remove('show');
     }
 
     // Clear all selected locations
@@ -869,6 +818,7 @@
         selectedLocationsContainer.innerHTML = '';
         locationInput.value = '';
         suggestionsList.innerHTML = '';
+        suggestionsList.classList.remove('show');
         locationHiddenInput.value = '';
         updateClearButtonVisibility();
         console.log('Cleared all locations'); // Debug log
@@ -884,7 +834,7 @@
         }
     });
 
-    // Initialize selected locations onc page load
+    // Initialize selected locations on page load
     initializeSelectedLocations();
 </script>
 </body>

@@ -88,4 +88,42 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
             @Param("boundary") String shownOnly);
 
     List<Property> findByPropertyCategoryAndPropertyAd(String residential, String s);
+
+    @Query("""
+    SELECT p
+    FROM Property p
+    JOIN p.location l
+    WHERE LOWER(p.propertyAd) = 'flatmates'
+    AND (:locations IS NULL OR LOWER(l.locality) IN :locations)
+    AND (:roomType IS NULL OR p.flatRoomType IN :roomType)
+    AND (:minRent IS NULL OR p.expectedRent >= :minRent)
+    AND (:maxRent IS NULL OR p.expectedRent <= :maxRent)
+    AND (:furnishings IS NULL OR p.furnishing IN :furnishings)
+    """)
+    List<Property> fetchFlatmateList(
+            @Param("roomType") List<String> roomType,
+            @Param("minRent") Integer minRent,
+            @Param("maxRent") Integer maxRent,
+            @Param("furnishings") List<String> furnishings,
+            @Param("locations") List<String> locations
+            );
+
+    @Query("""
+    SELECT p
+    FROM Property p
+    JOIN p.location l
+    WHERE LOWER(p.propertyAd) = 'pg/hostel'
+      AND (:pgFor = 'Anyone' OR :pgFor IS NULL OR p.pgFor = :pgFor)
+      AND (:locations IS NULL OR LOWER(l.locality) IN :locations)
+      AND (:minRent IS NULL OR p.expectedRent >= :minRent)
+      AND (:maxRent IS NULL OR p.expectedRent <= :maxRent)
+      AND (:roomType IS NULL OR p.pgRoomType IN :roomType)
+      AND (:checkPhoto = '0' OR p.photos IS NOT EMPTY)
+    """)
+    List<Property> fetchPgList(@Param("pgFor") String pgFor,
+                               @Param("roomType") List<String> roomType,
+                               @Param("locations") List<String> locations,
+                               @Param("minRent") Integer minRent,
+                               @Param("maxRent") Integer maxRent,
+                               @Param("checkPhoto") String checkPhoto);
 }
