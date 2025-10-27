@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class SearchRequestDto {
-    private String city;
+    private String city = "Bengaluru";
     private String searchType;
     private String subSearch;
     private String bhkType;

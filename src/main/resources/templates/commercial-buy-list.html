@@ -632,6 +632,7 @@
 <script>
     document.querySelectorAll('#filterForm input[type="checkbox"], #filterForm input[type="radio"]').forEach(el => {
         el.addEventListener('change', () => {
+            console.log('Filter changed, submitting form'); // Debug log
             document.getElementById('filterForm').submit();
         });
     });
@@ -649,13 +650,14 @@
         }
     }
 
+    // --- NOUISLIDER RENT RANGE ---
     var rentSlider = document.getElementById('rentRangeSlider');
     var minRentLabel = document.getElementById('minRentLabel');
     var maxRentLabel = document.getElementById('maxRentLabel');
     var minRentInput = document.getElementById('minRentInput');
     var maxRentInput = document.getElementById('maxRentInput');
 
-    if(rentSlider) {
+    if (rentSlider) {
         var currentMinRent = parseInt(minRentInput.value) || 0;
         var currentMaxRent = parseInt(maxRentInput.value) || 500000;
 
@@ -673,7 +675,6 @@
             }
         });
 
-        // Update labels & hidden inputs on slider change
         rentSlider.noUiSlider.on('update', function(values, handle) {
             minRentLabel.innerText = Number(values[0]).toLocaleString('en-IN');
             maxRentLabel.innerText = Number(values[1]).toLocaleString('en-IN');
@@ -681,8 +682,8 @@
             maxRentInput.value = values[1];
         });
 
-        // Submit form on slider change
         rentSlider.noUiSlider.on('change', function() {
+            console.log('Rent range changed, submitting form'); // Debug log
             document.getElementById('filterForm').submit();
         });
     }
@@ -694,7 +695,7 @@
     var minAreaInput = document.getElementById('minAreaInput');
     var maxAreaInput = document.getElementById('maxAreaInput');
 
-    if(areaSlider) {
+    if (areaSlider) {
         var currentMinArea = parseInt(minAreaInput.value) || 0;
         var currentMaxArea = parseInt(maxAreaInput.value) || 100000;
 
@@ -712,7 +713,6 @@
             }
         });
 
-        // Update labels & hidden inputs on slider change
         areaSlider.noUiSlider.on('update', function(values, handle) {
             minAreaLabel.innerText = Number(values[0]).toLocaleString('en-IN');
             maxAreaLabel.innerText = Number(values[1]).toLocaleString('en-IN');
@@ -720,13 +720,13 @@
             maxAreaInput.value = values[1];
         });
 
-        // Submit form on slider change
         areaSlider.noUiSlider.on('change', function() {
+            console.log('Area range changed, submitting form'); // Debug log
             document.getElementById('filterForm').submit();
         });
     }
 
-          const locationInput = document.getElementById('locationInput');
+    const locationInput = document.getElementById('locationInput');
     const selectedLocationsContainer = document.getElementById('selectedLocations');
     const suggestionsList = document.getElementById('locationSuggestions');
     const locationHiddenInput = document.getElementById('locationHiddenInput');
@@ -805,73 +805,105 @@
     }
 
     // Fetch location suggestions
-    const fetchSuggestions = debounce(async () => {
-        let query = locationInput.value.trim();
-        if (!query) {
+    const searchLocations = debounce(async () => {
+        console.log('searchLocations triggered');
+        const query = locationInput.value.trim();
+        const selectedCity = citySelect.value;
+        if (!query || !selectedCity) {
+            console.log('Missing query or city', { query, selectedCity });
             suggestionsList.innerHTML = '';
+            suggestionsList.classList.remove('show');
             return;
         }
 
-        const city = citySelect.value;
-        if (city) {
-            query = `${query}, ${city}`;
+        if (query.length < 2) {
+            console.log('Query too short', query);
+            suggestionsList.innerHTML = '';
+            suggestionsList.classList.remove('show');
+            return;
         }
 
+        const searchQuery = `${encodeURIComponent(query)}, ${encodeURIComponent(selectedCity)}`;
+        const url = `https://nominatim.openstreetmap.org/search?q=${searchQuery}&format=json&limit=5&addressdetails=1`;
+        console.log('API URL:', url);
+
         try {
-            const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&limit=5`;
             const response = await fetch(url, {
                 headers: {
-                    'User-Agent': 'LeafletDemo/1.0'
+                    'User-Agent': 'PropertyListingApp/1.0'
                 }
             });
-            if (!response.ok) throw new Error('Network response was not ok');
-            const locations = await response.json();
+            console.log('API Response Status:', response.status);
+            if (!response.ok) {
+                throw new Error(`HTTP error! Status: ${response.status}`);
+            }
 
+            const locations = await response.json();
+            console.log('Locations:', locations);
             suggestionsList.innerHTML = '';
-            locations.forEach(loc => {
-                const li = document.createElement('li');
-                li.classList.add('list-group-item', 'list-group-item-action');
-                li.textContent = loc.display_name;
-                li.addEventListener('click', () => selectLocation(loc));
-                suggestionsList.appendChild(li);
-            });
+
+            if (locations.length > 0) {
+                locations.forEach(loc => {
+                    if (loc.address && (loc.address.city === selectedCity || loc.address.town === selectedCity || loc.address.village === selectedCity)) {
+                        const li = document.createElement('li');
+                        li.classList.add('list-group-item', 'list-group-item-action');
+                        li.textContent = loc.display_name;
+                        li.addEventListener('click', () => selectLocation(loc));
+                        suggestionsList.appendChild(li);
+                    }
+                });
+                if (suggestionsList.children.length > 0) {
+                    suggestionsList.classList.add('show');
+                    console.log('Results displayed', suggestionsList.children.length);
+                } else {
+                    suggestionsList.innerHTML = '<li class="list-group-item" style="pointer-events: none;">No results found in selected city</li>';
+                    suggestionsList.classList.add('show');
+                    console.log('No results in selected city');
+                }
+            } else {
+                suggestionsList.innerHTML = '<li class="list-group-item" style="pointer-events: none;">No results found</li>';
+                suggestionsList.classList.add('show');
+                console.log('No results found');
+            }
         } catch (error) {
-            console.error('Error fetching location suggestions:', error);
-            suggestionsList.innerHTML = '<li class="list-group-item">Error loading suggestions</li>';
+            console.error('Error searching locations:', error);
+            suggestionsList.innerHTML = '<li class="list-group-item" style="pointer-events: none;">Error searching locations</li>';
+            suggestionsList.classList.add('show');
         }
     }, 300);
 
-    locationInput.addEventListener('input', fetchSuggestions);
+    locationInput.addEventListener('input', searchLocations);
 
     function selectLocation(loc) {
-        // Extract subgroup from structured address if available
-        let subgroup = '';
+        // Extract locality from structured address if available
+        let locality = '';
         if (loc.address) {
-            subgroup = loc.address.suburb || loc.address.neighbourhood || loc.address.village || loc.address.town || loc.address.city || '';
+            locality = loc.address.suburb || loc.address.neighbourhood || loc.address.quarter || loc.address.village || '';
         }
 
         // Fallback: first part of display_name
-        if (!subgroup && loc.display_name) {
-            subgroup = loc.display_name.split(',')[0].trim();
+        if (!locality && loc.display_name) {
+            locality = loc.display_name.split(',')[0].trim();
         }
 
         // Avoid duplicates and limit to 5 locations
-        if (subgroup && !selectedLocations.includes(subgroup)) {
+        if (locality && !selectedLocations.includes(locality)) {
             if (selectedLocations.length >= 5) {
                 alert('Maximum 5 locations allowed');
                 return;
             }
-            selectedLocations.push(subgroup);
-            addLocationTag(subgroup);
+            selectedLocations.push(locality);
+            addLocationTag(locality);
             updateHiddenInput();
             updateClearButtonVisibility();
-            console.log('Added location:', subgroup, 'New selectedLocations:', selectedLocations); // Debug log
+            console.log('Added location:', locality, 'New selectedLocations:', selectedLocations); // Debug log
             submitFormWithDelay(); // Submit form with delay
         }
 
         // Clear input and suggestions
         locationInput.value = '';
         suggestionsList.innerHTML = '';
+        suggestionsList.classList.remove('show');
     }
 
     // Clear all selected locations
@@ -880,6 +912,7 @@
         selectedLocationsContainer.innerHTML = '';
         locationInput.value = '';
         suggestionsList.innerHTML = '';
+        suggestionsList.classList.remove('show');
         locationHiddenInput.value = '';
         updateClearButtonVisibility();
         console.log('Cleared all locations'); // Debug log
@@ -895,7 +928,7 @@
         }
     });
 
-    // Initialize selected locations onc page load
+    // Initialize selected locations on page load
     initializeSelectedLocations();
 </script>
 </body>

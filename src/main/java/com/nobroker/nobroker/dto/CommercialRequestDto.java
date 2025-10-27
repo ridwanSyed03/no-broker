@@ -19,5 +19,4 @@ public class CommercialRequestDto {
     private List<String> furnishing = new ArrayList<>();
     private List<String> parking = new ArrayList<>();
     private List<String> location;
-    private String city = "Bangalore";
-}
+    private String city = "Bengaluru";}
