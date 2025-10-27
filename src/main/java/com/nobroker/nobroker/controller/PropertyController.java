@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 
@@ -93,7 +94,7 @@ public class PropertyController {
     }
 
     @GetMapping("/property/rent")
-    public String getRentList(@ModelAttribute ResidentialRequestDto residentialRequestDto, Model model) {
+    public String getRentList(@ModelAttribute("filters") ResidentialRequestDto residentialRequestDto, Model model) {
         List<Property> properties = propertyService.fetchResidentialList(residentialRequestDto, "Rent");
         model.addAttribute("properties", properties);
         model.addAttribute("filters", residentialRequestDto);
@@ -102,7 +103,7 @@ public class PropertyController {
     }
 
     @GetMapping("/property/sale")
-    public String getSaleList(@ModelAttribute ResidentialRequestDto residentialRequestDto, Model model) {
+    public String getSaleList(@ModelAttribute("filters") ResidentialRequestDto residentialRequestDto, Model model) {
         List<Property> properties = propertyService.fetchResidentialList(residentialRequestDto, "Resale");
         model.addAttribute("properties", properties);
         model.addAttribute("filters", residentialRequestDto);
@@ -111,7 +112,7 @@ public class PropertyController {
     }
 
     @GetMapping("/property/pg")
-    public String getPgList(@ModelAttribute PgRequestDto pgRequestDto, Model model) {
+    public String getPgList(@ModelAttribute("selectedFilters") PgRequestDto pgRequestDto, Model model) {
         List<Property> properties = propertyService.fetchPgList();
         model.addAttribute("properties", properties);
         model.addAttribute("selectedFilters", pgRequestDto);
@@ -120,7 +121,7 @@ public class PropertyController {
     }
 
     @GetMapping("/property/plot")
-    public String getPlotList(@ModelAttribute LandPlotRequestDto landPlotRequestDto, Model model) {
+    public String getPlotList(@ModelAttribute("selectedFilters") LandPlotRequestDto landPlotRequestDto, Model model) {
         List<Property> properties = propertyService.fetchLandPlotList(landPlotRequestDto);
         model.addAttribute("properties", properties);
         model.addAttribute("selectedFilters", landPlotRequestDto);
@@ -129,7 +130,7 @@ public class PropertyController {
     }
 
     @GetMapping("/property/commercial/rent")
-    public String getCommercialRentList(@ModelAttribute CommercialRequestDto commercialRequestDto, Model model) {
+    public String getCommercialRentList(@ModelAttribute("selectedFilters") CommercialRequestDto commercialRequestDto, Model model) {
         List<Property> properties = propertyService.fetchCommercialList(commercialRequestDto, "Rent");
         model.addAttribute("properties", properties);
         model.addAttribute("selectedFilters", commercialRequestDto);
@@ -138,7 +139,7 @@ public class PropertyController {
     }
 
     @GetMapping("/property/commercial/buy")
-    public String getCommercialBuyList(@ModelAttribute CommercialRequestDto commercialRequestDto, Model model) {
+    public String getCommercialBuyList(@ModelAttribute("selectedFilters") CommercialRequestDto commercialRequestDto, Model model) {
         List<Property> properties = propertyService.fetchCommercialList(commercialRequestDto, "Resale");
         model.addAttribute("properties", properties);
         model.addAttribute("selectedFilters", commercialRequestDto);
@@ -147,8 +148,16 @@ public class PropertyController {
     }
 
     @GetMapping("/search")
-    public String searchRecord(@ModelAttribute SearchRequestDto searchRequestDto, Model model) {
+    public String searchRecord(@ModelAttribute SearchRequestDto searchRequestDto, Model model, RedirectAttributes redirectAttributes) {
         String screen = propertyService.fetchSearchScreen(searchRequestDto, model);
+        Object filters = model.getAttribute("filters");
+        if (filters != null) {
+            redirectAttributes.addFlashAttribute("filters", filters);
+        }
+        Object selectedFilters = model.getAttribute("selectedFilters");
+        if (selectedFilters != null) {
+            redirectAttributes.addFlashAttribute("selectedFilters", selectedFilters);
+        }
         return "redirect:/" + screen;
     }
 
