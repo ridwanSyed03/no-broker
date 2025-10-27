@@ -101,11 +101,6 @@ public class Property {
     private LocalTime startTime;
     private LocalTime endTime;
 
-    // Contact Information
-    private String contactName;
-    private String contactEmail;
-    private String contactPhone;
-
     private boolean depositNegotiable;
 
     //Relationships
@@ -113,31 +108,31 @@ public class Property {
 //    @JoinColumn(name = "user_id", nullable = false)
 //    private User user;
 
-    @OneToMany(mappedBy = "property", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "property", cascade = {CascadeType.PERSIST,CascadeType.REMOVE, CascadeType.MERGE}, orphanRemoval = true)
     private List<Photo> photos = new ArrayList<>();
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinColumn(name = "location_id")
     private Location location;
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinColumn(name = "residential_amenities_id" )
     private ResidentialAmenities residentialAmenities;
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinColumn(name = "land_amenities_id" )
     private LandAmenities landAmenities;
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinColumn(name = "pg_amenities_id" )
     private PGAmenities pgAmenities;
 
     @JoinColumn(name = "commercial_amenities_id")
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     private CommercialAmenities commercialAmenities;
     
     @JoinColumn(name = "flatmate_amenities_id" )
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     private FlatMateAmenities flatMateAmenities;
 
     private LocalDateTime createdAt;

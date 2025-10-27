@@ -37,9 +37,6 @@ public class User {
 ////
 //    @OneToMany(mappedBy = "user")
 //    private List<Favorite> favorites = new ArrayList<>();
-//
-//    @OneToMany(mappedBy = "user")
-//    private List<Review> reviews = new ArrayList<>();
 
     @PrePersist
     protected void onCreate() {

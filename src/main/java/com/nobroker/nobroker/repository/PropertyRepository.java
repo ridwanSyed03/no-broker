@@ -86,4 +86,6 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
             @Param("maxArea") Integer maxArea,
             @Param("checkPhoto") String checkPhoto,
             @Param("boundary") String shownOnly);
+
+    List<Property> findByPropertyCategoryAndPropertyAd(String residential, String s);
 }
