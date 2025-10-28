@@ -460,13 +460,13 @@
                             <label class="form-check-label" for="full">Full</label>
                         </div>
                         <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="furnishing" value="Semi" id="semi"
+                            <input class="form-check-input" type="checkbox" name="furnishing" value="Semi Furnished" id="semi"
                                    th:checked="${selectedFilters?.furnishing != null && selectedFilters.furnishing.contains('Semi Furnished')}">
                             <label class="form-check-label" for="semi">Semi</label>
                         </div>
                         <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="furnishing" value="None" id="none"
-                                   th:checked="${selectedFilters?.furnishing != null && selectedFilters.furnishing.contains('None')}">
+                            <input class="form-check-input" type="checkbox" name="furnishing" value="Unfurnished" id="none"
+                                   th:checked="${selectedFilters?.furnishing != null && selectedFilters.furnishing.contains('Unfurnished')}">
                             <label class="form-check-label" for="none">None</label>
                         </div>
                     </div>

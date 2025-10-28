@@ -112,17 +112,20 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
     SELECT p
     FROM Property p
     JOIN p.location l
+    LEFT JOIN p.pgAmenities a
     WHERE LOWER(p.propertyAd) = 'pg/hostel'
       AND (:pgFor = 'Anyone' OR :pgFor IS NULL OR p.pgFor = :pgFor)
       AND (:locations IS NULL OR LOWER(l.locality) IN :locations)
       AND (:minRent IS NULL OR p.expectedRent >= :minRent)
       AND (:maxRent IS NULL OR p.expectedRent <= :maxRent)
       AND (:roomType IS NULL OR p.pgRoomType IN :roomType)
+      AND (:preferredFor IS NULL OR a.preferredGuests IN :preferredFor)
       AND (:checkPhoto = '0' OR p.photos IS NOT EMPTY)
     """)
     List<Property> fetchPgList(@Param("pgFor") String pgFor,
                                @Param("roomType") List<String> roomType,
                                @Param("locations") List<String> locations,
+                               @Param("preferredFor") List<String> preferredFor,
                                @Param("minRent") Integer minRent,
                                @Param("maxRent") Integer maxRent,
                                @Param("checkPhoto") String checkPhoto);

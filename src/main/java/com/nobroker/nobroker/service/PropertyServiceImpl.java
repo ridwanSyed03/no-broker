@@ -151,6 +151,7 @@ public class PropertyServiceImpl implements PropertyService {
         return propertyRepository.fetchPgList(
                 pgRequestDto.getPgFor(),
                 pgRequestDto.getRoomType(),
+                pgRequestDto.getPreferredFor(),
                 pgRequestDto.getLocation(),
                 pgRequestDto.getMinRent(),
                 pgRequestDto.getMaxRent(),

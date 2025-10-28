@@ -225,19 +225,19 @@
                     <label class="form-label">Select Room Type *</label>
                     <div class="radio-group">
                         <div class="radio-option">
-                            <input type="radio" th:field="*{pgRoomType}" id="singleRoom" value="SINGLE" required>
+                            <input type="radio" th:field="*{pgRoomType}" id="singleRoom" value="Single" required>
                             <label for="singleRoom">Single</label>
                         </div>
                         <div class="radio-option">
-                            <input type="radio" th:field="*{pgRoomType}" id="doubleRoom" value="DOUBLE">
+                            <input type="radio" th:field="*{pgRoomType}" id="doubleRoom" value="Double">
                             <label for="doubleRoom">Double</label>
                         </div>
                         <div class="radio-option">
-                            <input type="radio" th:field="*{pgRoomType}" id="tripleRoom" value="TRIPLE">
+                            <input type="radio" th:field="*{pgRoomType}" id="tripleRoom" value="Triple">
                             <label for="tripleRoom">Triple</label>
                         </div>
                         <div class="radio-option">
-                            <input type="radio" th:field="*{pgRoomType}" id="fourSharing" value="FOUR_SHARING">
+                            <input type="radio" th:field="*{pgRoomType}" id="fourSharing" value="Four">
                             <label for="fourSharing">Four Sharing</label>
                         </div>
                     </div>
@@ -370,7 +370,7 @@
                         <label class="form-label">Preferred Guests *</label>
                         <select th:field="*{pgAmenities.preferredGuests}" class="form-select" name="guests" required>
                             <option value="">Select</option>
-                            <option value="Working Professional">Working Professional</option>
+                            <option value="Professional">Working Professional</option>
                             <option value="Student">Student</option>
                             <option value="Both">Both</option>
                         </select>
