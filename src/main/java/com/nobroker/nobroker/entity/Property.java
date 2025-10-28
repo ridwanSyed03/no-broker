@@ -103,11 +103,6 @@ public class Property {
 
     private boolean depositNegotiable;
 
-    //Relationships
-//    @ManyToOne(fetch = FetchType.LAZY)
-//    @JoinColumn(name = "user_id", nullable = false)
-//    private User user;
-
     @OneToMany(mappedBy = "property", cascade = {CascadeType.PERSIST,CascadeType.REMOVE, CascadeType.MERGE}, orphanRemoval = true)
     private List<Photo> photos = new ArrayList<>();
 
@@ -130,13 +125,17 @@ public class Property {
     @JoinColumn(name = "commercial_amenities_id")
     @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     private CommercialAmenities commercialAmenities;
-    
+
     @JoinColumn(name = "flatmate_amenities_id" )
     @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     private FlatMateAmenities flatMateAmenities;
 
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 
     @PrePersist
     protected void onCreate() {
