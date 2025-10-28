@@ -28,4 +28,10 @@ public interface PropertyService {
     String fetchSearchScreen(SearchRequestDto searchRequestDto, Model model);
 
     List<Property> fetchFlatmateList(FlatmateRequestDto flatmateRequestDto);
+
+    List<Property> getProperties();
+
+    Property getPropertyById(Long propertyId);
+
+    void deleteProperty(Long propertyId);
 }

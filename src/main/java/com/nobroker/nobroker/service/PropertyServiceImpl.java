@@ -278,4 +278,19 @@ public class PropertyServiceImpl implements PropertyService {
                 flatmateRequestDto.getLocation()
         );
     }
+
+    @Override
+    public List<Property> getProperties() {
+        return propertyRepository.findAll();
+    }
+
+    @Override
+    public Property getPropertyById(Long propertyId) {
+        return propertyRepository.findById(propertyId).orElse(null);
+    }
+
+    @Override
+    public void deleteProperty(Long propertyId) {
+        propertyRepository.deleteById(propertyId);
+    }
 }
