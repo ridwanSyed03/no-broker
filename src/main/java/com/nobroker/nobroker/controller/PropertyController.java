@@ -168,28 +168,48 @@ public class PropertyController {
     }
 
     @GetMapping("/navigate")
-    public String navigate(@RequestParam("navType") String navType) {
+    public String navigate(@RequestParam("navType") String navType,
+                           @RequestParam("city") String city,
+                           RedirectAttributes redirectAttributes) {
         System.out.println("navigate: Received navType=" + navType);
+        ResidentialRequestDto residentialRequestDto = new ResidentialRequestDto();
+        CommercialRequestDto commercialRequestDto = new CommercialRequestDto();
+        residentialRequestDto.setCity(city);
+        commercialRequestDto.setCity(city);
+
         switch (navType.toLowerCase()) {
             case "rent":
+                redirectAttributes.addFlashAttribute("filters", residentialRequestDto);
                 System.out.println("navigate: Redirecting to /property/rent");
                 return "redirect:/property/rent";
             case "buy":
+                redirectAttributes.addFlashAttribute("filters", residentialRequestDto);
                 System.out.println("navigate: Redirecting to /property/sale");
                 return "redirect:/property/sale";
             case "pg":
+                PgRequestDto pgRequestDto = new PgRequestDto();
+                pgRequestDto.setCity(city);
+                redirectAttributes.addFlashAttribute("selectedFilters", pgRequestDto);
                 System.out.println("navigate: Redirecting to /property/pg");
                 return "redirect:/property/pg";
             case "flatmates":
+                FlatmateRequestDto flatmateRequestDto = new FlatmateRequestDto();
+                flatmateRequestDto.setCity(city);
+                redirectAttributes.addFlashAttribute("selectedFilters", flatmateRequestDto);
                 System.out.println("navigate: Redirecting to /property/pg");
                 return "redirect:/property/flatmate";
             case "plot":
+                LandPlotRequestDto landPlotRequestDto = new LandPlotRequestDto();
+                landPlotRequestDto.setCity(city);
+                redirectAttributes.addFlashAttribute("selectedFilters", landPlotRequestDto);
                 System.out.println("navigate: Redirecting to /property/plot");
                 return "redirect:/property/plot";
             case "commercial-rent":
+                redirectAttributes.addFlashAttribute("selectedFilters", commercialRequestDto);
                 System.out.println("navigate: Redirecting to /property/commercial/rent");
                 return "redirect:/property/commercial/rent";
             case "commercial-buy":
+                redirectAttributes.addFlashAttribute("selectedFilters", commercialRequestDto);
                 System.out.println("navigate: Redirecting to /property/commercial/buy");
                 return "redirect:/property/commercial/buy";
             default:

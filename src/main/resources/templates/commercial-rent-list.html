@@ -348,7 +348,7 @@
 <!-- Navbar -->
 <form id="filterForm" action="/property/commercial/rent" method="get">
 
-    <div th:replace="~{menu-switch-dropdown :: navbar(currentPage='commercial-rent')}"></div>
+    <div th:replace="~{menu-switch-dropdown :: navbar(currentPage='commercial-rent', selectedCity=${selectedFilters.city})}"></div>
 
 <!-- Search Bar -->
 

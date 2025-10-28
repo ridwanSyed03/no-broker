@@ -328,7 +328,7 @@
 <body>
 <form id="filterForm" action="/property/flatmate" method="get">
     <!-- Navbar -->
-    <div th:replace="~{menu-switch-dropdown :: navbar(currentPage='flatmates')}"></div>
+    <div th:replace="~{menu-switch-dropdown :: navbar(currentPage='flatmates', selectedCity=${selectedFilters.city})}"></div>
 
     <!-- Search Bar -->
     <div class="container">

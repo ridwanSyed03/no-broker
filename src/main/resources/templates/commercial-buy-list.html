@@ -348,7 +348,7 @@
 <form id="filterForm" action="/property/commercial/buy" method="get">
 
 <!-- Navbar -->
-    <div th:replace="~{menu-switch-dropdown :: navbar(currentPage='commercial-buy')}"></div>
+    <div th:replace="~{menu-switch-dropdown :: navbar(currentPage='commercial-buy', selectedCity=${selectedFilters.city})}"></div>
 <!-- Search Bar -->
     <div class="container">
         <input type="hidden" th:field="*{selectedFilters.city}" id="city">

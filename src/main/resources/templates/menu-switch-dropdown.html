@@ -6,8 +6,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+
 <!-- Navbar Fragment -->
-<div th:fragment="navbar(currentPage)">
+<div th:fragment="navbar(currentPage, selectedCity)">
     <nav class="navbar navbar-expand-lg bg-white shadow-sm">
         <div class="container">
             <div class="d-flex justify-content-between align-items-center w-100">
@@ -16,14 +17,18 @@
                         <i class="fas fa-home"></i> NOBROKER
                     </h3>
 
-                    <select class="form-select ms-3" name="navType" onchange="window.location.href='/navigate?navType=' + this.value">
-                        <option value="rent" th:selected="${currentPage == 'rent'}">Rent</option>
-                        <option value="buy" th:selected="${currentPage == 'buy'}">Buy</option>
-                        <option value="pg" th:selected="${currentPage == 'pg'}">PG/Hostel</option>
-                        <option value="flatmates" th:selected="${currentPage == 'flatmates'}">Flatmates</option>
-                        <option value="plot" th:selected="${currentPage == 'plot'}">Land/Plot</option>
+                    <!-- Hidden City Input -->
+                    <input type="hidden" id="selectedCity" th:value="${selectedCity}" />
+
+                    <!-- Nav Type Selector (Only visible dropdown) -->
+                    <select class="form-select ms-3" id="navTypeSelect">
+                        <option value="rent"           th:selected="${currentPage == 'rent'}">Rent</option>
+                        <option value="buy"            th:selected="${currentPage == 'buy'}">Buy</option>
+                        <option value="pg"             th:selected="${currentPage == 'pg'}">PG/Hostel</option>
+                        <option value="flatmates"      th:selected="${currentPage == 'flatmates'}">Flatmates</option>
+                        <option value="plot"           th:selected="${currentPage == 'plot'}">Land/Plot</option>
                         <option value="commercial-rent" th:selected="${currentPage == 'commercial-rent'}">Commercial Rent</option>
-                        <option value="commercial-buy" th:selected="${currentPage == 'commercial-buy'}">Commercial Buy</option>
+                        <option value="commercial-buy"  th:selected="${currentPage == 'commercial-buy'}">Commercial Buy</option>
                     </select>
                 </div>
 
@@ -35,6 +40,28 @@
             </div>
         </div>
     </nav>
+
+    <!-- JavaScript: Include hidden city in navigation -->
+    <script th:inline="javascript">
+        /*<![CDATA[*/
+        const navTypeSelect = document.getElementById('navTypeSelect');
+        const cityInput     = document.getElementById('selectedCity');
+
+        navTypeSelect.addEventListener('change', function() {
+            const navType = this.value;
+            const city    = cityInput.value || 'bangalore'; // fallback if empty
+            window.location.href = '/navigate?city=' + city + '&navType=' + navType;
+        });
+
+        // Optional: Trigger on page load if you want to sync URL
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentCity = cityInput.value || 'bangalore';
+            const currentNav  = navTypeSelect.value;
+            // Optionally update URL without reload if needed
+        });
+        /*]]>*/
+    </script>
 </div>
+
 </body>
 </html>

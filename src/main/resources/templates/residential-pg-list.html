@@ -347,7 +347,7 @@
 <body>
 <form id="filterForm" action="/property/pg" method="get">
     <!-- Navbar -->
-    <div th:replace="~{menu-switch-dropdown :: navbar(currentPage='pg')}"></div>
+    <div th:replace="~{menu-switch-dropdown :: navbar(currentPage='pg', selectedCity=${selectedFilters.city})}"></div>
 
     <!-- Search Bar -->
     <div class="container">

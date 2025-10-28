@@ -312,7 +312,7 @@
 <body>
 <form id="filterForm" action="/property/plot" method="get">
     <!-- Navbar -->
-    <div th:replace="~{menu-switch-dropdown :: navbar(currentPage='plot')}"></div>
+    <div th:replace="~{menu-switch-dropdown :: navbar(currentPage='plot', selectedCity=${selectedFilters.city})}"></div>
 
     <!-- Search Bar -->
     <div class="container">
