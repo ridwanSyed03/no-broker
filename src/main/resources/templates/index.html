@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NoBroker Clone</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -105,9 +104,65 @@
         .form-check-input:checked {
             accent-color: #ff4c5b;
         }
+
+        .location-container {
+            background: white;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+            min-height: 38px;
+        }
+
+        .location-tag {
+            background: #00a699;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+
+        .location-tag .remove-tag {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 0.8rem;
+            line-height: 1;
+        }
+
+        .location-tag .remove-tag:hover {
+            color: #ddd;
+        }
+
+        .clear-location-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0;
+        }
+
+        .clear-location-btn:hover {
+            color: #ff4c5b;
+        }
+
+        #locationSuggestions {
+            z-index: 1000;
+        }
     </style>
 </head>
-
 <body>
 <nav class="navbar navbar-expand-lg bg-white shadow-sm">
     <div class="container">
@@ -140,12 +195,23 @@
             <div class="search-grid">
                 <select id="citySelect" name="city" th:field="*{city}" class="form-select">
                     <option value="" disabled selected>Select City</option>
-                    <option value="bangalore">Bangalore</option>
-                    <option value="mumbai">Mumbai</option>
-                    <option value="delhi">Delhi</option>
-                    <option value="pune">Pune</option>
+                    <option value="Bengaluru">Bangalore</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Hyderabad">Hyderabad</option>
+                    <option value="Pune">Pune</option>
                 </select>
-                <input type="text" id="searchInput" name="searchQuery" th:field="*{searchQuery}" class="form-control" placeholder="Search localities or landmarks">
+                <div class="position-relative">
+                    <div class="location-container form-control">
+                        <div id="selectedLocations" style="display: flex; flex-wrap: wrap; gap: 5px;" aria-live="polite"></div>
+                        <input type="text" id="locationInput" placeholder="Search localities or landmarks" style="border: none; outline: none; flex-grow: 1;">
+                        <button type="button" class="clear-location-btn" style="display: none;" aria-label="Clear all locations">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <input type="hidden" name="location" id="locationHiddenInput" th:field="*{location}">
+                    <ul id="locationSuggestions" class="list-group position-absolute w-100"></ul>
+                </div>
                 <button type="submit" id="searchBtn">Search</button>
             </div>
 
@@ -329,8 +395,199 @@
         });
     });
 
-    // Ensure form submission includes the latest subSearch value
-    document.getElementById('searchForm').addEventListener('submit', () => {
+    // Location search functionality
+    const locationInput = document.getElementById('locationInput');
+    const selectedLocationsContainer = document.getElementById('selectedLocations');
+    const suggestionsList = document.getElementById('locationSuggestions');
+    const locationHiddenInput = document.getElementById('locationHiddenInput');
+    const clearLocationBtn = document.querySelector('.clear-location-btn');
+    const citySelect = document.getElementById('citySelect');
+    const searchForm = document.getElementById('searchForm');
+
+    // Store selected locations
+    let selectedLocations = locationHiddenInput.value && locationHiddenInput.value !== '[]' ? locationHiddenInput.value.split(',').map(loc => loc.trim()).filter(loc => loc) : [];
+
+    // Initialize selected locations from hidden input (if any)
+    function initializeSelectedLocations() {
+        selectedLocationsContainer.innerHTML = ''; // Clear any existing content
+        if (selectedLocations.length > 0) {
+            selectedLocations.forEach(location => addLocationTag(location));
+        }
+        updateClearButtonVisibility();
+        updateHiddenInput();
+        console.log('Initialized selectedLocations:', selectedLocations); // Debug log
+    }
+
+    // Add a location tag to the UI
+    function addLocationTag(location) {
+        if (!location) return; // Skip empty or invalid locations
+        const tag = document.createElement('span');
+        tag.classList.add('location-tag');
+        tag.innerHTML = `
+            ${location}
+            <button type="button" class="remove-tag" aria-label="Remove ${location}">
+                <i class="fas fa-times"></i>
+            </button>
+        `;
+        selectedLocationsContainer.appendChild(tag);
+
+        // Add event listener to remove the tag
+        tag.querySelector('.remove-tag').addEventListener('click', () => {
+            selectedLocations = selectedLocations.filter(loc => loc !== location);
+            tag.remove();
+            updateHiddenInput();
+            updateClearButtonVisibility();
+            console.log('Removed location:', location, 'New selectedLocations:', selectedLocations); // Debug log
+        });
+    }
+
+    // Update the hidden input with selected locations
+    function updateHiddenInput() {
+        locationHiddenInput.value = selectedLocations.length > 0 ? selectedLocations.join(',') : '';
+        console.log('Updated locationHiddenInput:', locationHiddenInput.value); // Debug log
+    }
+
+    // Show/hide clear button based on selected locations
+    function updateClearButtonVisibility() {
+        clearLocationBtn.style.display = selectedLocations.length > 0 ? 'block' : 'none';
+    }
+
+    // Debounce function to limit API calls
+    function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+
+    // Fetch location suggestions
+    const searchLocations = debounce(async () => {
+        console.log('searchLocations triggered');
+        const query = locationInput.value.trim();
+        const selectedCity = citySelect.value;
+        if (!query || !selectedCity) {
+            console.log('Missing query or city', { query, selectedCity });
+            suggestionsList.innerHTML = '';
+            suggestionsList.classList.remove('show');
+            return;
+        }
+
+        if (query.length < 2) {
+            console.log('Query too short', query);
+            suggestionsList.innerHTML = '';
+            suggestionsList.classList.remove('show');
+            return;
+        }
+
+        const searchQuery = `${encodeURIComponent(query)}, ${encodeURIComponent(selectedCity)}`;
+        const url = `https://nominatim.openstreetmap.org/search?q=${searchQuery}&format=json&limit=5&addressdetails=1`;
+        console.log('API URL:', url);
+
+        try {
+            const response = await fetch(url, {
+                headers: {
+                    'User-Agent': 'PropertyListingApp/1.0'
+                }
+            });
+            console.log('API Response Status:', response.status);
+            if (!response.ok) {
+                throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+
+            const locations = await response.json();
+            console.log('Locations:', locations);
+            suggestionsList.innerHTML = '';
+
+            if (locations.length > 0) {
+                locations.forEach(loc => {
+                    if (loc.address && (loc.address.city === selectedCity || loc.address.town === selectedCity || loc.address.village === selectedCity)) {
+                        const li = document.createElement('li');
+                        li.classList.add('list-group-item', 'list-group-item-action');
+                        li.textContent = loc.display_name;
+                        li.addEventListener('click', () => selectLocation(loc));
+                        suggestionsList.appendChild(li);
+                    }
+                });
+                if (suggestionsList.children.length > 0) {
+                    suggestionsList.classList.add('show');
+                    console.log('Results displayed', suggestionsList.children.length);
+                } else {
+                    suggestionsList.innerHTML = '<li class="list-group-item" style="pointer-events: none;">No results found in selected city</li>';
+                    suggestionsList.classList.add('show');
+                    console.log('No results in selected city');
+                }
+            } else {
+                suggestionsList.innerHTML = '<li class="list-group-item" style="pointer-events: none;">No results found</li>';
+                suggestionsList.classList.add('show');
+                console.log('No results found');
+            }
+        } catch (error) {
+            console.error('Error searching locations:', error);
+            suggestionsList.innerHTML = '<li class="list-group-item" style="pointer-events: none;">Error searching locations</li>';
+            suggestionsList.classList.add('show');
+        }
+    }, 300);
+
+    locationInput.addEventListener('input', searchLocations);
+
+    function selectLocation(loc) {
+        // Extract locality from structured address if available
+        let locality = '';
+        if (loc.address) {
+            locality = loc.address.suburb || loc.address.neighbourhood || loc.address.quarter || loc.address.village || '';
+        }
+
+        // Fallback: first part of display_name
+        if (!locality && loc.display_name) {
+            locality = loc.display_name.split(',')[0].trim();
+        }
+
+        // Avoid duplicates and limit to 2 locations
+        if (locality && !selectedLocations.includes(locality)) {
+            if (selectedLocations.length >= 2) {
+                alert('Maximum 2 locations allowed');
+                return;
+            }
+            selectedLocations.push(locality);
+            addLocationTag(locality);
+            updateHiddenInput();
+            updateClearButtonVisibility();
+            console.log('Added location:', locality, 'New selectedLocations:', selectedLocations); // Debug log
+        }
+
+        // Clear input and suggestions
+        locationInput.value = '';
+        suggestionsList.innerHTML = '';
+        suggestionsList.classList.remove('show');
+    }
+
+    // Clear all selected locations
+    clearLocationBtn.addEventListener('click', () => {
+        selectedLocations = [];
+        selectedLocationsContainer.innerHTML = '';
+        locationInput.value = '';
+        suggestionsList.innerHTML = '';
+        suggestionsList.classList.remove('show');
+        locationHiddenInput.value = '';
+        updateClearButtonVisibility();
+        console.log('Cleared all locations'); // Debug log
+    });
+
+    // Handle Enter key to avoid submission
+    locationInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            console.log('Enter key pressed, prevented form submission'); // Debug log
+        }
+    });
+
+    // Ensure form submission includes the latest values
+    searchForm.addEventListener('submit', (e) => {
         const subSearchRadios = document.getElementsByName('subSearchRadio');
         for (const radio of subSearchRadios) {
             if (radio.checked) {
@@ -338,13 +595,24 @@
                 break;
             }
         }
+        console.log('Form submitted with values:', {
+            location: locationHiddenInput.value,
+            city: citySelect.value,
+            searchType: document.getElementById('searchType').value,
+            subSearch: document.getElementById('subSearch').value,
+            bhkType: document.getElementById('bhkType').value,
+            tenantType: document.getElementById('tenantType').value,
+            roomType: document.getElementById('roomType').value,
+            propertyStatus: document.getElementById('propertyStatus').value,
+            propertyType: document.getElementById('propertyType').value
+        }); // Debug log
     });
 
     // Initial render
     renderFilters(currentType);
+    initializeSelectedLocations();
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
-
 </html>

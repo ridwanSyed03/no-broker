@@ -132,8 +132,30 @@ public class PropertyServiceImpl implements PropertyService {
     }
 
     @Override
-    public List<Property> fetchPgList() {
-        return propertyRepository.findAll();
+    public List<Property> fetchPgList(PgRequestDto pgRequestDto) {
+        String checkPhoto = "0";
+        if (pgRequestDto.getShownOnly() != null && pgRequestDto.getShownOnly().contains("With Photos")) {
+            checkPhoto = "1";
+        }
+        List<String> locations = pgRequestDto.getLocation();
+        if (locations != null && locations.isEmpty()) {
+            pgRequestDto.setLocation(null);
+        } else if (locations != null) {
+            pgRequestDto.setLocation(
+                    locations.stream()
+                            .filter(loc -> loc != null)
+                            .map(String::toLowerCase)
+                            .collect(Collectors.toList())
+            );
+        }
+        return propertyRepository.fetchPgList(
+                pgRequestDto.getPgFor(),
+                pgRequestDto.getRoomType(),
+                pgRequestDto.getLocation(),
+                pgRequestDto.getMinRent(),
+                pgRequestDto.getMaxRent(),
+                checkPhoto
+        );
     }
 
     @Override
@@ -188,15 +210,14 @@ public class PropertyServiceImpl implements PropertyService {
                     landPlotRequestDto.setLocation(locations);
                 }
                 model.addAttribute("selectedFilters", landPlotRequestDto);
-//                screen = "property/plot";
+                screen = "property/plot";
             }
         } else if (searchRequestDto.getSearchType().equalsIgnoreCase("rent")) {
             if (searchRequestDto.getSubSearch().equalsIgnoreCase("full")) {
                 ResidentialRequestDto residentialRequestDto = new ResidentialRequestDto();
                 residentialRequestDto.setCity(searchRequestDto.getCity());
-                if (searchRequestDto.getSearchQuery() != null && !searchRequestDto.getSearchQuery().isEmpty()) {
-                    List<String> locations = new ArrayList<>();
-                    locations.add(searchRequestDto.getSearchQuery());
+                if (searchRequestDto.getLocation() != null && !searchRequestDto.getLocation().isEmpty()) {
+                    List<String> locations = new ArrayList<>(searchRequestDto.getLocation());
                     residentialRequestDto.setLocation(locations);
                 }
                 if (searchRequestDto.getBhkType() != null && !searchRequestDto.getBhkType().isEmpty()) {
@@ -214,7 +235,7 @@ public class PropertyServiceImpl implements PropertyService {
             } else if (searchRequestDto.getSubSearch().equalsIgnoreCase("pg") || searchRequestDto.getSubSearch().equalsIgnoreCase("flatmates")) {
                 PgRequestDto pgRequestDto = new PgRequestDto();
                 pgRequestDto.setCity(searchRequestDto.getCity());
-                if (searchRequestDto.getSearchQuery() != null && !searchRequestDto.getSearchQuery().isEmpty()) {
+                if (searchRequestDto.getLocation() != null && !searchRequestDto.getLocation().isEmpty()) {
                     List<String> locations = new ArrayList<>();
                     locations.add(searchRequestDto.getSearchQuery());
                     pgRequestDto.setLocation(locations);
@@ -228,9 +249,32 @@ public class PropertyServiceImpl implements PropertyService {
                     pgRequestDto.setRoomType(roomTypes);
                 }
                 model.addAttribute("selectedFilters", pgRequestDto);
-//                screen = "property/pg";
+                screen = "property/pg";
             }
         }
         return screen;
+    }
+
+    @Override
+    public List<Property> fetchFlatmateList(FlatmateRequestDto flatmateRequestDto) {
+
+        List<String> locations = flatmateRequestDto.getLocation();
+        if (locations != null && locations.isEmpty()) {
+            flatmateRequestDto.setLocation(null);
+        } else if (locations != null) {
+            flatmateRequestDto.setLocation(
+                    locations.stream()
+                            .filter(loc -> loc != null)
+                            .map(String::toLowerCase)
+                            .collect(Collectors.toList())
+            );
+        }
+        return propertyRepository.fetchFlatmateList(
+                flatmateRequestDto.getPropertyTypes(),
+                flatmateRequestDto.getMinRent(),
+                flatmateRequestDto.getMaxRent(),
+                flatmateRequestDto.getFurnishing(),
+                flatmateRequestDto.getLocation()
+        );
     }
 }

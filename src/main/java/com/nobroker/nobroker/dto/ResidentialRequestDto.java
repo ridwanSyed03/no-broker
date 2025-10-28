@@ -25,7 +25,7 @@ public class ResidentialRequestDto {
     private String sortDirection;
 
     private List<String> location;
-    private String city = "Bengaluru";
+    private String city;
 
     private Integer pageNumber;
     private Integer pageSize;

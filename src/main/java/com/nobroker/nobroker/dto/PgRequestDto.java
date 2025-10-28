@@ -20,4 +20,5 @@ public class PgRequestDto {
     private Integer maxRent;
 
     private List<String> location;
-    private String city = "Bengaluru";}
+    private String city;
+}

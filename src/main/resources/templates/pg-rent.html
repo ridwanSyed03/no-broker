@@ -351,15 +351,15 @@
                     <label class="form-label">Place is available for *</label>
                     <div class="radio-group">
                         <div class="radio-option">
-                            <input type="radio" id="male" value="male" required>
+                            <input type="radio" id="male" th:field="*{pgFor}" value="Male" required>
                             <label for="male">Male</label>
                         </div>
                         <div class="radio-option">
-                            <input type="radio" id="female" value="female">
+                            <input type="radio" id="female" th:field="*{pgFor}" value="Female">
                             <label for="female">Female</label>
                         </div>
                         <div class="radio-option">
-                            <input type="radio" id="anyone" value="anyone">
+                            <input type="radio" id="anyone" th:field="*{pgFor}" value="Anyone">
                             <label for="anyone">Anyone</label>
                         </div>
                     </div>
