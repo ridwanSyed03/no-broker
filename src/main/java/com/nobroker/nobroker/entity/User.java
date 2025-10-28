@@ -1,45 +1,28 @@
 package com.nobroker.nobroker.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-
-import java.util.ArrayList;
-import java.util.List;
+import lombok.*;
 
 @Entity
-@Table(name = "users")
-@Setter
-@Getter
-@NoArgsConstructor
-@AllArgsConstructor
+@Table(name = "users", uniqueConstraints = @UniqueConstraint(columnNames = "phone"))
+@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class User {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true)
-    private String email;
+    @Column(nullable = false, length = 15)
+    private String phone;           // stored without +91
 
-    @Column(nullable = false)
-    private String password;
+    private String email;           // optional, filled on first-time signup
+    private String username;        // optional, filled on first-time signup
 
-    private String name;
-    private String phone;
-    private String role; // "OWNER", "TENANT", "ADMIN"
-    private Boolean isVerified = false;
-    private Long createdDate;
+    // Spring Security fields
+    private String password;        // not used for OTP login, but required by UserDetails
+    private boolean enabled = true;
 
-//    @OneToMany(mappedBy = "user")
-//    private List<Property> properties = new ArrayList<>();
-////
-//    @OneToMany(mappedBy = "user")
-//    private List<Favorite> favorites = new ArrayList<>();
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 
-    @PrePersist
-    protected void onCreate() {
-        createdDate = System.currentTimeMillis();
-    }
 }
