@@ -185,9 +185,9 @@ public class PropertyServiceImpl implements PropertyService {
             if (searchRequestDto.getSubSearch().equalsIgnoreCase("full")) {
                 ResidentialRequestDto residentialRequestDto = new ResidentialRequestDto();
                 residentialRequestDto.setCity(searchRequestDto.getCity());
-                if (searchRequestDto.getSearchQuery() != null && !searchRequestDto.getSearchQuery().isEmpty()) {
-                    List<String> locations = new ArrayList<>();
-                    locations.add(searchRequestDto.getSearchQuery());
+                if (searchRequestDto.getLocation() != null && !searchRequestDto.getLocation().isEmpty()) {
+                    List<String> locations = new ArrayList<>(searchRequestDto.getLocation());
+                    //locations.add(searchRequestDto.getLocation());
                     residentialRequestDto.setLocation(locations);
                 }
                 if (searchRequestDto.getBhkType() != null && !searchRequestDto.getBhkType().isEmpty()) {

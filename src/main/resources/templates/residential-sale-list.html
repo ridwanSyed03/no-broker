@@ -688,13 +688,6 @@
                                     </div>
                                     <a href="#" class="tour-link" onclick="event.stopPropagation();">Join Visit</a>
                                 </div>
-
-                                <div class="chat-available" th:if="${property.contactPhone != null}">
-                                    <span class="dot"></span>
-                                    <span>Owner is available to chat now</span>
-                                    <a href="#" class="ms-auto tour-link" onclick="event.stopPropagation();">Start Chat</a>
-                                </div>
-
                                 <button class="owner-details-btn"
                                         onclick="event.stopPropagation(); window.location.href='/properties/' + [[${property.id}]];">
                                     Get Owner Details
