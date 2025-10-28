@@ -3,6 +3,9 @@ package com.nobroker.nobroker.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "users", uniqueConstraints = @UniqueConstraint(columnNames = "phone"))
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
@@ -21,8 +24,7 @@ public class User {
     private String password;        // not used for OTP login, but required by UserDetails
     private boolean enabled = true;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user;
+    @OneToMany( mappedBy = "user", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE})
+    private List<Property> properties = new ArrayList<>();
 
 }
