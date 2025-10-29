@@ -371,23 +371,7 @@
 <body>
 <form id="filterForm" action="/property/sale" method="get">
     <!-- Navbar -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="d-flex justify-content-between align-items-center w-100">
-                <!-- Navbar -->
-                <div th:replace="~{menu-switch-dropdown :: navbar(currentPage='buy',selectedCity=${filters.city})}"></div>                <div class="d-flex gap-3 align-items-center">
-                    <button class="btn" style="background: var(--secondary-color); color: white;">
-                        Post Your Property
-                    </button>
-                    <i class="fas fa-heart" style="font-size: 1.2rem; cursor: pointer;"></i>
-                    <i class="fas fa-bell" style="font-size: 1.2rem; cursor: pointer;"></i>
-                    <button class="btn btn-outline-secondary rounded-circle">
-                        <i class="fas fa-user"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </nav>
+    <div th:replace="~{menu-switch-dropdown :: navbar(currentPage='buy',selectedCity=${filters.city})}"></div>
 
     <!-- Search Bar -->
     <div class="container">

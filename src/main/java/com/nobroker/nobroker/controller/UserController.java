@@ -116,4 +116,18 @@ public class UserController {
         session.setAttribute("SPRING_SECURITY_CONTEXT", SecurityContextHolder.getContext());
     }
 
+    @GetMapping("/profile")
+    public String userProfile(Model model){
+        model.addAttribute("contentFragment", "fragments/profile-content");
+        model.addAttribute("fragmentName", "profileContent");
+        return "profile";
+    }
+
+    @GetMapping("/your-properties")
+    public String showUserProperties(Model model) {
+        model.addAttribute("properties", propertyService.getProperties());
+        model.addAttribute("contentFragment", "fragments/properties-content");
+        model.addAttribute("fragmentName", "propertiesContent");
+        return "profile";
+    }
 }
