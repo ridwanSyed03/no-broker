@@ -618,13 +618,13 @@
                                 <div class="property-price">
                                     <div class="price-item">
                                         <div class="price-value">
-                                            ₹ <span th:text="${property.expectedRent != null ? #numbers.formatDecimal(property.expectedRent, 0, 0) : '0'}">12,500</span>
+                                            ₹ <span th:text="${property.price != null ? #numbers.formatDecimal(property.price, 0, 0) : '0'}">12,500</span>
                                             <span th:if="${property.maintenanceCost != null && property.maintenanceCost > 0}"
                                                   style="font-size: 0.75rem; color: #666;">
                                 + ₹ <span th:text="${#numbers.formatDecimal(property.maintenanceCost, 0, 0)}"></span> Included
                             </span>
                                         </div>
-                                        <div class="price-label">Rent</div>
+                                        <div class="price-label">Price</div>
                                     </div>
                                     <div class="price-item">
                                         <div class="price-value">
