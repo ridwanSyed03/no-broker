@@ -28,11 +28,13 @@ public class UserController {
     private final TwilioConfig twilioConfig;
     private final UserService userService;
     private final PropertyService propertyService;
+    private final UserRepository userRepository;
 
-    public UserController(TwilioConfig twilioConfig, UserService userService, PropertyService propertyService) {
+    public UserController(TwilioConfig twilioConfig, UserService userService, PropertyService propertyService, UserRepository userRepository) {
         this.twilioConfig = twilioConfig;
         this.userService = userService;
         this.propertyService = propertyService;
+        this.userRepository = userRepository;
     }
 
     @GetMapping("/my-posts")
@@ -118,16 +120,22 @@ public class UserController {
 
     @GetMapping("/profile")
     public String userProfile(Model model){
-        model.addAttribute("contentFragment", "fragments/profile-content");
-        model.addAttribute("fragmentName", "profileContent");
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        String phoneNo = auth.getName();
+        User user = userService.findByPhone(phoneNo).get();
+        model.addAttribute("user", user);
         return "profile";
     }
 
-    @GetMapping("/your-properties")
-    public String showUserProperties(Model model) {
-        model.addAttribute("properties", propertyService.getProperties());
-        model.addAttribute("contentFragment", "fragments/properties-content");
-        model.addAttribute("fragmentName", "propertiesContent");
-        return "profile";
+    @PostMapping("/profile/update/{phone}")
+    public String updateProfile(@PathVariable String phone, User user){
+        User currentUser = userService.findByPhone(phone).get();
+        currentUser.setUsername(user.getUsername());
+        currentUser.setEmail(user.getEmail());
+        currentUser.setPhone(user.getPhone());
+
+        userService.save(currentUser);
+
+        return "redirect:/";
     }
 }
