@@ -137,6 +137,12 @@ public class Property {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
+    @ManyToMany(mappedBy = "favouriteProperties")
+    private List<User> favouritedBy = new ArrayList<>();
+
+    @Transient
+    private boolean isFavourite;
+
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();

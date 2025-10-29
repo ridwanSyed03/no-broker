@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!--<html xmlns:th="http://www.thymeleaf.org"-->
+<!--      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">-->
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -192,7 +194,7 @@
                 <li class="nav-item dropdown" > <!-- th:if="${session.user != null}" -->
                     <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
                         <i class="fas fa-user-circle fs-4 me-2"></i>
-<!--                        <span th:text="${session.user.name}">User</span>-->
+<!--                        <span sec:authentication="name">User</span>-->
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li><a class="dropdown-item" th:href="@{/profile}">My Profile</a></li>

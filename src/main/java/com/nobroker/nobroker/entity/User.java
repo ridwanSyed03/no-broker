@@ -27,4 +27,13 @@ public class User {
     @OneToMany( mappedBy = "user", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE})
     private List<Property> properties = new ArrayList<>();
 
+    @ManyToMany
+    @JoinTable(
+            name = "user_favourites",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "property_id"),
+            uniqueConstraints = @UniqueConstraint(columnNames = {"user_id", "property_id"})
+    )
+    private List<Property> favouriteProperties = new ArrayList<>();
+
 }
