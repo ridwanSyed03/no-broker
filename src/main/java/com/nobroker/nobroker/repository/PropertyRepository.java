@@ -129,4 +129,7 @@ public interface PropertyRepository extends JpaRepository<Property, Long> {
                                @Param("minRent") Integer minRent,
                                @Param("maxRent") Integer maxRent,
                                @Param("checkPhoto") String checkPhoto);
+
+    @Query("SELECT p FROM User u JOIN u.properties p WHERE u.phone = :phoneNo")
+    List<Property> findPropertiesByUserPhone(@Param("phoneNo") String phoneNo);
 }

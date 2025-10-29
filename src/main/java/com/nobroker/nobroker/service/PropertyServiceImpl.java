@@ -26,7 +26,7 @@ public class PropertyServiceImpl implements PropertyService {
     @Override
     public Property saveProperty(Property property) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        String phoneNo = "91777"; //auth.getName();
+        String phoneNo = auth.getName();
         User user = userRepository.findByPhone(phoneNo).get();
         property.setUser(user);
         return propertyRepository.save(property);
@@ -290,7 +290,9 @@ public class PropertyServiceImpl implements PropertyService {
 
     @Override
     public List<Property> getProperties() {
-        return propertyRepository.findAll();
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        String phoneNo = auth.getName();
+        return propertyRepository.findPropertiesByUserPhone(phoneNo);
     }
 
     @Override

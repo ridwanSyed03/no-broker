@@ -22,11 +22,21 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/","/property/rent","/property/sale","/property/pg","/property/flatmate","/property/plot","/property/commercial/rent","/property/commercial/buy","/search","/navigate","/signup-login","/signup","/login","/verifyOtp","/complete-signup").permitAll()
+                        .requestMatchers("/","/property/rent","/property/sale","/property/pg",
+                                "/property/flatmate","/property/plot","/property/commercial/rent",
+                                "/property/commercial/buy","/search","/navigate","/signup-login",
+                                "/signup","/login","/verifyOtp","/complete-signup").permitAll()
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form.disable())
-                .httpBasic(httpBasic -> httpBasic.disable());
+                .httpBasic(httpBasic -> httpBasic.disable())
+                .logout(logout -> logout
+                        .logoutUrl("/logout")
+                        .logoutSuccessUrl("/")
+                        .invalidateHttpSession(true)
+                        .deleteCookies("JSESSIONID")
+                        .permitAll()
+                );
 
         return http.build();
     }
