@@ -744,46 +744,34 @@
 
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY"></script>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 <script th:inline="javascript">
     /*<![CDATA[*/
     // Initialize map
     function initMap() {
         var lat = /*[[${property.location.latitude}]]*/ 12.9116;
         var lng = /*[[${property.location.longitude}]]*/ 77.6446;
+        var location = [lat, lng];
 
-        var location = { lat: lat, lng: lng };
+        // Initialize Leaflet map
+        var map = L.map('map').setView(location, 15);
 
-        var map = new google.maps.Map(document.getElementById('map'), {
-            zoom: 15,
-            center: location,
-            styles: [
-                {
-                    featureType: 'poi',
-                    elementType: 'labels',
-                    stylers: [{ visibility: 'off' }]
-                }
-            ]
-        });
+        // Add OpenStreetMap tile layer
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            maxZoom: 19
+        }).addTo(map);
 
-        var marker = new google.maps.Marker({
-            position: location,
-            map: map,
-            title: 'Property Location',
-            animation: google.maps.Animation.DROP
-        });
+        // Add marker
+        var marker = L.marker(location).addTo(map);
 
-        var infoWindow = new google.maps.InfoWindow({
-            content: '<div style="padding: 10px;"><h3>Property Location</h3><p>/*[[${property.location.locality}]]*/</p></div>'
-        });
-
-        marker.addListener('click', function() {
-            infoWindow.open(map, marker);
-        });
+        // Add popup
+        var popupContent = '<div style="padding: 10px;"><h3>Property Location</h3><p>/*[[${property.location.locality}]]*/</p></div>';
+        marker.bindPopup(popupContent);
     }
 
     // Initialize when page loads
-    if (typeof google !== 'undefined') {
+    if (typeof L !== 'undefined') {
         initMap();
     }
 
