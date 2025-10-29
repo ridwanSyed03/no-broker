@@ -22,10 +22,11 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .anyRequest().permitAll()
+                        .requestMatchers("/","/property/rent","/property/sale","/property/pg","/property/flatmate","/property/plot","/property/commercial/rent","/property/commercial/buy","/search","/navigate","/signup-login","/signup","/login","/verifyOtp","/complete-signup").permitAll()
+                        .anyRequest().authenticated()
                 )
-                .formLogin(form -> form.disable()) // disable Spring's default login
-                .httpBasic(httpBasic -> httpBasic.disable()); // disable basic auth
+                .formLogin(form -> form.disable())
+                .httpBasic(httpBasic -> httpBasic.disable());
 
         return http.build();
     }
