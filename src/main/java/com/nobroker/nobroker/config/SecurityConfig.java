@@ -25,7 +25,9 @@ public class SecurityConfig {
                         .requestMatchers("/","/property/rent","/property/sale","/property/pg",
                                 "/property/flatmate","/property/plot","/property/commercial/rent",
                                 "/property/commercial/buy","/search","/navigate","/signup-login",
-                                "/signup","/login","/verifyOtp","/complete-signup").permitAll()
+                                "/signup","/login","/verifyOtp","/complete-signup",
+                                "/commercial-details/**","/residential-rent-details/**","/residential-sale-details/**",
+                                "/residential-pg-details/**","/residential-plot-details/").permitAll()
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form.disable())
@@ -36,6 +38,13 @@ public class SecurityConfig {
                         .invalidateHttpSession(true)
                         .deleteCookies("JSESSIONID")
                         .permitAll()
+                ).exceptionHandling(ex -> ex
+                        // For 401 Unauthorized
+                        .authenticationEntryPoint((request, response, authException) ->
+                                response.sendRedirect("/signup-login"))
+                        // For 403 Forbidden
+                        .accessDeniedHandler((request, response, accessDeniedException) ->
+                                response.sendRedirect("/signup-login"))
                 );
 
         return http.build();

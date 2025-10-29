@@ -340,14 +340,14 @@
 <div class="content-wrapper">
     <!-- fragments/profile-content.html -->
     <h4>Edit Your Profile</h4>
-    <form th:action="@{/profile/update}" method="post">
+    <form th:action="@{'/profile/update/'+ ${user.phone}}" method="post">
             <!-- Name Field -->
             <div class="form-row">
                 <label for="name">Name</label>
                 <div class="input-wrapper">
                     <!-- null-safe: if user can be null, use the ternary below -->
-                    <input type="text" id="name" name="name"
-                           th:value="${user != null ? user.name : ''}" />
+                    <input type="text" id="name" name="username"
+                           th:value="${user != null ? user.username : ''}" />
                 </div>
             </div>
 
