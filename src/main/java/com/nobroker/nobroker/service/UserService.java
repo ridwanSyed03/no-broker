@@ -44,8 +44,8 @@ public class UserService {
             return false;
         }
         if(otp.get().getCode().equals(loginRequest.getOtp())){
-            otp.get().setUsed(true);
-            otpRepository.save(otp.get());
+
+            otpRepository.delete(otp.get());
             return true;
         }
         return false;

@@ -12,6 +12,7 @@ import jakarta.servlet.http.*;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.*;
 import org.springframework.security.core.context.*;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.*;
 import org.springframework.ui.*;
 import org.springframework.validation.*;
@@ -70,14 +71,14 @@ public class UserController {
 
     @PostMapping("/verifyOtp")
     public String verifyOtp(@ModelAttribute LoginRequestDto loginRequest,
-                            Model model,
+                            HttpSession session,
                             RedirectAttributes redirectAttributes) {
         String screen = "";
         boolean authenticated = userService.authenticateUser(loginRequest);
         if(authenticated){
             Optional<User> user = userService.findByPhone("+91"+loginRequest.getPhoneNumber());
             if (user.isPresent()) {
-                authenticateUser(user.get());
+                authenticateUser(user.get(), session);
                 return "redirect:/";
             }else {
                 redirectAttributes.addFlashAttribute("phone", loginRequest.getPhoneNumber());
@@ -100,13 +101,19 @@ public class UserController {
     }
 
 
-    private void authenticateUser(User user) {
-        Authentication auth = new UsernamePasswordAuthenticationToken(
-                new com.nobroker.nobroker.security.AppUserDetails(user),
-                null,
-                java.util.List.of(new org.springframework.security.core.authority.SimpleGrantedAuthority("ROLE_USER"))
-        );
+    private void authenticateUser(User user,  HttpSession session) {
+
+        UserDetails userDetails = org.springframework.security.core.userdetails.User
+                .withUsername(user.getPhone())
+                .password("")
+                .roles("USER")
+                .build();
+
+        UsernamePasswordAuthenticationToken auth =
+                new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
+
         SecurityContextHolder.getContext().setAuthentication(auth);
+        session.setAttribute("SPRING_SECURITY_CONTEXT", SecurityContextHolder.getContext());
     }
 
 }

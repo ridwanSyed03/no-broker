@@ -2,7 +2,11 @@ package com.nobroker.nobroker.service;
 
 import com.nobroker.nobroker.dto.*;
 import com.nobroker.nobroker.entity.Property;
+import com.nobroker.nobroker.entity.User;
 import com.nobroker.nobroker.repository.PropertyRepository;
+import com.nobroker.nobroker.repository.UserRepository;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.ui.Model;
 
@@ -13,13 +17,18 @@ import java.util.stream.Collectors;
 @Service
 public class PropertyServiceImpl implements PropertyService {
     private final PropertyRepository propertyRepository;
-
-    public PropertyServiceImpl(PropertyRepository propertyRepository) {
+    private final UserRepository userRepository;
+    public PropertyServiceImpl(PropertyRepository propertyRepository, UserRepository userRepository) {
         this.propertyRepository = propertyRepository;
+        this.userRepository = userRepository;
     }
 
     @Override
     public Property saveProperty(Property property) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        String phoneNo = auth.getName();
+        User user = userRepository.findByPhone(phoneNo).get();
+        property.setUser(user);
         return propertyRepository.save(property);
     }
 
