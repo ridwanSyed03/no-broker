@@ -2,124 +2,148 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NoBroker Clone - Property Type Selector</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      padding: 20px;
-      text-align: center;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoBroker Clone - Property Type Selector</title>
+    <style>
+        body {
+          font-family: Arial, sans-serif;
+          padding: 20px;
+          text-align: center;
+        }
 
-    h3,
-    h4 {
-      margin-bottom: 10px;
-    }
+        /* 🔹 Home button style (new) */
+        a[href="/"] {
+          display: inline-block;
+          text-decoration: none;
+          background-color: #5f45f2;
+          color: white;
+          padding: 10px 20px;
+          border-radius: 6px;
+          font-weight: bold;
+          position: absolute;
+          top: 20px;
+          left: 20px;
+          transition: all 0.3s ease;
+          box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
 
-    label {
-      font-size: 18px;
-      font-weight: bold;
-      margin-right: 10px;
-    }
+        a[href="/"]:hover {
+          background-color: #4421a5;
+          transform: translateY(-2px);
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
 
-    select {
-      padding: 8px;
-      border-radius: 5px;
-      font-size: 16px;
-    }
+        h3,
+        h4 {
+          margin-bottom: 10px;
+        }
 
-    .tabs {
-      display: flex;
-      justify-content: center;
-      margin: 20px 0;
-    }
+        label {
+          font-size: 18px;
+          font-weight: bold;
+          margin-right: 10px;
+        }
 
-    .tabs button {
-      padding: 10px 20px;
-      margin: 0 5px;
-      border: none;
-      background-color: #eee;
-      cursor: pointer;
-      border-radius: 6px;
-      font-size: 16px;
-      transition: 0.3s;
-    }
+        select {
+          padding: 8px;
+          border-radius: 5px;
+          font-size: 16px;
+        }
 
-    .tabs button.active {
-      background-color: #009688;
-      color: white;
-    }
+        .tabs {
+          display: flex;
+          justify-content: center;
+          margin: 20px 0;
+        }
 
-    .tabs button:hover {
-      background-color: #c2c0c0;
-    }
+        .tabs button {
+          padding: 10px 20px;
+          margin: 0 5px;
+          border: none;
+          background-color: #eee;
+          cursor: pointer;
+          border-radius: 6px;
+          font-size: 16px;
+          transition: 0.3s;
+        }
 
-    .options {
-      margin-top: 15px;
-    }
+        .tabs button.active {
+          background-color: #009688;
+          color: white;
+        }
 
-    .options button {
-      padding: 10px 20px;
-      margin: 5px;
-      border: none;
-      border-radius: 6px;
-      background-color: #f2f2f2;
-      cursor: pointer;
-      font-size: 15px;
-      transition: 0.3s;
-    }
+        .tabs button:hover {
+          background-color: #c2c0c0;
+        }
 
-    .options button.active {
-      background-color: #009688;
-      color: white;
-    }
+        .options {
+          margin-top: 15px;
+        }
 
-    .options button:hover {
-      background-color: #ddd;
-    }
+        .options button {
+          padding: 10px 20px;
+          margin: 5px;
+          border: none;
+          border-radius: 6px;
+          background-color: #f2f2f2;
+          cursor: pointer;
+          font-size: 15px;
+          transition: 0.3s;
+        }
 
-    .btn-submit {
-      display: block;
-      width: 60%;
-      margin: 25px auto;
-      background-color: #5f45f2;
-      color: white;
-      border: none;
-      padding: 15px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 16px;
-      font-weight: bold;
-    }
+        .options button.active {
+          background-color: #009688;
+          color: white;
+        }
 
-    .btn-submit:hover {
-      background-color: #4421a5;
-    }
-  </style>
+        .options button:hover {
+          background-color: #ddd;
+        }
+
+        .btn-submit {
+          display: block;
+          width: 60%;
+          margin: 25px auto;
+          background-color: #5f45f2;
+          color: white;
+          border: none;
+          padding: 15px;
+          border-radius: 8px;
+          cursor: pointer;
+          font-size: 16px;
+          font-weight: bold;
+        }
+
+        .btn-submit:hover {
+          background-color: #4421a5;
+        }
+    </style>
 </head>
 
 <body>
-  <h3>Property Type</h3>
+<a href="/">Home</a>
 
-  <form th:action="@{/post-property}" method="post" id="propertyForm">
+<h3>Property Type</h3>
+
+<form th:action="@{/post-property}" method="post" id="propertyForm">
     <div>
-      <label for="city">Select City:</label>
-      <select id="city" name="city" required>
-        <option value="" selected disabled>Select City</option>
-        <option>Bengaluru</option>
-        <option>Delhi</option>
-        <option>Kolkata</option>
-        <option>Mumbai</option>
-        <option>Patna</option>
-        <option>Pune</option>
-      </select>
+        <label for="city">Select City:</label>
+        <select id="city" name="city" required>
+            <option value="" selected disabled>Select City</option>
+            <option>Bengaluru</option>
+            <option>Delhi</option>
+            <option>Kolkata</option>
+            <option>Mumbai</option>
+            <option>Patna</option>
+            <option>Pune</option>
+        </select>
     </div>
 
     <div class="tabs">
-      <button type="button" id="residentialBtn" class="active">Residential</button>
-      <button type="button" id="commercialBtn">Commercial</button>
-      <button type="button" id="landBtn">Land/Plot</button>
+        <button type="button" id="residentialBtn" class="active">Residential</button>
+        <button type="button" id="commercialBtn">Commercial</button>
+        <button type="button" id="landBtn">Land/Plot</button>
     </div>
 
     <input type="hidden" id="propertyType" name="propertyType" value="Residential">
@@ -129,9 +153,9 @@
     <div id="optionsContainer" class="options"></div>
 
     <button type="submit" class="btn-submit">Start Posting</button>
-  </form>
+</form>
 
-  <script th:inline="javascript">
+<script th:inline="javascript">
     const optionsData = {
       Residential: ["Rent", "Resale", "PG/Hostel", "Flatmates"],
       Commercial: ["Rent", "Resale"],
@@ -143,24 +167,23 @@
     const categoryInput = document.getElementById("category");
 
     function showOptions(type) {
-  optionsContainer.innerHTML = "";
-  optionsData[type].forEach((opt, index) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = opt;
-    if (index === 0) {
-      button.classList.add("active");
-      categoryInput.value = opt; // ensure default value is set
+      optionsContainer.innerHTML = "";
+      optionsData[type].forEach((opt, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = opt;
+        if (index === 0) {
+          button.classList.add("active");
+          categoryInput.value = opt; // ensure default value is set
+        }
+        button.addEventListener("click", () => {
+          document.querySelectorAll(".options button").forEach(b => b.classList.remove("active"));
+          button.classList.add("active");
+          categoryInput.value = opt;
+        });
+        optionsContainer.appendChild(button);
+      });
     }
-    button.addEventListener("click", () => {
-      document.querySelectorAll(".options button").forEach(b => b.classList.remove("active"));
-      button.classList.add("active");
-      categoryInput.value = opt;
-    });
-    optionsContainer.appendChild(button);
-  });
-}
-
 
     document.querySelectorAll(".tabs button").forEach(tab => {
       tab.addEventListener("click", e => {
@@ -173,7 +196,7 @@
     });
 
     showOptions("Residential");
-  </script>
+</script>
 </body>
 
 </html>
