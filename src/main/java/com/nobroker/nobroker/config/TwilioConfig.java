@@ -25,11 +25,11 @@ public class TwilioConfig {
 
         String otp = generateOtp();
 
-//        Message.creator(
-//                new com.twilio.type.PhoneNumber(toPhone),
-//                new com.twilio.type.PhoneNumber(fromPhone),
-//                "Your NoBroker OTP is: " + otp
-//        ).create();
+        Message.creator(
+                new com.twilio.type.PhoneNumber(toPhone),
+                new com.twilio.type.PhoneNumber(fromPhone),
+                "Your NoBroker OTP is: " + otp
+        ).create();
 
         return otp;
     }
