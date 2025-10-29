@@ -296,7 +296,7 @@
                     <a class="nav-link" href="/">Home</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link active fw-bold" href="/property/my-properties">My Properties</a>
+                    <a class="nav-link active fw-bold" th:href=@{/my-posts}>My Properties</a>
                 </li>
                 <li class="nav-item">
                     <a class="btn btn-outline-primary" th:href="@{/post-property}">Post Property</a>
@@ -307,7 +307,7 @@
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li><a class="dropdown-item" href="/profile">My Profile</a></li>
-                        <li><a class="dropdown-item" href="/property/my-properties">My Properties</a></li>
+                        <li><a class="dropdown-item" th:href=@{/my-posts}>My Properties</a></li>
                         <li><a class="dropdown-item" href="/favorites">Favorites</a></li>
                         <li><hr class="dropdown-divider"></li>
                         <li><a class="dropdown-item" href="/logout">Logout</a></li>

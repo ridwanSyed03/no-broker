@@ -26,7 +26,7 @@ public class PropertyServiceImpl implements PropertyService {
     @Override
     public Property saveProperty(Property property) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        String phoneNo = auth.getName();
+        String phoneNo = "91777"; //auth.getName();
         User user = userRepository.findByPhone(phoneNo).get();
         property.setUser(user);
         return propertyRepository.save(property);
